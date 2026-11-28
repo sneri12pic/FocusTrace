@@ -1,0 +1,40 @@
+# Feature parity
+
+One row per user-facing feature, one column per platform. Update the row in the
+same change that adds, removes or ports a feature, so this table never needs a
+separate catch-up pass. Details belong in the linked stage documents, not here.
+
+Status values: **Done**, **Partial** (note says what is missing), **Not started**,
+**Not possible** (platform does not allow it; note says why).
+
+Platform capabilities in code: `lib/src/domain/models/platform_capabilities.dart`.
+
+## Shipped on develop
+
+| Feature | Android | iOS | Windows | Notes |
+| --- | --- | --- | --- | --- |
+| Per-app usage tracking | Done | Not started | Done | iOS will draw usage in a DeviceActivityReport extension; Flutter never sees numbers. Windows tracks the active window. |
+| Usage dashboard, calendar and detail charts | Done | Not started | Partial | Windows shows tracked data; no OS history. See `docs/usage-detail-charts.md`. |
+| App categories | Done | Not started | Done | `docs/categories/` |
+| OS usage history import | Done | Not possible | Not possible | Android UsageStats only. `docs/history-import/` |
+| Daily app limits, schedules, block now | Done | Not started | Not started | iOS phase 2 (Screen Time shields). `docs/restrictions/` |
+| Routines (grouped limits) | Done | Not started | Not started | |
+| Unblock difficulty (easy, moderate, hard) | Done | Not started | Not started | Moderate is a 5-minute native cooldown. |
+| Block screen | Done | Partial | Not started | iOS shield is a static placeholder; Apple draws it, so styling only. |
+| Limit-approaching notifications | Done | Not started | Not started | |
+| Vibration feedback | Done | Partial | Not possible | Flutter `HapticFeedback` for saves, toggles, refusals and picking apps (Android, iOS). Android block screen ticks natively. iOS shield cannot vibrate. Desktop has no haptics. Toggle: Settings > Vibration. |
+| Home screen widget | Done | Not started | Not possible | `UsageWidgetProvider.kt` |
+| Data export and import | Done | Not started | Not started | |
+| Health Connect workouts import | Done | Not possible | Not possible | iOS equivalent would be HealthKit; not planned. `docs/health-connect/` |
+| Cloud sync (optional) | Partial | Not started | Not started | `docs/backend/` |
+| Localization (7 languages) | Done | Done | Done | Flutter strings; Android native strings for block screen and notifications. |
+| Onboarding | Done | Partial | Done | iOS needs the Screen Time authorization step. |
+
+## In progress, not on develop yet
+
+| Feature | Where | Notes |
+| --- | --- | --- |
+| Preferred usage limits with nudges | local commit `bbfd339` on `fix/busiest-hours-widget-test` | Android edge overlays (amber, red). Red vibrates with a soft double tick (VIBRATE permission); built in dev 49, ports with the nudges merge. |
+| Color themes (Midnight, Paper, Peach Rose) | `feature/color-themes` worktree, uncommitted | Native block screen should follow the theme once merged. |
+| Opt-in analytics | `feature/opt-in-analytics`, local commits | |
+| Custom sounds | not started | Planned as opt-in, off by default; not possible on the iOS shield. |

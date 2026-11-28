@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../domain/models/platform_capabilities.dart';
 import '../../performance/dashboard_performance.dart';
 import '../localization/app_localizations_x.dart';
+import '../haptics.dart';
 import '../providers.dart';
 import '../view_models/dashboard_view_model.dart';
 import '../widgets/permission_card.dart';
@@ -59,6 +60,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
       if (next.status.lastUpdatedAt != previous?.status.lastUpdatedAt) {
         dashboardViewModel.refreshSilently();
       }
+    });
+
+    // Every restriction and routine save, toggle and delete ends here. The
+    // dashboard stays mounted under pushed sheets, so one listener covers all.
+    ref.read(hapticsEnabledProvider); // loads the saved Vibration setting
+    ref.listen(restrictionsViewModelProvider, (previous, next) {
+      if (previous?.isSaving != true || next.isSaving) return;
+      next.errorMessage == null ? Haptics.confirm() : Haptics.refuse();
     });
 
     return Scaffold(

@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "La copia se combinará con los datos locales existentes. Los registros y ajustes coincidentes usarán los valores importados.",
   "settingsImportDialogDetail": "Esto incluye restricciones, rutinas de bloqueo, aplicaciones excluidas y categorías de aplicaciones si la copia las contiene. No se elimina nada de este dispositivo y la sesión de sincronización no cambia.",
   "settingsLanguageTitle": "Idioma",
+  "settingsVibrationTitle": "Vibración",
+  "settingsVibrationSubtitle": "Pequeñas vibraciones al guardar, activar o bloquear",
   "settingsLanguageSystemDefault": "Idioma del sistema",
   "settingsChooseLanguage": "Elegir idioma",
   "settingsLanguageUpdateError": "No se ha podido aplicar la preferencia de idioma. Inténtalo de nuevo.",

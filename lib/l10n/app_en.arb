@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "The backup will be merged with existing local data. Matching records and settings will use the imported values.",
   "settingsImportDialogDetail": "This includes restrictions, block routines, excluded apps and app categories when the backup has them. Nothing on this device is deleted, and the sync sign-in on this device is not changed.",
   "settingsLanguageTitle": "Language",
+  "settingsVibrationTitle": "Vibration",
+  "settingsVibrationSubtitle": "Small taps when you save, toggle or get blocked",
   "settingsLanguageSystemDefault": "System default",
   "settingsChooseLanguage": "Choose language",
   "settingsLanguageUpdateError": "The language preference could not be applied. Please try again.",

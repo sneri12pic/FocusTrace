@@ -800,6 +800,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageTitle => '言語';
 
   @override
+  String get settingsVibrationTitle => 'バイブレーション';
+
+  @override
+  String get settingsVibrationSubtitle => '保存、切り替え、ブロック時に軽く振動します';
+
+  @override
   String get settingsLanguageSystemDefault => 'システムのデフォルト';
 
   @override

@@ -837,6 +837,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsLanguageTitle => 'Мова';
 
   @override
+  String get settingsVibrationTitle => 'Вібрація';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Легка вібрація під час збереження, перемикання чи блокування';
+
+  @override
   String get settingsLanguageSystemDefault => 'Системна за замовчуванням';
 
   @override

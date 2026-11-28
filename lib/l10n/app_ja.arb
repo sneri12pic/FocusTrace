@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "バックアップは既存のローカルデータと統合されます。同じレコードと設定には、読み込んだ値が使用されます。",
   "settingsImportDialogDetail": "バックアップに含まれる場合、制限、ブロックルーティン、除外したアプリ、アプリのカテゴリも対象です。この端末のデータは削除されず、同期のサインイン状態も変わりません。",
   "settingsLanguageTitle": "言語",
+  "settingsVibrationTitle": "バイブレーション",
+  "settingsVibrationSubtitle": "保存、切り替え、ブロック時に軽く振動します",
   "settingsLanguageSystemDefault": "システムのデフォルト",
   "settingsChooseLanguage": "言語を選択",
   "settingsLanguageUpdateError": "言語設定を適用できませんでした。もう一度お試しください。",

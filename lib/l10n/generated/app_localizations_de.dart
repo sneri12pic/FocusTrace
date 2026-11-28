@@ -834,6 +834,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguageTitle => 'Sprache';
 
   @override
+  String get settingsVibrationTitle => 'Vibration';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Kurzes Vibrieren beim Speichern, Umschalten oder Blockieren';
+
+  @override
   String get settingsLanguageSystemDefault => 'Systemeinstellung';
 
   @override

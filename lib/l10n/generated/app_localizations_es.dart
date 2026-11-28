@@ -840,6 +840,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsLanguageTitle => 'Idioma';
 
   @override
+  String get settingsVibrationTitle => 'Vibración';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Pequeñas vibraciones al guardar, activar o bloquear';
+
+  @override
   String get settingsLanguageSystemDefault => 'Idioma del sistema';
 
   @override

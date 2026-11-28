@@ -54,6 +54,11 @@ class MainActivity : FlutterActivity() {
                     "requestNotificationsPermission" -> {
                         requestNotificationsPermission(result)
                     }
+                    "setHapticsEnabled" -> {
+                        getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+                            .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
+                        result.success(null)
+                    }
                     "setAppLocale" -> {
                         setAppLocale(call.arguments as? String)
                         result.success(null)

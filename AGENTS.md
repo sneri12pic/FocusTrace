@@ -122,6 +122,14 @@ Keep entries concise.
 
 ---
 
+## Feature parity
+
+`docs/feature-parity.md` lists every user-facing feature per platform (Android,
+iOS, Windows). Any change that adds, removes or ports a feature updates its row
+in the same change.
+
+---
+
 ## Documentation locations
 
 - `docs/` — durable engineering knowledge: architecture, plans, testing evidence,
@@ -161,7 +169,8 @@ If something could not be run, state precisely what was and was not verified.
 2. Inspect the final diff.
 3. Confirm no unrelated files were modified.
 4. Run relevant verification.
-5. Update the stage progress document.
+5. Update the stage progress document, and `docs/feature-parity.md` if a
+   feature changed on any platform.
 6. Update the architecture document only if a decision actually changed.
 7. State remaining work explicitly.
 

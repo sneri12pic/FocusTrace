@@ -843,6 +843,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsLanguageTitle => 'Langue';
 
   @override
+  String get settingsVibrationTitle => 'Vibration';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Légères vibrations lors d’un enregistrement, d’un changement ou d’un blocage';
+
+  @override
   String get settingsLanguageSystemDefault => 'Langue du système';
 
   @override

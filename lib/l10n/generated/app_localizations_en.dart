@@ -824,6 +824,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageTitle => 'Language';
 
   @override
+  String get settingsVibrationTitle => 'Vibration';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Small taps when you save, toggle or get blocked';
+
+  @override
   String get settingsLanguageSystemDefault => 'System default';
 
   @override

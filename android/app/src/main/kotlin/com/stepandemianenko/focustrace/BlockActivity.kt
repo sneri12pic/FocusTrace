@@ -7,6 +7,8 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
+import android.view.View
 import android.window.OnBackInvokedDispatcher
 import android.view.WindowManager
 import android.widget.Button
@@ -119,6 +121,7 @@ class BlockActivity : Activity() {
         )
 
         setContentView(root)
+        root.playBlockHaptic()
         BlockerPerformance.logFirstDraw(root, performancePresentation())
     }
 
@@ -176,4 +179,17 @@ class BlockActivity : Activity() {
             context.startActivity(intent)
         }
     }
+}
+
+internal const val HAPTICS_ENABLED_KEY = "haptics_enabled"
+
+/**
+ * One firm tick as a block appears, unless Vibration is off in FocusTrace's
+ * Settings. performHapticFeedback needs no VIBRATE permission and also honours
+ * the system's own touch-vibration switch.
+ */
+internal fun View.playBlockHaptic() {
+    val enabled = context.getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+        .getBoolean(HAPTICS_ENABLED_KEY, true)
+    if (enabled) post { performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
 }

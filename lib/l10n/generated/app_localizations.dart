@@ -1491,6 +1491,18 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguageTitle;
 
+  /// No description provided for @settingsVibrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get settingsVibrationTitle;
+
+  /// No description provided for @settingsVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small taps when you save, toggle or get blocked'**
+  String get settingsVibrationSubtitle;
+
   /// No description provided for @settingsLanguageSystemDefault.
   ///
   /// In en, this message translates to:

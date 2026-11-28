@@ -830,6 +830,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLanguageTitle => 'Idioma';
 
   @override
+  String get settingsVibrationTitle => 'Vibração';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Pequenas vibrações ao salvar, alternar ou ser bloqueado';
+
+  @override
   String get settingsLanguageSystemDefault => 'Padrão do sistema';
 
   @override

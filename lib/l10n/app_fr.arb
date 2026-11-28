@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "La sauvegarde sera fusionnée avec les données locales existantes. Les enregistrements et réglages correspondants utiliseront les valeurs importées.",
   "settingsImportDialogDetail": "Cela inclut les restrictions, routines de blocage, applications exclues et catégories d’applications si la sauvegarde en contient. Rien n’est supprimé sur cet appareil et la connexion de synchronisation reste inchangée.",
   "settingsLanguageTitle": "Langue",
+  "settingsVibrationTitle": "Vibration",
+  "settingsVibrationSubtitle": "Légères vibrations lors d’un enregistrement, d’un changement ou d’un blocage",
   "settingsLanguageSystemDefault": "Langue du système",
   "settingsChooseLanguage": "Choisir la langue",
   "settingsLanguageUpdateError": "La préférence linguistique n’a pas pu être appliquée. Veuillez réessayer.",

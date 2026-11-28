@@ -407,6 +407,7 @@ class BlockerService : Service() {
 
         try {
             windowManager.addView(root, params)
+            root.playBlockHaptic()
             overlayView = root
             overlayAppKey = appKey
         } catch (_: Exception) {

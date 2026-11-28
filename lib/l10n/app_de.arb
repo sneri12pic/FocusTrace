@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "Die Sicherung wird mit vorhandenen lokalen Daten zusammengeführt. Übereinstimmende Einträge und Einstellungen verwenden die importierten Werte.",
   "settingsImportDialogDetail": "Das gilt auch für Einschränkungen, Sperrroutinen, ausgeschlossene Apps und App-Kategorien, sofern die Sicherung sie enthält. Auf diesem Gerät wird nichts gelöscht, und die Synchronisierungsanmeldung bleibt unverändert.",
   "settingsLanguageTitle": "Sprache",
+  "settingsVibrationTitle": "Vibration",
+  "settingsVibrationSubtitle": "Kurzes Vibrieren beim Speichern, Umschalten oder Blockieren",
   "settingsLanguageSystemDefault": "Systemeinstellung",
   "settingsChooseLanguage": "Sprache auswählen",
   "settingsLanguageUpdateError": "Die Spracheinstellung konnte nicht übernommen werden. Bitte versuche es erneut.",

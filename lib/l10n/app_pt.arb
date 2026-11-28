@@ -544,6 +544,8 @@
   "settingsImportDialogBody": "O backup será combinado com os dados locais existentes. Registros e configurações correspondentes usarão os valores importados.",
   "settingsImportDialogDetail": "Isso inclui restrições, rotinas de bloqueio, aplicativos excluídos e categorias de aplicativos, se o backup os tiver. Nada neste dispositivo é excluído e a sessão de sincronização não muda.",
   "settingsLanguageTitle": "Idioma",
+  "settingsVibrationTitle": "Vibração",
+  "settingsVibrationSubtitle": "Pequenas vibrações ao salvar, alternar ou ser bloqueado",
   "settingsLanguageSystemDefault": "Padrão do sistema",
   "settingsChooseLanguage": "Escolher idioma",
   "settingsLanguageUpdateError": "Não foi possível aplicar a preferência de idioma. Tente novamente.",
