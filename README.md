@@ -6,11 +6,29 @@
 FocusTrace is a transparent, local-first screen-time tracker for Android and Windows, built with Flutter, Riverpod, SQLite, and native Kotlin integration on Android.
 
 ## Demo
-<img width="380" height="800" alt="photo_2026-11-04_00-31-57" src="https://github.com/user-attachments/assets/3dd2336c-2605-405e-a2a5-7d7c1d839752" />
-
-<img width="380" height="800" alt="photo_2026-11-04_00-31-57 (2)" src="https://github.com/user-attachments/assets/207e5fb2-824f-4ec1-ac42-c4592cfb6df1" />
-
-<img width="380" height="800" alt="photo_2026-11-04_00-31-53" src="https://github.com/user-attachments/assets/e355021a-e5b6-417f-b588-e4aa51a977db" />
+<p align="center">
+  <img src="docs/images/demo/demo-1.png" width="260" alt="Usage Bubbles dashboard in the Peach Rose theme, where bigger bubbles mean more time spent" />
+  <img src="docs/images/demo/demo-2.png" width="260" alt="Usage by category breakdown with time and share of the day per category" />
+  <img src="docs/images/demo/demo-3.png" width="260" alt="Current list of apps with usage time, launch counts, category tags and day, week and month trend badges" />
+</p>
+<p align="center">
+  <img src="docs/images/demo/demo-4.png" width="260" alt="App detail for TikTok with monthly totals, daily average, app opens and longest session" />
+  <img src="docs/images/demo/demo-5.png" width="260" alt="24-hour clock timeline of when an app was used, above a weekly bar chart with a trend line" />
+  <img src="docs/images/demo/demo-6.png" width="260" alt="Monthly calendar heatmap coloured by daily usage" />
+</p>
+<p align="center">
+  <img src="docs/images/demo/demo-7.png" width="260" alt="Restrictions screen with active daily limits and apps to limit ranked by average use" />
+  <img src="docs/images/demo/demo-8.png" width="260" alt="Daily limit sheet with duration presets, comparison to the daily average and unblocking difficulty" />
+  <img src="docs/images/demo/demo-9.png" width="260" alt="Schedule sheet with a clock dial for blocking an app from 21:00 to 07:00" />
+</p>
+<p align="center">
+  <img src="docs/images/demo/demo-10.png" width="260" alt="Preferred usage time with gentle daily targets for a category and an app" />
+  <img src="docs/images/demo/demo-11.png" width="260" alt="Weekly report with totals, usage by time of day and habit formation insights" />
+</p>
+<p align="center">
+  <img src="docs/images/demo/demo-12.png" width="260" alt="Usage Bubbles dashboard in the light Paper theme" />
+  <img src="docs/images/demo/demo-13.png" width="260" alt="Usage Bubbles dashboard in the dark Midnight theme" />
+</p>
 
 ## Features
 
