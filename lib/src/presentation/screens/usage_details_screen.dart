@@ -36,7 +36,7 @@ class UsageDetailsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(request.summary.appName)),
       body: SafeArea(
-        child: state.isLoading
+        child: state.isLoading && state.points.isEmpty
             ? const Center(child: CircularProgressIndicator())
             : state.errorMessage != null
             ? _ErrorPanel(

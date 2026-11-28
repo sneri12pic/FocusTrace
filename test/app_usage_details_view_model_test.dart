@@ -47,6 +47,25 @@ void main() {
   );
 
   test(
+    'switching period keeps the current points while loading, so the page stays put',
+    () async {
+      final repository = _DetailsUsageRepository();
+      final viewModel = _details(repository, _DetailsSettingsRepository());
+      await viewModel.load();
+      final slowHistory = Completer<List<DailyAppUsage>>();
+      repository.historyOverride = slowHistory.future;
+      final pending = viewModel.selectPeriod(UsageDetailsPeriod.month);
+      expect(viewModel.state.isLoading, isTrue);
+      expect(viewModel.state.points, hasLength(7));
+      repository.historyOverride = null;
+      slowHistory.complete([]);
+      await pending;
+      expect(viewModel.state.isLoading, isFalse);
+      viewModel.dispose();
+    },
+  );
+
+  test(
     'a slower earlier period cannot overwrite the latest period or chart',
     () async {
       final repository = _DetailsUsageRepository();
