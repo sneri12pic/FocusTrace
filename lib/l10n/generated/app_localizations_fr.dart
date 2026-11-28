@@ -850,6 +850,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Légères vibrations lors d’un enregistrement, d’un changement ou d’un blocage';
 
   @override
+  String get settingsInteractionsSection => 'Interactions';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Alertes de limite et rappels. Ouvre les réglages du téléphone.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Langue du système';
 
   @override

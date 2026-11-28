@@ -847,6 +847,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pequeñas vibraciones al guardar, activar o bloquear';
 
   @override
+  String get settingsInteractionsSection => 'Interacciones';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificaciones';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Avisos de límite y recordatorios. Abre los ajustes del teléfono.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Idioma del sistema';
 
   @override

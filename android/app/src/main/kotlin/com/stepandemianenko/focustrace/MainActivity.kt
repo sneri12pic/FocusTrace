@@ -54,6 +54,10 @@ class MainActivity : FlutterActivity() {
                     "requestNotificationsPermission" -> {
                         requestNotificationsPermission(result)
                     }
+                    "openNotificationSettings" -> {
+                        openNotificationSettings()
+                        result.success(null)
+                    }
                     "setHapticsEnabled" -> {
                         getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
                             .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
@@ -260,6 +264,19 @@ class MainActivity : FlutterActivity() {
                 Intent(Settings.ACTION_SETTINGS)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
+        }
+    }
+
+    private fun openNotificationSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
         }
     }
 

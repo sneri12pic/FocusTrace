@@ -837,6 +837,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'Pequenas vibrações ao salvar, alternar ou ser bloqueado';
 
   @override
+  String get settingsInteractionsSection => 'Interações';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificações';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Avisos de limite e lembretes. Abre os ajustes do telefone.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Padrão do sistema';
 
   @override

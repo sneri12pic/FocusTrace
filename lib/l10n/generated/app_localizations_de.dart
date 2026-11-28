@@ -841,6 +841,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurzes Vibrieren beim Speichern, Umschalten oder Blockieren';
 
   @override
+  String get settingsInteractionsSection => 'Interaktionen';
+
+  @override
+  String get settingsNotificationsTitle => 'Benachrichtigungen';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Limit-Warnungen und Hinweise. Öffnet die Telefoneinstellungen.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Systemeinstellung';
 
   @override

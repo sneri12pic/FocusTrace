@@ -844,6 +844,16 @@ class AppLocalizationsUk extends AppLocalizations {
       'Легка вібрація під час збереження, перемикання чи блокування';
 
   @override
+  String get settingsInteractionsSection => 'Взаємодія';
+
+  @override
+  String get settingsNotificationsTitle => 'Сповіщення';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Попередження про ліміти та нагадування. Відкриває налаштування телефона.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Системна за замовчуванням';
 
   @override

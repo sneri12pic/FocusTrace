@@ -1503,6 +1503,24 @@ abstract class AppLocalizations {
   /// **'Small taps when you save, toggle or get blocked'**
   String get settingsVibrationSubtitle;
 
+  /// No description provided for @settingsInteractionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactions'**
+  String get settingsInteractionsSection;
+
+  /// No description provided for @settingsNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit warnings and reminders. Opens your phone settings.'**
+  String get settingsNotificationsSubtitle;
+
   /// No description provided for @settingsLanguageSystemDefault.
   ///
   /// In en, this message translates to:

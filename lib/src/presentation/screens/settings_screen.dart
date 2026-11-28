@@ -4,9 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../domain/models/app_language.dart';
 import '../localization/app_localizations_x.dart';
-import '../haptics.dart';
 import '../providers.dart';
 import '../view_models/settings_view_model.dart';
+import '../widgets/interactions_card.dart';
 import '../widgets/sync_account_card.dart';
 import 'health_connect_screen.dart';
 import 'reports_screen.dart';
@@ -59,19 +59,12 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 if (appLanguageState.hasError)
                   _CardError(l10n.settingsLanguageUpdateError),
-                SwitchListTile(
-                  key: const ValueKey('settings-vibration'),
-                  secondary: const Icon(Icons.vibration),
-                  title: Text(l10n.settingsVibrationTitle),
-                  subtitle: Text(l10n.settingsVibrationSubtitle),
-                  value: ref.watch(hapticsEnabledProvider),
-                  onChanged: ref
-                      .read(hapticsEnabledProvider.notifier)
-                      .setEnabled,
-                ),
               ],
             ),
           ),
+          const SizedBox(height: 24),
+          _sectionHeader(context, l10n.settingsInteractionsSection),
+          const InteractionsCard(),
           const SizedBox(height: 24),
           _sectionHeader(context, l10n.settingsActivityDataSection),
           Card(

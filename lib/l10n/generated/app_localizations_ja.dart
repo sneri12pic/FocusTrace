@@ -806,6 +806,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsVibrationSubtitle => '保存、切り替え、ブロック時に軽く振動します';
 
   @override
+  String get settingsInteractionsSection => '操作のフィードバック';
+
+  @override
+  String get settingsNotificationsTitle => '通知';
+
+  @override
+  String get settingsNotificationsSubtitle => '制限の警告とリマインダー。端末の設定を開きます。';
+
+  @override
   String get settingsLanguageSystemDefault => 'システムのデフォルト';
 
   @override

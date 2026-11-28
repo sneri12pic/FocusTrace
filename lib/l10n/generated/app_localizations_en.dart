@@ -831,6 +831,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Small taps when you save, toggle or get blocked';
 
   @override
+  String get settingsInteractionsSection => 'Interactions';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Limit warnings and reminders. Opens your phone settings.';
+
+  @override
   String get settingsLanguageSystemDefault => 'System default';
 
   @override
