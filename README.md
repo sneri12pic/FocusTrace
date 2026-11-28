@@ -8,6 +8,12 @@ FocusTrace is a transparent, local-first screen-time tracker for Android and Win
 ## Demo
 <p align="center">
   <img src="docs/images/demo/demo-1.png" width="260" alt="Usage Bubbles dashboard in the Peach Rose theme, where bigger bubbles mean more time spent" />
+  <img src="docs/images/demo/demo-12.png" width="260" alt="Usage Bubbles dashboard in the light Paper theme" />
+  <img src="docs/images/demo/demo-13.png" width="260" alt="Usage Bubbles dashboard in the dark Midnight theme" />
+</p>
+
+<p align="center">
+  <img src="docs/images/demo/demo-1.png" width="260" alt="Usage Bubbles dashboard in the Peach Rose theme, where bigger bubbles mean more time spent" />
   <img src="docs/images/demo/demo-2.png" width="260" alt="Usage by category breakdown with time and share of the day per category" />
   <img src="docs/images/demo/demo-3.png" width="260" alt="Current list of apps with usage time, launch counts, category tags and day, week and month trend badges" />
 </p>
@@ -24,10 +30,6 @@ FocusTrace is a transparent, local-first screen-time tracker for Android and Win
 <p align="center">
   <img src="docs/images/demo/demo-10.png" width="260" alt="Preferred usage time with gentle daily targets for a category and an app" />
   <img src="docs/images/demo/demo-11.png" width="260" alt="Weekly report with totals, usage by time of day and habit formation insights" />
-</p>
-<p align="center">
-  <img src="docs/images/demo/demo-12.png" width="260" alt="Usage Bubbles dashboard in the light Paper theme" />
-  <img src="docs/images/demo/demo-13.png" width="260" alt="Usage Bubbles dashboard in the dark Midnight theme" />
 </p>
 
 ## Features
