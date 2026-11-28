@@ -1,3 +1,4 @@
+
 # FocusTrace
 
 [![CI](https://github.com/sneri12pic/FocusTrace/actions/workflows/ci.yml/badge.svg)](https://github.com/sneri12pic/FocusTrace/actions/workflows/ci.yml)
