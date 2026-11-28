@@ -13,7 +13,6 @@ FocusTrace is a transparent, local-first screen-time tracker for Android and Win
 </p>
 
 <p align="center">
-  <img src="docs/images/demo/demo-1.png" width="260" alt="Usage Bubbles dashboard in the Peach Rose theme, where bigger bubbles mean more time spent" />
   <img src="docs/images/demo/demo-2.png" width="260" alt="Usage by category breakdown with time and share of the day per category" />
   <img src="docs/images/demo/demo-3.png" width="260" alt="Current list of apps with usage time, launch counts, category tags and day, week and month trend badges" />
 </p>
