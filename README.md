@@ -30,6 +30,11 @@ FocusTrace is a transparent, local-first screen-time tracker for Android and Win
   <img src="docs/images/demo/demo-10.png" width="260" alt="Preferred usage time with gentle daily targets for a category and an app" />
   <img src="docs/images/demo/demo-11.png" width="260" alt="Weekly report with totals, usage by time of day and habit formation insights" />
 </p>
+<p align="center">
+  <img src="docs/images/demo/demo-14.png" width="260" alt="Amber screen edge and a 4 min left pill over TikTok as preferred usage time runs out" />
+  <img src="docs/images/demo/demo-15.png" width="260" alt="Red screen edge and a 59 min over pill over TikTok after passing the preferred usage time" />
+</p>
+<p align="center"><em>Gentle nudges: an amber edge when you're close to your preferred time, red once you're past it. Nothing is blocked.</em></p>
 
 ## Features
 
