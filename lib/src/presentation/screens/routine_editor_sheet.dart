@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/block_routine.dart';
 import '../../domain/models/usage_item.dart';
@@ -15,7 +16,7 @@ Future<BlockRoutine?> showRoutineEditor(
   return showModalBottomSheet<BlockRoutine>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF0D111A),
+    backgroundColor: AppPalette.of(context).sheet,
     builder: (context) => FractionallySizedBox(
       heightFactor: 0.92,
       child: _RoutineEditor(apps: apps, existing: existing),
@@ -100,17 +101,23 @@ class _RoutineEditorState extends State<_RoutineEditor> {
                 // A gentle, warm nudge once apps are chosen: a hint, never
                 // the saved name and never an error.
                 hintText: namePrompt ? context.l10n.routineNamePrompt : null,
-                hintStyle: TextStyle(color: UsageCategory.entertainment.color),
+                hintStyle: TextStyle(
+                  color: UsageCategory.entertainment.colorIn(context),
+                ),
                 floatingLabelBehavior: namePrompt
                     ? FloatingLabelBehavior.always
                     : FloatingLabelBehavior.auto,
                 prefixIcon: Icon(
                   Icons.bookmark_outline,
-                  color: namePrompt ? UsageCategory.entertainment.color : null,
+                  color: namePrompt
+                      ? UsageCategory.entertainment.colorIn(context)
+                      : null,
                 ),
                 border: _roundedBorder(),
                 enabledBorder: _roundedBorder(
-                  color: namePrompt ? UsageCategory.entertainment.color : null,
+                  color: namePrompt
+                      ? UsageCategory.entertainment.colorIn(context)
+                      : null,
                 ),
                 focusedBorder: _roundedBorder(
                   color: Theme.of(context).colorScheme.primary,

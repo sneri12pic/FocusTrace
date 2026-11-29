@@ -783,6 +783,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay suficientes datos locales para este informe.';
 
   @override
+  String get reportsScreenTime => 'Tiempo de pantalla';
+
+  @override
+  String get reportsPeakUsage => 'Uso máximo';
+
+  @override
+  String get reportsNoHourlyData => 'No hay datos por hora para este periodo.';
+
+  @override
   String get settingsTitle => 'Ajustes';
 
   @override
@@ -861,6 +870,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsChooseLanguage => 'Elegir idioma';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsChooseTheme => 'Elegir tema';
+
+  @override
+  String get themeMidnight => 'Medianoche';
+
+  @override
+  String get themePaper => 'Papel';
+
+  @override
+  String get themePeachRose => 'Rosa melocotón';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1761,4 +1785,34 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsClearDataHealth =>
       'La importación de Health Connect se desactiva y se borran los entrenamientos importados. No cambia nada en Health Connect.';
+
+  @override
+  String get preferredUsageTitle => 'Tiempo de uso preferido';
+
+  @override
+  String get preferredUsageBody =>
+      'Elige cuánto tiempo quieres dedicar cada día a una categoría o una app. No se bloquea nada: aparece un contorno rojo alrededor de la pantalla cuando te acercas a ese tiempo y cuando lo alcanzas.';
+
+  @override
+  String get preferredUsageAddCategory => 'Añadir categoría';
+
+  @override
+  String get preferredUsageAddApp => 'Añadir app';
+
+  @override
+  String preferredUsagePerDay(String duration) {
+    return '$duration al día';
+  }
+
+  @override
+  String get preferredUsageRemove => 'Quitar';
+
+  @override
+  String get usageByCategory => 'Uso por categoría';
+
+  @override
+  String get usageCategoryOther => 'Otros';
+
+  @override
+  String get usageListShowMore => 'Mostrar más';
 }

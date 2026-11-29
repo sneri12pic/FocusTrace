@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/daily_app_usage.dart';
 import '../../domain/models/restriction_rule.dart';
@@ -13,8 +14,6 @@ import '../view_models/app_usage_details_view_model.dart';
 import 'app_icon_avatar.dart';
 import 'app_category_widgets.dart';
 import 'trend_color.dart';
-
-const _sheetColor = Color(0xFF0D111A);
 
 class SummaryTile extends ConsumerWidget {
   const SummaryTile(
@@ -167,7 +166,7 @@ class SummaryTile extends ConsumerWidget {
     );
     final action = await showModalBottomSheet<_SummaryAction>(
       context: context,
-      backgroundColor: _sheetColor,
+      backgroundColor: AppPalette.of(context).sheet,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -373,7 +372,7 @@ class _LockBadge extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.error,
           shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFF0D111A), width: 1.5),
+          border: Border.all(color: AppPalette.of(context).sheet, width: 1.5),
         ),
         child: const Padding(
           padding: EdgeInsets.all(3),

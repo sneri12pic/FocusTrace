@@ -5,6 +5,29 @@ session reads to continue safely.
 
 ---
 
+## 2026-11-04 — Codex suggestions: release readiness and positioning
+
+Date: 2026-11-04
+Agent: Codex
+Goal: Preserve the owner's requested release and market assessment as suggestions.
+Completed: Added the signed **Codex suggestions** section to the canonical
+release checklist, with scores, evidence limits, positioning hypothesis and
+ordered recommendations. Android without sync: 7/10; with sync: 5/10; current
+market strength: 5/10; focused-niche potential: 7/10. These are subjective
+assessments, not release approval or accepted scope changes.
+Files materially changed: `docs/releases/PLAY_RELEASE.md`, this progress file.
+Verification: During the assessment, `flutter analyze` PASS (no issues);
+`flutter test --reporter compact` PASS (394 passed, one skipped). Android native
+tests, server integration tests, signed build and device checks NOT RUN.
+Decisions made: None; no architecture or implementation changes.
+Remaining: Evaluate the suggestions and complete the existing release gates;
+the full assessment is in `PLAY_RELEASE.md` under "Codex suggestions".
+Risks / unresolved questions: Current device UX, battery impact, production/Play
+Console readiness and user retention were not established by this assessment.
+Relevant commit: No new commit; assessed `c79e21c` plus existing working changes.
+
+---
+
 ## 2026-10-11 — Audit fixes: session-loss consent, backup validation, update recovery
 
 Date: 2026-10-11

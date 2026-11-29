@@ -34,7 +34,8 @@ Platform capabilities in code: `lib/src/domain/models/platform_capabilities.dart
 
 | Feature | Where | Notes |
 | --- | --- | --- |
-| Preferred usage limits with nudges | local commit `bbfd339` on `fix/busiest-hours-widget-test` | Android edge overlays (amber, red). Red vibrates with a soft double tick (VIBRATE permission); built in dev 49, ports with the nudges merge. |
-| Color themes (Midnight, Paper, Peach Rose) | `feature/color-themes` worktree, uncommitted | Native block screen should follow the theme once merged. |
+| Preferred usage limits with nudges | `feature/preferred-usage-themes` | Android edge overlays (amber, red). Red vibrates with two swelling buzzes (VIBRATE permission). |
+| Color themes (Midnight, Paper, Peach Rose) | `feature/preferred-usage-themes` | Native block screen still uses a fixed dark color. |
+| Reports redesign | `feature/preferred-usage-themes` | `docs/reports/` |
 | Opt-in analytics | `feature/opt-in-analytics`, local commits | |
 | Custom sounds | not started | Planned as opt-in, off by default; not possible on the iOS shield. |

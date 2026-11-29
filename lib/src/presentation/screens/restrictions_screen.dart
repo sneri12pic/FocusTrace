@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/block_routine.dart';
 import '../../domain/models/platform_capabilities.dart';
@@ -384,7 +385,7 @@ class RestrictionsScreen extends ConsumerWidget {
     final selected = await showModalBottomSheet<_AppCandidate>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0D111A),
+      backgroundColor: AppPalette.of(context).sheet,
       builder: (context) =>
           _AppSearchSheet(candidates: candidates, autofocus: search),
     );
@@ -922,19 +923,19 @@ class _RestrictionRuleTile extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Name gets the full row; difficulty moves to the
+                        // metadata line so long names are not cut short.
+                        Text(
+                          rule.appName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
                         Row(
                           children: [
-                            Flexible(
-                              child: Text(
-                                rule.appName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
                             _Tag(
                               difficulty,
                               color: difficultyColor(
@@ -942,14 +943,16 @@ class _RestrictionRuleTile extends StatelessWidget {
                                 rule.difficulty.index,
                               ),
                             ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                summaryLine,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.merge(muted),
+                              ),
+                            ),
                           ],
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          summaryLine,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.merge(muted),
                         ),
                       ],
                     ),
@@ -1179,7 +1182,7 @@ class _LimitProgress extends StatelessWidget {
     final color = fraction >= 1
         ? red
         : fraction >= 0.75
-        ? UsageCategory.entertainment.color
+        ? UsageCategory.entertainment.colorIn(context)
         : green;
     return ClipRRect(
       borderRadius: BorderRadius.circular(4),

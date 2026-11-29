@@ -135,6 +135,95 @@ Product readiness review, 2026-10-07 (evidence in `docs/backend/backend-sync-v1-
 3. After 14 days with 12 testers, apply for production access, then promote the same build.
 4. Each new upload: bump `version:` in pubspec.yaml (e.g. `1.0.1+2` — the `+N` is the versionCode and must increase).
 
+## Codex suggestions — release readiness and market positioning (2026-11-04)
+
+Signed: **Codex — suggestions**, requested by the project owner. These are
+recommendations, not accepted scope changes, release approval, or implemented
+architecture. Assessment covers the working tree at `c79e21c`, including existing
+uncommitted preferred-usage and category changes; it does not describe only the
+committed or published app.
+
+| Area | Judgment score | Assessment |
+| --- | --- | --- |
+| Android release without cloud sync | 7/10 | Substantial functionality; final device and release checks remain. |
+| Release including cloud sync | 5/10 | Account recovery, production operations and signed-release verification remain. |
+| Current competitive strength | 5/10 | Useful product; the reason to choose it over alternatives needs validation. |
+| Potential within a focused niche | 7/10 | Private offline tracking, visual insights and gentle interventions fit together well. |
+
+Scores are subjective judgments, not measured readiness percentages or forecasts
+of commercial success. No current phone UX review, Play Console inspection,
+retention study or willingness-to-pay evidence was available for this assessment.
+
+### Evidence and limits
+
+- PASS on 2026-11-04: `flutter analyze` (no issues) and
+  `flutter test --reporter compact` (394 passed, one skipped).
+- NOT RUN in this assessment: Android native tests, backend integration tests,
+  signed release build, and physical-device testing. Flutter test results do
+  not prove overnight enforcement or Android lifecycle behavior.
+- The existing [closed-test device protocol](../closed-test-device-protocol.md)
+  records the September bounded gate as ready with non-blocking limitations:
+  core enforcement, ordinary reopen, corrected reboot and current-day
+  persistence passed. This is historical evidence, not validation of every
+  subsequent change. Do not reopen the superseded P0 drafts on this basis.
+- Strengths already present include usage history and charts, categories,
+  reports, routines, limits, widgets, portable backups and seven languages.
+  Core tracking and enforcement work without a cloud account.
+- [Preferred usage](../preferred-usage/preferred-usage-progress.md) still needs
+  device checks of the nudge and editor; [Health Connect](../health-connect/health-connect-progress.md)
+  records automated coverage but outstanding real-workout, permission and
+  background-import checks.
+- Battery impact remains unmeasured. The older-device benchmark recorded
+  roughly 3.5 seconds to the first dashboard graph in a debug build; measure
+  release behavior before concluding the shipped app is slow. See the
+  [performance evidence](../performance/README.md).
+- Cloud launch work remains governed by the
+  [backend plan](../backend/backend-sync-v1-plan.md), including email
+  verification, password reset, production operations and device verification.
+
+### Suggested priorities before launch
+
+1. Freeze a clearly scoped Android release candidate. Prefer a build without
+   cloud sync for the first public release unless the existing sync launch
+   requirements are completed. Align store copy and privacy declarations with
+   the exact distributed build; this is a recommendation, not a scope decision.
+2. Verify that candidate on several phones: upgrade without reopening, reboot,
+   overnight/day-boundary limits, permission loss, battery use, release-mode
+   dashboard performance, and preferred-usage nudges/editor. Record device,
+   OS, build and results in the existing stage evidence documents.
+3. Simplify onboarding around understanding usage and setting one useful target.
+   Test whether users distinguish a gentle preferred-usage target from an
+   enforced blocking limit. Reconsider Health Connect's early prominence until
+   its value to the core screen-time use case is demonstrated; no removal is
+   approved or implemented by this suggestion.
+4. Finish section 7's release, privacy, support, screenshot and declaration
+   checks for that candidate. Verify Play Console state directly rather than
+   treating repository checkboxes as proof of completion.
+5. Run a small beta and evaluate onboarding completion, week-one retention and
+   whether interventions help users reduce unwanted use. Define collection and
+   consent before measuring; this suggestion does not authorize analytics SDKs
+   or collection of private usage data. Interviews and voluntary feedback can
+   supply initial evidence.
+
+### Suggested market positioning
+
+> Understand your screen time and change it gently—with private, offline
+> tracking and limits you control.
+
+Codex's hypothesis: the bubble visualization can attract attention, while
+trustworthy tracking, useful insights and gentle nudges can support repeat use.
+Privacy strengthens that proposition, but preference and retention need user
+evidence. Prioritize release confidence and feedback over additional features
+for the next development cycle.
+
+Competitor references reviewed on 2026-11-04:
+[Freedom](https://freedom.to/) promotes app/website blocking across devices;
+[one sec](https://feedback.one-sec.app/help/collections/1564268-configuration-and-features)
+offers interventions and Android controls for distractions such as Reels and
+Shorts. These establish overlapping offerings, not a comprehensive market study
+or evidence of comparative effectiveness. FocusTrace needs a clear reason to
+be chosen; feature count alone does not establish commercial strength.
+
 ## 8. Post-launch (no SDKs needed)
 - Crashes & ANRs: Play Console → Quality → Android vitals.
 - User feedback: Play reviews + the in-app "Send feedback" mail link.
