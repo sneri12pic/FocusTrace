@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
 
@@ -14,9 +15,11 @@ class BubbleTooltip extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF151A24).withValues(alpha: 0.94),
+        color: AppPalette.of(context).sheet.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+        border: Border.all(
+          color: AppPalette.of(context).ink.withValues(alpha: 0.12),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.35),
@@ -28,7 +31,7 @@ class BubbleTooltip extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: DefaultTextStyle(
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: AppPalette.of(context).ink),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -55,12 +58,16 @@ class BubbleTooltip extends StatelessWidget {
                 context.l10n.bubblePercentageOfToday(
                   percentage.toStringAsFixed(0),
                 ),
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.76)),
+                style: TextStyle(
+                  color: AppPalette.of(context).ink.withValues(alpha: 0.76),
+                ),
               ),
               const SizedBox(height: 2),
               Text(
                 context.l10n.usageCategoryLabel(item.category),
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.76)),
+                style: TextStyle(
+                  color: AppPalette.of(context).ink.withValues(alpha: 0.76),
+                ),
               ),
             ],
           ),

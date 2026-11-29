@@ -12,6 +12,7 @@ import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 import '../view_models/app_usage_details_view_model.dart';
 import '../widgets/app_icon_avatar.dart';
+import '../widgets/usage_card_theme.dart';
 import '../widgets/app_category_widgets.dart';
 import '../widgets/trend_color.dart';
 import '../widgets/usage_calendar.dart';
@@ -36,7 +37,7 @@ class UsageDetailsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(request.summary.appName)),
       body: SafeArea(
-        child: state.isLoading
+        child: state.isLoading && state.points.isEmpty
             ? const Center(child: CircularProgressIndicator())
             : state.errorMessage != null
             ? _ErrorPanel(
@@ -44,19 +45,7 @@ class UsageDetailsScreen extends ConsumerWidget {
                     .read(appUsageDetailsViewModelProvider(request).notifier)
                     .load(),
               )
-            : Theme(
-                // One card style for every surface on this screen: flat,
-                // softly rounded, and flush with the badges' 16px gutter.
-                data: Theme.of(context).copyWith(
-                  cardTheme: CardThemeData(
-                    elevation: 0,
-                    margin: EdgeInsets.zero,
-                    color: Theme.of(context).colorScheme.surfaceContainerLow,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                ),
+            : UsageCardTheme(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                   children: [
@@ -507,6 +496,9 @@ class _TimelineCard extends ConsumerWidget {
               intervals: state.intervalsOn(day),
               emptyLabel: context.l10n.usageCalendarNoTimeline,
               restrictedFrames: frames,
+              onSwipeDay: ref
+                  .read(appUsageCalendarViewModelProvider(request).notifier)
+                  .selectAdjacentDay,
               // Opens the schedule sheet prefilled; nothing is saved until
               // the user confirms there.
               onRestrictRange: (start, end) => createRestrictionForApp(

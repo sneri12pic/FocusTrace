@@ -50,4 +50,34 @@ void main() {
     expect(viewModel.state.period, UsageReportPeriod.monthly);
     expect(repository.requests.last.$1, DateTime(2026, 8));
   });
+
+  test('previous periods end on their last day', () async {
+    final repository = _FakeReportRepository();
+    final viewModel = ReportsViewModel(
+      repository: repository,
+      now: () => DateTime(2026, 3, 4, 12),
+    );
+    await viewModel.load();
+
+    await viewModel.showPrevious();
+    expect(repository.requests.last, (
+      DateTime(2026, 2, 23),
+      DateTime(2026, 3, 2),
+    ));
+    expect(viewModel.state.report?.fromInclusive, DateTime(2026, 2, 23));
+
+    await viewModel.showNext();
+    expect(viewModel.state.offset, 0);
+    await viewModel.showNext();
+    expect(viewModel.state.offset, 0, reason: 'never past today');
+
+    await viewModel.selectPeriod(UsageReportPeriod.monthly);
+    await viewModel.showPrevious();
+    expect(repository.requests.last, (DateTime(2026, 2), DateTime(2026, 3)));
+
+    await viewModel.selectPeriod(UsageReportPeriod.yearly);
+    expect(viewModel.state.offset, 0, reason: 'a new period starts at today');
+    await viewModel.showPrevious();
+    expect(repository.requests.last, (DateTime(2025), DateTime(2026)));
+  });
 }

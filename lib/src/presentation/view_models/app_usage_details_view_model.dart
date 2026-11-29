@@ -174,7 +174,12 @@ class AppUsageDetailsViewModel extends StateNotifier<AppUsageDetailsState> {
   Future<void> load({UsageDetailsPeriod? period}) async {
     final generation = ++_loadGeneration;
     final selectedPeriod = period ?? state.period;
+    // Keep the current numbers on screen while the new period loads, so the
+    // page is not swapped for a spinner and does not jump back to the top.
     state = AppUsageDetailsState(
+      points: state.points,
+      sessions: state.sessions,
+      changeFromYesterdayPercent: state.changeFromYesterdayPercent,
       period: selectedPeriod,
       chart: state.chart,
       isLoading: true,

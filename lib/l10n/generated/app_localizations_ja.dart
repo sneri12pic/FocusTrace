@@ -745,6 +745,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportsEmpty => 'このレポートを作成するためのローカルデータがまだ十分ではありません。';
 
   @override
+  String get reportsScreenTime => 'スクリーンタイム';
+
+  @override
+  String get reportsPeakUsage => '利用のピーク';
+
+  @override
+  String get reportsNoHourlyData => 'この期間の時間別データはありません。';
+
+  @override
   String get settingsTitle => '設定';
 
   @override
@@ -800,10 +809,40 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageTitle => '言語';
 
   @override
+  String get settingsVibrationTitle => 'バイブレーション';
+
+  @override
+  String get settingsVibrationSubtitle => '保存、切り替え、ブロック時に軽く振動します';
+
+  @override
+  String get settingsInteractionsSection => '操作のフィードバック';
+
+  @override
+  String get settingsNotificationsTitle => '通知';
+
+  @override
+  String get settingsNotificationsSubtitle => '制限の警告とリマインダー。端末の設定を開きます。';
+
+  @override
   String get settingsLanguageSystemDefault => 'システムのデフォルト';
 
   @override
   String get settingsChooseLanguage => '言語を選択';
+
+  @override
+  String get settingsThemeTitle => 'テーマ';
+
+  @override
+  String get settingsChooseTheme => 'テーマを選択';
+
+  @override
+  String get themeMidnight => 'ミッドナイト';
+
+  @override
+  String get themePaper => 'ペーパー';
+
+  @override
+  String get themePeachRose => 'ピーチローズ';
 
   @override
   String get settingsLanguageUpdateError => '言語設定を適用できませんでした。もう一度お試しください。';
@@ -1655,4 +1694,34 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsClearDataHealth =>
       'Health Connect からの取り込みはオフになり、取り込んだワークアウトは削除されます。Health Connect 内のデータは変わりません。';
+
+  @override
+  String get preferredUsageTitle => '希望の利用時間';
+
+  @override
+  String get preferredUsageBody =>
+      'カテゴリやアプリごとに、1日に使いたい時間を選びます。ブロックはされません。その時間に近づいたときと達したときに、画面の周りに赤い枠が表示されます。';
+
+  @override
+  String get preferredUsageAddCategory => 'カテゴリを追加';
+
+  @override
+  String get preferredUsageAddApp => 'アプリを追加';
+
+  @override
+  String preferredUsagePerDay(String duration) {
+    return '1日 $duration';
+  }
+
+  @override
+  String get preferredUsageRemove => '削除';
+
+  @override
+  String get usageByCategory => 'カテゴリ別の使用時間';
+
+  @override
+  String get usageCategoryOther => 'その他';
+
+  @override
+  String get usageListShowMore => 'もっと見る';
 }

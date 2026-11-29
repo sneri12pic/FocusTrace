@@ -147,6 +147,20 @@ No large opportunistic refactors during focused feature work.
 
 ## Verification
 
+### UI changes across themes
+
+Treat a screen change as applying to every supported appearance. Locate the
+theme registry on the target branch and identify its selectable themes before
+editing. Reuse shared widgets, typography, and semantic color pairs from the
+active theme (for example, primaryContainer and onPrimaryContainer). When a
+new design role needs palette-specific values, define it for every theme in
+the same change. Preserve intentional differences between palettes.
+
+Exercise the affected screen and interaction states across the registered
+themes. Prefer a widget test driven by the production theme registry. If
+theme work lives in a different worktree, distinguish representative scheme
+tests from verification of the actual named themes in the progress entry.
+
 Run the narrowest meaningful check first, then broader relevant tests.
 
 Distinguish **pass**, **fail**, **unavailable**, and **blocked** exactly. Never

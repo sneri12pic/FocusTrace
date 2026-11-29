@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
+import '../haptics.dart';
 import '../providers.dart';
 import 'app_category_widgets.dart';
 import 'app_icon_avatar.dart';
@@ -107,12 +108,14 @@ class _RoutineAppPickerState extends ConsumerState<RoutineAppPicker> {
   void _toggle(String key) {
     final next = {...widget.selected};
     next.contains(key) ? next.remove(key) : next.add(key);
+    Haptics.tick();
     widget.onChanged(next);
   }
 
   void _toggleAll(List<String> keys) {
     final next = {...widget.selected};
     _state(keys) == _Selection.all ? next.removeAll(keys) : next.addAll(keys);
+    Haptics.tick();
     widget.onChanged(next);
   }
 
@@ -173,7 +176,7 @@ class _RoutineAppPickerState extends ConsumerState<RoutineAppPicker> {
                   _FilterChip(
                     label: l.usageCategoryLabel(category),
                     icon: category.icon,
-                    color: category.color,
+                    color: category.colorIn(context),
                     selected: _category == category,
                     selection: _state([
                       for (final app in _ordered)
@@ -187,7 +190,7 @@ class _RoutineAppPickerState extends ConsumerState<RoutineAppPicker> {
         if (_category != null)
           _PickerRow(
             key: ValueKey('routine-picker-category-${_category!.name}'),
-            leading: Icon(_category!.icon, color: _category!.color),
+            leading: Icon(_category!.icon, color: _category!.colorIn(context)),
             title: l.routinePickerSelectCategory(
               l.usageCategoryLabel(_category!),
             ),

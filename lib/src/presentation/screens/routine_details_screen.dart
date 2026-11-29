@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/block_routine.dart';
 import '../../domain/models/restriction_rule.dart';
@@ -307,7 +308,7 @@ class _RoutineDetailsScreenState extends ConsumerState<RoutineDetailsScreen>
     final selected = await showModalBottomSheet<List<AppUsageSummary>>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0D111A),
+      backgroundColor: AppPalette.of(context).sheet,
       builder: (context) => _AddAppsSheet(apps: available),
     );
     if (selected == null || selected.isEmpty || !mounted) return;

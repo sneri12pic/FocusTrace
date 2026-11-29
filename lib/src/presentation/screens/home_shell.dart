@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_theme.dart';
 import '../localization/app_localizations_x.dart';
 import 'dashboard_screen.dart';
 import 'restrictions_screen.dart';
@@ -43,7 +44,7 @@ class _HomeShellState extends State<HomeShell> {
       ),
       // Compact icon row on a semi-transparent dark strip.
       bottomNavigationBar: ColoredBox(
-        color: const Color(0xB3070A10),
+        color: AppPalette.of(context).navStrip,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.only(top: 2, bottom: 4),
@@ -99,7 +100,15 @@ class _NavIcon extends StatelessWidget {
       iconSize: 22,
       onPressed: onTap,
       isSelected: selected,
-      color: selected ? Theme.of(context).colorScheme.primary : Colors.white,
+      color: selected
+          ? Theme.of(context).colorScheme.primary
+          : AppPalette.of(context).ink,
+      // A soft pill marks the current tab, not colour alone.
+      style: IconButton.styleFrom(
+        backgroundColor: selected
+            ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.14)
+            : null,
+      ),
       icon: Icon(icon),
     );
   }

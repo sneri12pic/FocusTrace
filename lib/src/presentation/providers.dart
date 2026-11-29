@@ -30,6 +30,7 @@ import '../domain/repositories/report_repository.dart';
 import '../domain/repositories/settings_repository.dart';
 import '../domain/repositories/sync_repository.dart';
 import '../domain/repositories/usage_repository.dart';
+import 'app_theme.dart';
 import 'view_models/app_language_view_model.dart';
 import 'view_models/app_categories_view_model.dart';
 import '../domain/models/usage_item.dart';
@@ -114,6 +115,11 @@ final dataTransferRepositoryProvider = Provider<DataTransferRepository>((ref) {
 final appLanguageRepositoryProvider = Provider<AppLanguageRepository>(
   (ref) => AppLanguageRepositoryImpl(ref.watch(localDataSourceProvider)),
 );
+
+final appThemeProvider =
+    StateNotifierProvider<AppThemeNotifier, AppThemeChoice>(
+      (ref) => AppThemeNotifier(ref.watch(localDataSourceProvider)),
+    );
 
 final platformLocaleDataSourceProvider = Provider<PlatformLocaleDataSource>((
   ref,
@@ -371,6 +377,10 @@ final restrictionsViewModelProvider =
         reportRepository: ref.watch(reportRepositoryProvider),
       );
       viewModel.load();
+      ref.listen(
+        appCategoriesViewModelProvider,
+        (_, _) => viewModel.resyncPreferredLimits(),
+      );
       return viewModel;
     });
 

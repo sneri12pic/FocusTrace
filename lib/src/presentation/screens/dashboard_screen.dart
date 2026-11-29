@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../domain/models/platform_capabilities.dart';
 import '../../performance/dashboard_performance.dart';
 import '../localization/app_localizations_x.dart';
+import '../haptics.dart';
 import '../providers.dart';
 import '../view_models/dashboard_view_model.dart';
 import '../widgets/permission_card.dart';
@@ -20,6 +21,9 @@ class DashboardScreen extends ConsumerStatefulWidget {
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen>
     with WidgetsBindingObserver {
+  // Kept here so it survives refreshes and days loading.
+  bool _categoriesExpanded = false;
+
   @override
   void initState() {
     super.initState();
@@ -59,6 +63,14 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
       if (next.status.lastUpdatedAt != previous?.status.lastUpdatedAt) {
         dashboardViewModel.refreshSilently();
       }
+    });
+
+    // Every restriction and routine save, toggle and delete ends here. The
+    // dashboard stays mounted under pushed sheets, so one listener covers all.
+    ref.read(hapticsEnabledProvider); // loads the saved Vibration setting
+    ref.listen(restrictionsViewModelProvider, (previous, next) {
+      if (previous?.isSaving != true || next.isSaving) return;
+      next.errorMessage == null ? Haptics.confirm() : Haptics.refuse();
     });
 
     return Scaffold(
@@ -101,6 +113,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                           summaries: dashboardState.summaries,
                           trendsByAppKey: dashboardState.trendsByAppKey,
                           isToday: dashboardState.isToday,
+                          selectedDate: dashboardState.selectedDate,
+                          categoriesExpanded: _categoriesExpanded,
+                          onCategoriesToggled: () => setState(
+                            () => _categoriesExpanded = !_categoriesExpanded,
+                          ),
                         ),
                         const SizedBox(height: 12),
                       ],

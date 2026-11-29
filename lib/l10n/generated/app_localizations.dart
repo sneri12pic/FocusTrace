@@ -1389,6 +1389,24 @@ abstract class AppLocalizations {
   /// **'There is not enough local data for this report yet.'**
   String get reportsEmpty;
 
+  /// No description provided for @reportsScreenTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time'**
+  String get reportsScreenTime;
+
+  /// No description provided for @reportsPeakUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak usage'**
+  String get reportsPeakUsage;
+
+  /// No description provided for @reportsNoHourlyData.
+  ///
+  /// In en, this message translates to:
+  /// **'No hourly data for this period.'**
+  String get reportsNoHourlyData;
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -1491,6 +1509,36 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguageTitle;
 
+  /// No description provided for @settingsVibrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get settingsVibrationTitle;
+
+  /// No description provided for @settingsVibrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small taps when you save, toggle or get blocked'**
+  String get settingsVibrationSubtitle;
+
+  /// No description provided for @settingsInteractionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactions'**
+  String get settingsInteractionsSection;
+
+  /// No description provided for @settingsNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit warnings and reminders. Opens your phone settings.'**
+  String get settingsNotificationsSubtitle;
+
   /// No description provided for @settingsLanguageSystemDefault.
   ///
   /// In en, this message translates to:
@@ -1502,6 +1550,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose language'**
   String get settingsChooseLanguage;
+
+  /// No description provided for @settingsThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// No description provided for @settingsChooseTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose theme'**
+  String get settingsChooseTheme;
+
+  /// No description provided for @themeMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get themeMidnight;
+
+  /// No description provided for @themePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get themePaper;
+
+  /// No description provided for @themePeachRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Peach Rose'**
+  String get themePeachRose;
 
   /// No description provided for @settingsLanguageUpdateError.
   ///
@@ -2936,6 +3014,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Health Connect import turns off and imported workouts are deleted. Nothing in Health Connect changes.'**
   String get settingsClearDataHealth;
+
+  /// No description provided for @preferredUsageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred usage time'**
+  String get preferredUsageTitle;
+
+  /// No description provided for @preferredUsageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how long you want to spend each day on a category or an app. Nothing gets blocked: a red outline appears around the screen when you get close to that time and when you reach it.'**
+  String get preferredUsageBody;
+
+  /// No description provided for @preferredUsageAddCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get preferredUsageAddCategory;
+
+  /// No description provided for @preferredUsageAddApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add app'**
+  String get preferredUsageAddApp;
+
+  /// No description provided for @preferredUsagePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} a day'**
+  String preferredUsagePerDay(String duration);
+
+  /// No description provided for @preferredUsageRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get preferredUsageRemove;
+
+  /// No description provided for @usageByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage by category'**
+  String get usageByCategory;
+
+  /// No description provided for @usageCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get usageCategoryOther;
+
+  /// No description provided for @usageListShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get usageListShowMore;
 }
 
 class _AppLocalizationsDelegate

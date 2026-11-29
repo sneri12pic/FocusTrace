@@ -775,6 +775,15 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ainda não há dados locais suficientes para este relatório.';
 
   @override
+  String get reportsScreenTime => 'Tempo de tela';
+
+  @override
+  String get reportsPeakUsage => 'Pico de uso';
+
+  @override
+  String get reportsNoHourlyData => 'Sem dados por hora para este período.';
+
+  @override
   String get settingsTitle => 'Configurações';
 
   @override
@@ -830,10 +839,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsLanguageTitle => 'Idioma';
 
   @override
+  String get settingsVibrationTitle => 'Vibração';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Pequenas vibrações ao salvar, alternar ou ser bloqueado';
+
+  @override
+  String get settingsInteractionsSection => 'Interações';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificações';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Avisos de limite e lembretes. Abre os ajustes do telefone.';
+
+  @override
   String get settingsLanguageSystemDefault => 'Padrão do sistema';
 
   @override
   String get settingsChooseLanguage => 'Escolher idioma';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsChooseTheme => 'Escolher tema';
+
+  @override
+  String get themeMidnight => 'Meia-noite';
+
+  @override
+  String get themePaper => 'Papel';
+
+  @override
+  String get themePeachRose => 'Rosa pêssego';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1732,4 +1773,34 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsClearDataHealth =>
       'A importação do Health Connect é desativada e os treinos importados são excluídos. Nada muda no Health Connect.';
+
+  @override
+  String get preferredUsageTitle => 'Tempo de uso preferido';
+
+  @override
+  String get preferredUsageBody =>
+      'Escolha quanto tempo você quer passar por dia em uma categoria ou um app. Nada é bloqueado: um contorno vermelho aparece ao redor da tela quando você se aproxima desse tempo e quando o atinge.';
+
+  @override
+  String get preferredUsageAddCategory => 'Adicionar categoria';
+
+  @override
+  String get preferredUsageAddApp => 'Adicionar app';
+
+  @override
+  String preferredUsagePerDay(String duration) {
+    return '$duration por dia';
+  }
+
+  @override
+  String get preferredUsageRemove => 'Remover';
+
+  @override
+  String get usageByCategory => 'Uso por categoria';
+
+  @override
+  String get usageCategoryOther => 'Outros';
+
+  @override
+  String get usageListShowMore => 'Mostrar mais';
 }

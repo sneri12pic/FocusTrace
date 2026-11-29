@@ -769,6 +769,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'There is not enough local data for this report yet.';
 
   @override
+  String get reportsScreenTime => 'Screen time';
+
+  @override
+  String get reportsPeakUsage => 'Peak usage';
+
+  @override
+  String get reportsNoHourlyData => 'No hourly data for this period.';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -824,10 +833,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageTitle => 'Language';
 
   @override
+  String get settingsVibrationTitle => 'Vibration';
+
+  @override
+  String get settingsVibrationSubtitle =>
+      'Small taps when you save, toggle or get blocked';
+
+  @override
+  String get settingsInteractionsSection => 'Interactions';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Limit warnings and reminders. Opens your phone settings.';
+
+  @override
   String get settingsLanguageSystemDefault => 'System default';
 
   @override
   String get settingsChooseLanguage => 'Choose language';
+
+  @override
+  String get settingsThemeTitle => 'Theme';
+
+  @override
+  String get settingsChooseTheme => 'Choose theme';
+
+  @override
+  String get themeMidnight => 'Midnight';
+
+  @override
+  String get themePaper => 'Paper';
+
+  @override
+  String get themePeachRose => 'Peach Rose';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1717,4 +1758,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsClearDataHealth =>
       'Health Connect import turns off and imported workouts are deleted. Nothing in Health Connect changes.';
+
+  @override
+  String get preferredUsageTitle => 'Preferred usage time';
+
+  @override
+  String get preferredUsageBody =>
+      'Choose how long you want to spend each day on a category or an app. Nothing gets blocked: a red outline appears around the screen when you get close to that time and when you reach it.';
+
+  @override
+  String get preferredUsageAddCategory => 'Add category';
+
+  @override
+  String get preferredUsageAddApp => 'Add app';
+
+  @override
+  String preferredUsagePerDay(String duration) {
+    return '$duration a day';
+  }
+
+  @override
+  String get preferredUsageRemove => 'Remove';
+
+  @override
+  String get usageByCategory => 'Usage by category';
+
+  @override
+  String get usageCategoryOther => 'Other';
+
+  @override
+  String get usageListShowMore => 'Show more';
 }

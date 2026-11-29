@@ -1,12 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 
 extension UsageCategoryColor on UsageCategory {
+  /// Same hue in every theme; light themes get a darker shade so labels and
+  /// icons on the tinted pill stay readable (WCAG AA on white surfaces).
+  Color colorIn(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light
+      ? switch (this) {
+          UsageCategory.entertainment => const Color(0xFF89600F),
+          UsageCategory.productivity => const Color(0xFF7251A6),
+          UsageCategory.web => const Color(0xFF166A88),
+          UsageCategory.communication => const Color(0xFF1A6E3F),
+          UsageCategory.system => const Color(0xFF536173),
+          UsageCategory.activity => const Color(0xFFA3472B),
+        }
+      : color;
+
+  /// The dark-theme shade, shared by Midnight and Peach Rose.
   Color get color => switch (this) {
     UsageCategory.entertainment => const Color(0xFFFFD166),
     UsageCategory.productivity => const Color(0xFFC4A7FF),
@@ -36,7 +52,7 @@ class CategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Icon(category.icon, size: size, color: category.color);
+      Icon(category.icon, size: size, color: category.colorIn(context));
 }
 
 /// The category tag: a tinted pill with the category's icon and name.
@@ -56,7 +72,7 @@ class CategoryPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = category.color;
+    final color = category.colorIn(context);
     final style =
         (compact
                 ? Theme.of(context).textTheme.labelSmall
@@ -153,7 +169,7 @@ class AppCategoryTag extends ConsumerWidget {
               : () => showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
-                  backgroundColor: const Color(0xFF0D111A),
+                  backgroundColor: AppPalette.of(context).sheet,
                   builder: (context) => _CategoryPicker(
                     summary: summary,
                     initialCategory: overrides[summary.appKey],
