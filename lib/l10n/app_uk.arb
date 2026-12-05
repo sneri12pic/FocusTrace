@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "Ставити застосунки на паузу, коли перевищую",
   "onboardingPauseBody": "Показує екран паузи, щойно вибраний застосунок перевищить свій час.",
-  "onboardingLetsGo": "Почнімо"
+  "onboardingLetsGo": "Почнімо",
+  "stpTitle": "Звички екранного часу",
+  "stpSubtitle": "Ваші цифрові звички з першого погляду.",
+  "stpThisMonth": "Цей місяць",
+  "stpPreviousPeriod": "Попередній період",
+  "stpNextPeriod": "Наступний період",
+  "stpEmpty": "За цей період використання не записано.",
+  "stpTotalsOnly": "За цей період записано лише підсумки, тому хронології немає.",
+  "stpTapHint": "Торкніться блоку, щоб побачити деталі.",
+  "stpTimelineToday": "Хронологія сьогодні",
+  "stpTimelineDay": "Хронологія дня",
+  "stpTimelineWeek": "Хронологія тижня",
+  "stpTimelineMonth": "Хронологія місяця",
+  "stpLongestSession": "Найдовший сеанс",
+  "stpPeakEntertainment": "Пік розваг",
+  "stpNotEnoughData": "Поки замало даних",
+  "stpPeakTotal": "{duration} розваг",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "Активно {active} з {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "Активні години",
+  "stpZoomFullDay": "Увесь день",
+  "stpNoRecords": "Немає записів",
+  "stpUpcoming": "Попереду",
+  "stpSelectDay": "Торкніться дня, щоб побачити його хронологію.",
+  "stpApps": "Застосунки в цьому блоці",
+  "stpTotalsOnlyShort": "Лише підсумки"
 }

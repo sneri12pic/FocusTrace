@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "Apps pausieren, wenn ich drüber bin",
   "onboardingPauseBody": "Zeigt einen Pausebildschirm, sobald eine gewählte App ihre Zeit überschreitet.",
-  "onboardingLetsGo": "Los geht's"
+  "onboardingLetsGo": "Los geht's",
+  "stpTitle": "Muster der Bildschirmzeit",
+  "stpSubtitle": "Deine digitalen Gewohnheiten auf einen Blick.",
+  "stpThisMonth": "Diesen Monat",
+  "stpPreviousPeriod": "Vorheriger Zeitraum",
+  "stpNextPeriod": "Nächster Zeitraum",
+  "stpEmpty": "Für diesen Zeitraum wurde keine Nutzung erfasst.",
+  "stpTotalsOnly": "Für diesen Zeitraum wurden nur Summen erfasst, daher gibt es keine Zeitleiste.",
+  "stpTapHint": "Tippe auf einen Block für Details.",
+  "stpTimelineToday": "Zeitleiste von heute",
+  "stpTimelineDay": "Tageszeitleiste",
+  "stpTimelineWeek": "Wochenzeitleiste",
+  "stpTimelineMonth": "Monatszeitleiste",
+  "stpLongestSession": "Längste Sitzung",
+  "stpPeakEntertainment": "Meiste Unterhaltung",
+  "stpNotEnoughData": "Noch nicht genug Daten",
+  "stpPeakTotal": "{duration} Unterhaltung",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "Aktiv {active} von {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "Aktive Stunden",
+  "stpZoomFullDay": "Ganzer Tag",
+  "stpNoRecords": "Keine Daten",
+  "stpUpcoming": "Demnächst",
+  "stpSelectDay": "Tippe auf einen Tag, um seine Zeitleiste zu sehen.",
+  "stpApps": "Apps in diesem Block",
+  "stpTotalsOnlyShort": "Nur Summen"
 }

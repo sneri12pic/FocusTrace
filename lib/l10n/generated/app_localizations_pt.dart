@@ -1867,4 +1867,81 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onboardingLetsGo => 'Vamos lá';
+
+  @override
+  String get stpTitle => 'Padrões de tempo de tela';
+
+  @override
+  String get stpSubtitle => 'Seus hábitos digitais num relance.';
+
+  @override
+  String get stpThisMonth => 'Este mês';
+
+  @override
+  String get stpPreviousPeriod => 'Período anterior';
+
+  @override
+  String get stpNextPeriod => 'Próximo período';
+
+  @override
+  String get stpEmpty => 'Nenhum uso registrado neste período.';
+
+  @override
+  String get stpTotalsOnly =>
+      'Só os totais foram registrados neste período, então não há linha do tempo.';
+
+  @override
+  String get stpTapHint => 'Toque num bloco para ver detalhes.';
+
+  @override
+  String get stpTimelineToday => 'Linha do tempo de hoje';
+
+  @override
+  String get stpTimelineDay => 'Linha do tempo diária';
+
+  @override
+  String get stpTimelineWeek => 'Linha do tempo semanal';
+
+  @override
+  String get stpTimelineMonth => 'Linha do tempo mensal';
+
+  @override
+  String get stpLongestSession => 'Sessão mais longa';
+
+  @override
+  String get stpPeakEntertainment => 'Pico de entretenimento';
+
+  @override
+  String get stpNotEnoughData => 'Ainda não há dados suficientes';
+
+  @override
+  String stpPeakTotal(String duration) {
+    return '$duration de entretenimento';
+  }
+
+  @override
+  String stpActiveOf(String active, String elapsed) {
+    return 'Ativo $active de $elapsed';
+  }
+
+  @override
+  String get stpZoomActive => 'Horas ativas';
+
+  @override
+  String get stpZoomFullDay => 'Dia inteiro';
+
+  @override
+  String get stpNoRecords => 'Sem registros';
+
+  @override
+  String get stpUpcoming => 'Em breve';
+
+  @override
+  String get stpSelectDay => 'Toque num dia para ver a linha do tempo.';
+
+  @override
+  String get stpApps => 'Apps neste bloco';
+
+  @override
+  String get stpTotalsOnlyShort => 'Só totais';
 }
