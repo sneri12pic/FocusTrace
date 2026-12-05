@@ -176,7 +176,7 @@ class _RoutineAppPickerState extends ConsumerState<RoutineAppPicker> {
                   _FilterChip(
                     label: l.usageCategoryLabel(category),
                     icon: category.icon,
-                    color: category.color,
+                    color: category.colorIn(context),
                     selected: _category == category,
                     selection: _state([
                       for (final app in _ordered)
@@ -190,7 +190,7 @@ class _RoutineAppPickerState extends ConsumerState<RoutineAppPicker> {
         if (_category != null)
           _PickerRow(
             key: ValueKey('routine-picker-category-${_category!.name}'),
-            leading: Icon(_category!.icon, color: _category!.color),
+            leading: Icon(_category!.icon, color: _category!.colorIn(context)),
             title: l.routinePickerSelectCategory(
               l.usageCategoryLabel(_category!),
             ),

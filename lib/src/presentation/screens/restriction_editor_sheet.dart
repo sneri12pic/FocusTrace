@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'restriction_setup_form.dart';
+import '../app_theme.dart';
 import '../view_models/restriction_insights.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,8 +10,6 @@ import '../../domain/models/restriction_rule.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 import '../widgets/usage_calendar.dart';
-
-const _sheetColor = Color(0xFF0D111A);
 
 /// Days of history behind the schedule dial.
 const scheduleUsageDays = 7;
@@ -57,7 +56,7 @@ Future<RestrictionRule?> showRestrictionEditor(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: _sheetColor,
+    backgroundColor: AppPalette.of(context).sheet,
     // Slides up over part of the screen; drag the handle, the header, or the
     // content from its top down to close it.
     showDragHandle: true,

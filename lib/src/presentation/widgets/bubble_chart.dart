@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../app_theme.dart';
 import '../../domain/models/usage_item.dart';
 import '../../performance/dashboard_performance.dart';
 import 'bubble_tooltip.dart';
@@ -181,7 +182,11 @@ class _BubbleChartState extends State<BubbleChart>
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(child: _PulsingGlow(listenable: _pulseController)),
-          Positioned.fill(child: CustomPaint(painter: _ScaleRingPainter())),
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _ScaleRingPainter(AppPalette.of(context).ink),
+            ),
+          ),
           for (final bubble in layout)
             Positioned(
               left: bubble.center.dx - bubble.radius,
@@ -443,6 +448,10 @@ class _PulsingGlow extends StatelessWidget {
 }
 
 class _ScaleRingPainter extends CustomPainter {
+  _ScaleRingPainter(this.ink);
+
+  final Color ink;
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2 + 10);
@@ -450,7 +459,7 @@ class _ScaleRingPainter extends CustomPainter {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = Colors.white.withValues(alpha: 0.08);
+      ..color = ink.withValues(alpha: 0.08);
 
     for (final factor in const [0.36, 0.62, 0.88]) {
       canvas.drawCircle(center, maxRadius * factor, paint);
@@ -458,7 +467,7 @@ class _ScaleRingPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(_ScaleRingPainter oldDelegate) => oldDelegate.ink != ink;
 }
 
 double _clamp(double value, double min, double max) {

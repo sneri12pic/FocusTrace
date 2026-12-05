@@ -1,15 +1,39 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../domain/models/app_language.dart';
+import '../app_theme.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 import '../view_models/settings_view_model.dart';
 import '../widgets/interactions_card.dart';
+import '../widgets/preferred_limits_editor.dart';
 import '../widgets/sync_account_card.dart';
 import 'health_connect_screen.dart';
 import 'reports_screen.dart';
+
+class _PreferredUsageScreen extends StatelessWidget {
+  const _PreferredUsageScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.preferredUsageTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l10n.preferredUsageBody),
+          const SizedBox(height: 16),
+          const PreferredLimitsEditor(),
+        ],
+      ),
+    );
+  }
+}
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -59,6 +83,16 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 if (appLanguageState.hasError)
                   _CardError(l10n.settingsLanguageUpdateError),
+                ListTile(
+                  key: const ValueKey('settings-theme'),
+                  leading: const Icon(Icons.palette_outlined),
+                  title: Text(l10n.settingsThemeTitle),
+                  subtitle: Text(
+                    _themeName(context, ref.watch(appThemeProvider)),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _showThemeDialog(context, ref),
+                ),
               ],
             ),
           ),
@@ -83,6 +117,21 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             const _HealthConnectTile(),
           ],
+          const SizedBox(height: 12),
+          Card(
+            elevation: 0,
+            child: ListTile(
+              key: const ValueKey('settings-preferred-usage'),
+              leading: const Icon(Icons.timelapse),
+              title: Text(l10n.preferredUsageTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (context) => const _PreferredUsageScreen(),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 12),
           Card(
             elevation: 0,
@@ -288,6 +337,50 @@ class SettingsScreen extends ConsumerWidget {
         .updateLanguage(selectedLanguage);
   }
 
+  Future<void> _showThemeDialog(BuildContext context, WidgetRef ref) async {
+    final current = ref.read(appThemeProvider);
+    final selected = await showDialog<AppThemeChoice>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(dialogContext.l10n.settingsChooseTheme),
+        contentPadding: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final choice in AppThemeChoice.values)
+              RadioListTile<AppThemeChoice>(
+                value: choice,
+                // ignore: deprecated_member_use
+                groupValue: current,
+                title: Text(_themeName(dialogContext, choice)),
+                secondary: _ThemeSwatch(choice),
+                controlAffinity: ListTileControlAffinity.trailing,
+                // ignore: deprecated_member_use
+                onChanged: (selection) =>
+                    Navigator.of(dialogContext).pop(selection),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(dialogContext.l10n.settingsCancel),
+          ),
+        ],
+      ),
+    );
+    if (selected != null) {
+      await ref.read(appThemeProvider.notifier).select(selected);
+    }
+  }
+
+  String _themeName(BuildContext context, AppThemeChoice choice) =>
+      switch (choice) {
+        AppThemeChoice.midnight => context.l10n.themeMidnight,
+        AppThemeChoice.paper => context.l10n.themePaper,
+        AppThemeChoice.peachRose => context.l10n.themePeachRose,
+      };
+
   String _languageName(BuildContext context, AppLanguage language) {
     return switch (language) {
       AppLanguage.system => context.l10n.settingsLanguageSystemDefault,
@@ -332,6 +425,8 @@ class SettingsScreen extends ConsumerWidget {
         await ref
             .read(appLanguageViewModelProvider.notifier)
             .restoreAfterDataClear();
+        // Cosmetic preference; never hold the clear flow on it.
+        unawaited(ref.read(appThemeProvider.notifier).restoreAfterDataClear());
         await ref.read(restrictionsViewModelProvider.notifier).load();
         // Imported workouts live outside the app database; delete them too.
         if (healthConnectSupported) {
@@ -630,6 +725,29 @@ class _ConfirmSheetState extends State<_ConfirmSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Background circle with the accent dot, so each option previews itself.
+class _ThemeSwatch extends StatelessWidget {
+  const _ThemeSwatch(this.choice);
+
+  final AppThemeChoice choice;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = buildAppTheme(choice).colorScheme;
+    return Container(
+      width: 32,
+      height: 32,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        shape: BoxShape.circle,
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
+      ),
+      child: CircleAvatar(radius: 7, backgroundColor: scheme.primary),
     );
   }
 }

@@ -5,11 +5,13 @@ import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/daily_app_usage.dart';
 import '../../domain/models/restriction_rule.dart';
 import '../../domain/models/usage_item.dart';
+import '../app_theme.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 import '../view_models/usage_bubble_view_model.dart';
 import '../widgets/bubble_chart.dart';
 import '../widgets/app_category_widgets.dart';
+import '../widgets/category_usage_section.dart';
 import '../widgets/summary_tile.dart';
 import 'restriction_editor_sheet.dart';
 
@@ -18,12 +20,20 @@ class UsageBubbleScreen extends ConsumerWidget {
     required this.summaries,
     required this.trendsByAppKey,
     required this.isToday,
+    required this.selectedDate,
+    required this.categoriesExpanded,
+    required this.onCategoriesToggled,
     super.key,
   });
 
   final List<AppUsageSummary> summaries;
   final Map<String, UsageTrend> trendsByAppKey;
   final bool isToday;
+  final DateTime selectedDate;
+
+  /// Owned by the dashboard: this screen leaves the tree while a day loads.
+  final bool categoriesExpanded;
+  final VoidCallback onCategoriesToggled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,6 +43,10 @@ class UsageBubbleScreen extends ConsumerWidget {
         ref.watch(appCategoriesViewModelProvider).asData?.value ??
         const <String, UsageCategory>{};
     final items = viewModel.itemsFor(summaries, categoryOverrides: overrides);
+    final categoryUsage = viewModel.categoryUsageFor(
+      summaries,
+      categoryOverrides: overrides,
+    );
     final categorySeconds = <UsageCategory, int>{};
     for (final summary in summaries) {
       final category = resolveUsageCategory(summary, overrides);
@@ -68,95 +82,99 @@ class UsageBubbleScreen extends ConsumerWidget {
           )
         : const <String>{};
 
-    return Theme(
-      data: ThemeData(
-        brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5BC0EB),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
-      child: Builder(
-        builder: (context) {
-          final theme = Theme.of(context);
-          return Column(
-            children: [
-              _SectionCard(
-                children: [
-                  Text(
-                    context.l10n.usageBubblesTitle,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                    ),
+    return Builder(
+      builder: (context) {
+        final theme = Theme.of(context);
+        return Column(
+          children: [
+            _SectionCard(
+              children: [
+                Text(
+                  context.l10n.usageBubblesTitle,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: AppPalette.of(context).ink,
+                    fontWeight: FontWeight.w800,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    context.l10n.usageBubblesDescription,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.68),
-                    ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.usageBubblesDescription,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppPalette.of(context).ink.withValues(alpha: 0.68),
                   ),
-                  const SizedBox(height: 14),
-                  BubbleChart(
-                    items: items,
-                    selectedItem: selectedItem,
-                    blockedItemIds: blockedItemIds,
-                    nearLimitItemIds: nearLimitItemIds,
-                    onItemSelected: viewModel.selectItem,
-                    onItemLongPressed: isToday
-                        ? (item) => _showBubbleActions(
-                            context,
-                            ref,
-                            item,
-                            isBlocked: blockedItemIds.contains(item.id),
-                          )
-                        : null,
-                    onSelectionDismissed: viewModel.clearSelection,
-                  ),
-                ],
+                ),
+                const SizedBox(height: 14),
+                BubbleChart(
+                  items: items,
+                  selectedItem: selectedItem,
+                  blockedItemIds: blockedItemIds,
+                  nearLimitItemIds: nearLimitItemIds,
+                  onItemSelected: viewModel.selectItem,
+                  onItemLongPressed: isToday
+                      ? (item) => _showBubbleActions(
+                          context,
+                          ref,
+                          item,
+                          isBlocked: blockedItemIds.contains(item.id),
+                        )
+                      : null,
+                  onSelectionDismissed: viewModel.clearSelection,
+                ),
+              ],
+            ),
+            if (categoryUsage.isEmpty)
+              const SizedBox(height: 12)
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: CategoryUsageSection(
+                  rows: categoryUsage,
+                  expanded: categoriesExpanded,
+                  onToggle: onCategoriesToggled,
+                ),
               ),
-              const SizedBox(height: 12),
-              _SectionCard(
-                children: [
-                  Text(
-                    context.l10n.usageBubblesCurrentList,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                    ),
+            _SectionCard(
+              children: [
+                Text(
+                  context.l10n.usageBubblesCurrentList,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: AppPalette.of(context).ink,
+                    fontWeight: FontWeight.w800,
                   ),
-                  const SizedBox(height: 10),
-                  _EdgeToEdgeChipRow(
-                    children: [
-                      for (final category in [null, ...rankedCategories])
-                        _CategoryFilterChip(
-                          category: category,
-                          seconds: category == null
-                              ? null
-                              : categorySeconds[category],
-                          selected: selectedCategory == category,
-                          onSelected: () => viewModel.selectCategory(category),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  for (final summary in summaries)
-                    if (selectedCategory == null ||
-                        resolveUsageCategory(summary, overrides) ==
-                            selectedCategory)
-                      SummaryTile(
-                        summary,
-                        isToday: isToday,
-                        trend: trendsByAppKey[summary.appKey],
+                ),
+                const SizedBox(height: 10),
+                _EdgeToEdgeChipRow(
+                  children: [
+                    for (final category in [null, ...rankedCategories])
+                      _CategoryFilterChip(
+                        category: category,
+                        seconds: category == null
+                            ? null
+                            : categorySeconds[category],
+                        selected: selectedCategory == category,
+                        onSelected: () => viewModel.selectCategory(category),
                       ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                _CurrentAppList(
+                  // A new day starts again from its first ten apps.
+                  key: ValueKey(selectedDate),
+                  summaries: [
+                    for (final summary in summaries)
+                      if (selectedCategory == null ||
+                          resolveUsageCategory(summary, overrides) ==
+                              selectedCategory)
+                        summary,
+                  ],
+                  trendsByAppKey: trendsByAppKey,
+                  isToday: isToday,
+                ),
+              ],
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -186,7 +204,7 @@ class UsageBubbleScreen extends ConsumerWidget {
 
     final action = await showModalBottomSheet<_BubbleAction>(
       context: context,
-      backgroundColor: const Color(0xFF0D111A),
+      backgroundColor: AppPalette.of(context).sheet,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -243,6 +261,64 @@ class UsageBubbleScreen extends ConsumerWidget {
 }
 
 enum _BubbleAction { unblockNow, restrict }
+
+class _CurrentAppList extends StatefulWidget {
+  const _CurrentAppList({
+    required this.summaries,
+    required this.trendsByAppKey,
+    required this.isToday,
+    super.key,
+  });
+
+  static const _collapsedCount = 10;
+
+  final List<AppUsageSummary> summaries;
+  final Map<String, UsageTrend> trendsByAppKey;
+  final bool isToday;
+
+  @override
+  State<_CurrentAppList> createState() => _CurrentAppListState();
+}
+
+class _CurrentAppListState extends State<_CurrentAppList> {
+  bool _showAll = false;
+
+  @override
+  Widget build(BuildContext context) {
+    // The app key breaks ties, so equal rows keep their place across refreshes.
+    final sorted = [...widget.summaries]
+      ..sort((first, second) {
+        final bySeconds = second.totalDurationSeconds.compareTo(
+          first.totalDurationSeconds,
+        );
+        return bySeconds != 0
+            ? bySeconds
+            : first.appKey.compareTo(second.appKey);
+      });
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final summary
+            in _showAll ? sorted : sorted.take(_CurrentAppList._collapsedCount))
+          SummaryTile(
+            summary,
+            isToday: widget.isToday,
+            trend: widget.trendsByAppKey[summary.appKey],
+          ),
+        if (sorted.length > _CurrentAppList._collapsedCount)
+          TextButton(
+            key: const ValueKey('current-list-toggle'),
+            onPressed: () => setState(() => _showAll = !_showAll),
+            child: Text(
+              _showAll
+                  ? context.l10n.usageListShowLess
+                  : context.l10n.usageListShowMore,
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 /// Scrolls through the card's side padding to its border and fades out there,
 /// so chips slide away softly instead of being cut at the content edge.
@@ -311,7 +387,8 @@ class _CategoryFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = this.category;
-    final accent = category?.color ?? Colors.white;
+    final accent =
+        category?.colorIn(context) ?? AppPalette.of(context).selectedChip;
     return ChoiceChip(
       key: ValueKey('category-filter-${category?.name ?? 'all'}'),
       selected: selected,
@@ -320,12 +397,14 @@ class _CategoryFilterChip extends StatelessWidget {
       side: BorderSide(
         color: selected
             ? accent.withValues(alpha: 0.55)
-            : Colors.white.withValues(alpha: 0.06),
+            : AppPalette.of(context).ink.withValues(alpha: 0.06),
       ),
-      backgroundColor: Colors.white.withValues(alpha: 0.05),
+      backgroundColor: AppPalette.of(context).ink.withValues(alpha: 0.05),
       selectedColor: accent.withValues(alpha: 0.18),
       labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-        color: selected ? accent : Colors.white.withValues(alpha: 0.72),
+        color: selected
+            ? accent
+            : AppPalette.of(context).ink.withValues(alpha: 0.72),
         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
       ),
       avatar: category == null ? null : CategoryIcon(category),
@@ -340,9 +419,8 @@ class _CategoryFilterChip extends StatelessWidget {
                 text:
                     '  ${context.l10n.compactDuration(Duration(seconds: seconds))}',
                 style: TextStyle(
-                  color: (selected ? accent : Colors.white).withValues(
-                    alpha: 0.6,
-                  ),
+                  color: (selected ? accent : AppPalette.of(context).ink)
+                      .withValues(alpha: 0.6),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -364,9 +442,11 @@ class _SectionCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFF0D111A),
+        color: AppPalette.of(context).sheet,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        border: Border.all(
+          color: AppPalette.of(context).ink.withValues(alpha: 0.08),
+        ),
       ),
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
       child: Column(

@@ -21,7 +21,10 @@ Color trendColor(
 Color difficultyColor(ThemeData theme, int difficultyIndex) =>
     switch (difficultyIndex) {
       0 => trendColor(theme, isFlat: false, isIncrease: false),
-      1 => const Color(0xFFFFD166),
+      1 =>
+        theme.brightness == Brightness.dark
+            ? const Color(0xFFFFD166)
+            : const Color(0xFF8A5A00),
       _ => trendColor(theme, isFlat: false, isIncrease: true),
     };
 

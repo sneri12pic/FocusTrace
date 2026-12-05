@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/models/usage_item.dart';
+import '../app_theme.dart';
 import '../localization/app_localizations_x.dart';
 
 class UsageBubble extends StatelessWidget {
@@ -28,7 +29,10 @@ class UsageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final diameter = radius * 2;
-    final colors = _colorsFor(item.name);
+    final palette = AppPalette.of(context);
+    final colors = palette.bubbleGradients == null
+        ? _colorsFor(item.name)
+        : _stablePick(palette.bubbleGradients!, item.name);
     final category = context.l10n.usageCategoryLabel(item.category);
 
     return Semantics(
@@ -79,8 +83,8 @@ class UsageBubble extends StatelessWidget {
                     color: isNearLimit
                         ? warningColor.withValues(alpha: 0.65 + 0.3 * pulse)
                         : isSelected
-                        ? Colors.white.withValues(alpha: 0.9)
-                        : Colors.white.withValues(alpha: 0.22),
+                        ? palette.ink.withValues(alpha: 0.9)
+                        : palette.ink.withValues(alpha: 0.22),
                     width: isNearLimit
                         ? 2 + pulse
                         : isSelected
@@ -90,7 +94,7 @@ class UsageBubble extends StatelessWidget {
                   boxShadow: [
                     BoxShadow(
                       color: colors.last.withValues(
-                        alpha: isSelected ? 0.5 : 0.3,
+                        alpha: (isSelected ? 0.5 : 0.3) * palette.bubbleShadow,
                       ),
                       blurRadius: isSelected ? 24 : 14,
                       offset: const Offset(0, 8),
@@ -176,6 +180,10 @@ class _BubbleContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconSize = (radius * 0.58).clamp(18.0, 34.0);
     final iconBytes = item.iconBytes;
+    // Pastel Peach Rose bubbles are light, so the fallback icon goes dark.
+    final iconColor = AppPalette.of(context).bubbleGradients != null
+        ? Theme.of(context).colorScheme.surface
+        : Colors.white;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -190,18 +198,24 @@ class _BubbleContent extends StatelessWidget {
               cacheWidth: 132,
               fit: BoxFit.cover,
               gaplessPlayback: true,
-              errorBuilder: (context, error, stackTrace) => Icon(
-                _iconFor(item.name),
-                color: Colors.white,
-                size: iconSize,
-              ),
+              errorBuilder: (context, error, stackTrace) =>
+                  Icon(_iconFor(item.name), color: iconColor, size: iconSize),
             ),
           )
         else
-          Icon(_iconFor(item.name), color: Colors.white, size: iconSize),
+          Icon(_iconFor(item.name), color: iconColor, size: iconSize),
       ],
     );
   }
+}
+
+/// Same gradient for the same app name on every run and refresh.
+List<Color> _stablePick(List<List<Color>> gradients, String name) {
+  final hash = name.codeUnits.fold<int>(
+    17,
+    (h, c) => (h * 31 + c) & 0x7fffffff,
+  );
+  return gradients[hash % gradients.length];
 }
 
 List<Color> _colorsFor(String name) {

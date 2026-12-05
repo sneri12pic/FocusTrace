@@ -193,3 +193,41 @@ internal fun View.playBlockHaptic() {
         .getBoolean(HAPTICS_ENABLED_KEY, true)
     if (enabled) post { performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
 }
+
+/**
+ * A double buzz when a preferred-usage nudge turns red. The nudge window
+ * takes no touches, so this vibrates directly instead of through a View.
+ */
+@Suppress("DEPRECATION")
+internal fun Context.playRedNudgeHaptic() {
+    val enabled = getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+        .getBoolean(HAPTICS_ENABLED_KEY, true)
+    if (!enabled) return
+    val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator
+    } else {
+        getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator
+    }
+    if (vibrator?.hasVibrator() != true) return
+    try {
+        // Two swelling buzzes, weak to strong, so it reads as a warning and
+        // not as the short flat tap of a message notification.
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasAmplitudeControl() ->
+                vibrator.vibrate(
+                    android.os.VibrationEffect.createWaveform(RED_NUDGE_TIMINGS, RED_NUDGE_AMPLITUDES, -1),
+                )
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ->
+                vibrator.vibrate(android.os.VibrationEffect.createWaveform(RED_NUDGE_PATTERN, -1))
+            else -> vibrator.vibrate(RED_NUDGE_PATTERN, -1)
+        }
+    } catch (_: SecurityException) {
+        // Vibration is decoration; never let it break the nudge.
+    }
+}
+
+// Each buzz swells over 450 ms, then a 200 ms gap. Tune here.
+private val RED_NUDGE_TIMINGS = longArrayOf(0, 90, 90, 90, 90, 90, 200, 90, 90, 90, 90, 90)
+private val RED_NUDGE_AMPLITUDES = intArrayOf(0, 50, 100, 150, 210, 255, 0, 50, 100, 150, 210, 255)
+// Phones without strength control: off, buzz, pause, buzz (ms).
+private val RED_NUDGE_PATTERN = longArrayOf(0, 450, 200, 450)

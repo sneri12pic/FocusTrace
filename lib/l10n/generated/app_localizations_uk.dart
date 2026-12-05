@@ -782,6 +782,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportsEmpty => 'Для цього звіту ще недостатньо локальних даних.';
 
   @override
+  String get reportsScreenTime => 'Екранний час';
+
+  @override
+  String get reportsPeakUsage => 'Пік використання';
+
+  @override
+  String get reportsNoHourlyData => 'Немає погодинних даних за цей період.';
+
+  @override
   String get settingsTitle => 'Налаштування';
 
   @override
@@ -858,6 +867,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsChooseLanguage => 'Виберіть мову';
+
+  @override
+  String get settingsThemeTitle => 'Тема';
+
+  @override
+  String get settingsChooseTheme => 'Виберіть тему';
+
+  @override
+  String get themeMidnight => 'Північ';
+
+  @override
+  String get themePaper => 'Папір';
+
+  @override
+  String get themePeachRose => 'Персикова троянда';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1758,4 +1782,34 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsClearDataHealth =>
       'Імпорт із Health Connect вимкнеться, а імпортовані тренування буде видалено. У Health Connect нічого не зміниться.';
+
+  @override
+  String get preferredUsageTitle => 'Бажаний час використання';
+
+  @override
+  String get preferredUsageBody =>
+      'Виберіть, скільки часу на день ви хочете проводити в категорії чи застосунку. Нічого не блокується: коли ви наближаєтеся до цього часу і коли досягаєте його, навколо екрана з’являється червона рамка.';
+
+  @override
+  String get preferredUsageAddCategory => 'Додати категорію';
+
+  @override
+  String get preferredUsageAddApp => 'Додати застосунок';
+
+  @override
+  String preferredUsagePerDay(String duration) {
+    return '$duration на день';
+  }
+
+  @override
+  String get preferredUsageRemove => 'Вилучити';
+
+  @override
+  String get usageByCategory => 'Використання за категоріями';
+
+  @override
+  String get usageCategoryOther => 'Інше';
+
+  @override
+  String get usageListShowMore => 'Показати більше';
 }
