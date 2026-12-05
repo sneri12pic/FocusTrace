@@ -83,17 +83,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingContinue => 'Continuar';
 
   @override
-  String get onboardingStartSoftBlocks => 'Ativar bloqueios flexíveis';
-
-  @override
   String get onboardingChooseLater => 'Escolher depois';
-
-  @override
-  String get onboardingChooseWhatToLimit => 'Escolha o que limitar';
-
-  @override
-  String get onboardingChooseWhatToLimitDescription =>
-      'Selecione apps e defina uma meta diária para os bloqueios flexíveis.';
 
   @override
   String get onboardingNoAppsToChooseTitle => 'Ainda não há apps para escolher';
@@ -109,18 +99,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingNoMatchingAppsBody => 'Tente outro termo de busca.';
 
   @override
-  String get onboardingWelcomeTitle => 'Retome o controle do seu tempo de tela';
+  String get onboardingWelcomeTitle => 'Tempo para o que importa.';
 
   @override
   String get onboardingWelcomeBody =>
-      'Entenda para onde vai sua atenção.\nDefina limites flexíveis.\nCrie hábitos melhores no seu ritmo.';
-
-  @override
-  String get onboardingAccessTitle => 'Dê acesso ao FocusTrace';
-
-  @override
-  String get onboardingAccessBody =>
-      'FocusTrace precisa de duas permissões para funcionar.\nTudo fica no seu dispositivo.';
+      'Entenda o seu tempo de tela e crie hábitos que façam sentido para você.';
 
   @override
   String get onboardingNoPermissionsTitle => 'Nada para autorizar aqui';
@@ -133,42 +116,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingUsageAccessTitle => 'Acesso ao uso';
 
   @override
-  String get onboardingUsageAccessSubtitle => 'Para medir seu tempo nos apps';
-
-  @override
   String get onboardingOverlayAccessTitle => 'Exibir sobre outros apps';
-
-  @override
-  String get onboardingOverlayAccessSubtitle =>
-      'Para mostrar a tela de bloqueio sobre os apps que você limita';
-
-  @override
-  String get onboardingPermissionsSettingsHint =>
-      'As duas primeiras permissões são controladas nas configurações do Android.';
-
-  @override
-  String get onboardingAllow => 'Permitir';
-
-  @override
-  String get onboardingOpenSettings => 'Abrir configurações';
 
   @override
   String get onboardingNotificationsTitle => 'Notificações';
 
   @override
-  String get onboardingNotificationsSubtitle =>
-      'Opcional: receba alertas antes de atingir um limite diário';
-
-  @override
   String get onboardingSearchApps => 'Buscar apps';
-
-  @override
-  String onboardingAppUsageToday(String appKey, String duration) {
-    return '$appKey · $duration hoje';
-  }
-
-  @override
-  String get onboardingDailyTarget => 'Meta diária';
 
   @override
   String get restrictionsTitle => 'Restrições';
@@ -875,6 +829,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get themePeachRose => 'Rosa pêssego';
+
+  @override
+  String get themeSage => 'Sálvia';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1750,27 +1707,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get workoutOther => 'Treino';
 
   @override
-  String get onboardingHealthTitle => 'Traga seus treinos';
-
-  @override
-  String get onboardingHealthBody =>
-      'Opcional. Importe treinos de apps como o Hevy pelo Health Connect. O FocusTrace só lê sessões de exercício e as mantém neste dispositivo. Você pode mudar isso quando quiser nas Configurações.';
-
-  @override
-  String get onboardingHealthConnect => 'Conectar o Health Connect';
-
-  @override
-  String get onboardingHealthSkip => 'Agora não';
-
-  @override
-  String get onboardingHealthConnected =>
-      'Conectado. Seus treinos ficam em Configurações, no Health Connect.';
-
-  @override
-  String get onboardingHealthDenied =>
-      'Nenhum acesso foi concedido. Você pode conectar depois nas Configurações.';
-
-  @override
   String get settingsClearDataHealth =>
       'A importação do Health Connect é desativada e os treinos importados são excluídos. Nada muda no Health Connect.';
 
@@ -1803,4 +1739,132 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get usageListShowMore => 'Mostrar mais';
+
+  @override
+  String get onboardingPrivacyPill => 'Seus dados nunca saem do seu telefone.';
+
+  @override
+  String get onboardingThemePicker => 'Escolha seu visual';
+
+  @override
+  String get onboardingTimeTitle => 'Veja para onde vai o seu tempo.';
+
+  @override
+  String get onboardingTimeBody =>
+      'Tenha uma visão clara de como você usa o telefone.';
+
+  @override
+  String get onboardingExample => 'Exemplo';
+
+  @override
+  String get onboardingToday => 'Hoje';
+
+  @override
+  String get onboardingScreenTime => 'Tempo de tela';
+
+  @override
+  String get onboardingControlTitle => 'Fique no controle.';
+
+  @override
+  String get onboardingControlBody =>
+      'Defina um tempo preferido para apps que distraem.';
+
+  @override
+  String get onboardingPreferredTime => 'Tempo preferido';
+
+  @override
+  String get onboardingNudgesTitle => 'Avisos gentis';
+
+  @override
+  String get onboardingNudgesBody =>
+      'Um aviso suave quando você chega perto do seu tempo preferido e um mais forte quando passa dele. Nada é bloqueado a menos que você escolha.';
+
+  @override
+  String onboardingNudgeLeft(String duration) {
+    return 'Faltam $duration';
+  }
+
+  @override
+  String onboardingNudgeOver(String duration) {
+    return '$duration a mais';
+  }
+
+  @override
+  String get onboardingPermissionsTitle => 'Algumas permissões';
+
+  @override
+  String get onboardingUsageAccessBody =>
+      'Veja quais apps você usa e por quanto tempo.';
+
+  @override
+  String get onboardingOverlayBody =>
+      'Mostra uma tela de pausa sobre os apps que você limita.';
+
+  @override
+  String get onboardingNotificationsBody => 'Envia lembretes gentis.';
+
+  @override
+  String get onboardingRequired => 'Obrigatório';
+
+  @override
+  String get onboardingForBlocking => 'Para bloquear';
+
+  @override
+  String get onboardingForNudges => 'Para avisos';
+
+  @override
+  String get onboardingStaysOnPhone =>
+      'Tudo fica no seu telefone. Sem conta, nada é enviado.';
+
+  @override
+  String get onboardingSetUpPermissions => 'Configurar permissões';
+
+  @override
+  String get onboardingPickAppsTitle => 'Escolha seus apps';
+
+  @override
+  String get onboardingPickAppsBody =>
+      'Escolha apps para usar com mais atenção.';
+
+  @override
+  String get onboardingMostUsedToday => 'Mais usados hoje';
+
+  @override
+  String get onboardingSetPreferredTime => 'Definir tempo preferido';
+
+  @override
+  String get onboardingSeeAllApps => 'Ver todos os apps';
+
+  @override
+  String get onboardingGoalTitle => 'Pequenos passos.\nProgresso real.';
+
+  @override
+  String get onboardingGoalBody => 'Escolha uma meta para começar.';
+
+  @override
+  String get onboardingGoalLessScrolling => 'Menos rolagem';
+
+  @override
+  String get onboardingGoalMoreFocus => 'Mais foco';
+
+  @override
+  String get onboardingGoalBalance => 'Mais equilíbrio';
+
+  @override
+  String get onboardingSuggestedTitle => 'Sugerido para você';
+
+  @override
+  String onboardingSuggestedBody(String duration, String first, String second) {
+    return 'Avisos ligados · $duration por dia para $first e $second';
+  }
+
+  @override
+  String get onboardingPauseTitle => 'Pausar apps quando eu passar';
+
+  @override
+  String get onboardingPauseBody =>
+      'Mostra uma tela de pausa quando um app escolhido passa do tempo.';
+
+  @override
+  String get onboardingLetsGo => 'Vamos lá';
 }

@@ -35,7 +35,8 @@ Platform capabilities in code: `lib/src/domain/models/platform_capabilities.dart
 | Feature | Where | Notes |
 | --- | --- | --- |
 | Preferred usage limits with nudges | `feature/preferred-usage-themes` | Android edge overlays (amber, red). Red vibrates with two swelling buzzes (VIBRATE permission). |
-| Color themes (Midnight, Paper, Peach Rose) | `feature/preferred-usage-themes` | Native block screen still uses a fixed dark color. |
+| Color themes (Midnight, Paper, Peach Rose, Sage) | `feature/preferred-usage-themes`; Sage on `feature/sage-theme` | Native block screen still uses a fixed dark color. Onboarding follows the chosen theme on `feature/onboarding-redesign`. |
+| Onboarding redesign (six pages) | `feature/onboarding-redesign` | Welcome with live theme picker, time preview, preferred time and nudges, three permissions, pick apps (real icons, per-app preferred time, search, category chips, see all), goal with suggested defaults and an off-by-default pause toggle. Health Connect page removed from onboarding for v1 (still in Settings). |
 | Reports redesign | `feature/preferred-usage-themes` | `docs/reports/` |
 | Opt-in analytics | `feature/opt-in-analytics`, local commits | |
 | Custom sounds | not started | Planned as opt-in, off by default; not possible on the iOS shield. |

@@ -46,42 +46,19 @@
   "onboardingSkip": "Skip",
   "onboardingGetStarted": "Get started",
   "onboardingContinue": "Continue",
-  "onboardingStartSoftBlocks": "Start soft blocks",
   "onboardingChooseLater": "Choose later",
-  "onboardingChooseWhatToLimit": "Choose what to limit",
-  "onboardingChooseWhatToLimitDescription": "Select apps and set a daily target for soft blocks.",
   "onboardingNoAppsToChooseTitle": "No apps to choose yet",
   "onboardingNoAppsToChooseBody": "FocusTrace needs current usage data before it can show apps here. You can skip setup and add restrictions later from Settings.",
   "onboardingNoMatchingAppsTitle": "No matching apps",
   "onboardingNoMatchingAppsBody": "Try a different search term.",
-  "onboardingWelcomeTitle": "Take back your screen time",
-  "onboardingWelcomeBody": "Understand where your attention goes.\nSet gentle limits.\nBuild better habits at your pace.",
-  "onboardingAccessTitle": "Give FocusTrace access",
-  "onboardingAccessBody": "FocusTrace needs two permissions to work.\nEverything stays on your device.",
+  "onboardingWelcomeTitle": "Make time for what matters.",
+  "onboardingWelcomeBody": "Understand your screen time and build habits that feel right for you.",
   "onboardingNoPermissionsTitle": "Nothing to grant here",
   "onboardingNoPermissionsBody": "These permissions are only needed on Android.",
   "onboardingUsageAccessTitle": "Usage access",
-  "onboardingUsageAccessSubtitle": "To measure your app time",
   "onboardingOverlayAccessTitle": "Display over other apps",
-  "onboardingOverlayAccessSubtitle": "To show the block screen over apps you limit",
-  "onboardingPermissionsSettingsHint": "Android Settings controls the first two permissions.",
-  "onboardingAllow": "Allow",
-  "onboardingOpenSettings": "Open settings",
   "onboardingNotificationsTitle": "Notifications",
-  "onboardingNotificationsSubtitle": "Optional: get alerts before reaching a daily limit",
   "onboardingSearchApps": "Search apps",
-  "onboardingAppUsageToday": "{appKey} · {duration} today",
-  "@onboardingAppUsageToday": {
-    "placeholders": {
-      "appKey": {
-        "type": "String"
-      },
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingDailyTarget": "Daily target",
   "restrictionsTitle": "Restrictions",
   "restrictionsSearchApps": "Search apps",
   "restrictionsAddRestriction": "Add restriction",
@@ -559,6 +536,7 @@
   "themeMidnight": "Midnight",
   "themePaper": "Paper",
   "themePeachRose": "Peach Rose",
+  "themeSage": "Sage",
   "settingsLanguageUpdateError": "The language preference could not be applied. Please try again.",
   "settingsExcludedAppsTitle": "Tracking exclusions",
   "settingsExcludedAppsEmpty": "No apps are excluded from tracking. Long-press an app on the dashboard to add one here.",
@@ -828,18 +806,51 @@
   "rxTodayUsage": "Today's usage so far",
   "rxCreate": "Create",
   "rxSharedLimit": "Shared daily limit · {duration}",
-  "@rxSharedLimit": {"placeholders": {"duration": {"type": "String"}}},
+  "@rxSharedLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "rxMoreApps": "{names} + {count, plural, one{1 app} other{{count} apps}}",
-  "@rxMoreApps": {"placeholders": {"names": {"type": "String"}, "count": {"type": "int"}}},
+  "@rxMoreApps": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "rxPaused": "Paused",
   "rxUsed": "{duration} used",
-  "@rxUsed": {"placeholders": {"duration": {"type": "String"}}},
+  "@rxUsed": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "rxLeft": "{duration} left",
-  "@rxLeft": {"placeholders": {"duration": {"type": "String"}}},
+  "@rxLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "rxEveryDay": "Every day",
   "rxUnblockAfterWait": "Unblock after 5-minute wait",
   "rxLockedUntil": "Locked until {time}",
-  "@rxLockedUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@rxLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "rxEditDuration": "Edit duration",
   "rxSaveChanges": "Save changes",
   "rxEasyExplain": "You can unblock early after confirming. Editing or removing this rule while it blocks also asks for confirmation.",
@@ -853,27 +864,81 @@
   "routineNoAppsShort": "No apps yet",
   "routinePickerAll": "All",
   "routinePickerSelectCategory": "Select all in {category}",
-  "@routinePickerSelectCategory": {"placeholders": {"category": {"type": "String"}}},
+  "@routinePickerSelectCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "routineAddApps": "Add apps",
   "routineAddSelected": "{count, plural, one{Add 1 app} other{Add {count} apps}}",
-  "@routineAddSelected": {"placeholders": {"count": {"type": "int"}}},
+  "@routineAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "routineAppLimit": "App limit {duration}",
-  "@routineAppLimit": {"placeholders": {"duration": {"type": "String"}}},
+  "@routineAppLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "routineNoAppLimit": "No app limit",
   "routineAppLimitTitle": "Daily limit for {app}",
-  "@routineAppLimitTitle": {"placeholders": {"app": {"type": "String"}}},
+  "@routineAppLimitTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "routineAppLimitHint": "Caps this app alone. Its time still counts toward the shared allowance.",
   "routineReasonShared": "{routine}: shared allowance reached",
-  "@routineReasonShared": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonShared": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "routineReasonApp": "{routine}: app limit reached",
-  "@routineReasonApp": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonApp": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "reasonDailyAppLimit": "Daily app limit reached",
   "reasonScheduleUntil": "Blocked by schedule until {time}",
-  "@reasonScheduleUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonScheduleUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "reasonTemporaryUntil": "Temporary block until {time}",
-  "@reasonTemporaryUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonTemporaryUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineOpenDetails": "Open details for {app}",
-  "@routineOpenDetails": {"placeholders": {"app": {"type": "String"}}},
+  "@routineOpenDetails": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "usageTimelineHint": "Tap or drag for exact times · hold to restrict a time frame",
   "rxRangeQuestion": "Restrict this time frame?",
   "rxRangeHint": "Drag or tap the ring to move the end",
@@ -882,7 +947,13 @@
   "healthConnectTitle": "Health Connect",
   "healthConnectSettingsOff": "Off · import workouts from apps like Hevy",
   "healthConnectSettingsOn": "{count, plural, =0{On · no workouts imported yet} =1{On · 1 workout imported} other{On · {count} workouts imported}}",
-  "@healthConnectSettingsOn": {"placeholders": {"count": {"type": "int"}}},
+  "@healthConnectSettingsOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthConnectIntro": "Import your workouts from apps like Hevy through Android's Health Connect. It's optional and off by default. Tracking, limits and blocking never depend on it.",
   "healthConnectDataTitle": "What FocusTrace reads",
   "healthConnectDataBody": "Only exercise sessions: the kind of workout, its name, when it started and ended, and which app recorded it. Nothing else, such as heart rate, routes or sets, is read, and FocusTrace writes nothing to Health Connect. Imported workouts stay on this device: sync doesn't upload them and backups don't include them.",
@@ -893,10 +964,22 @@
   "healthConnectAutoImportBlocked": "Health Connect doesn't allow FocusTrace to read in the background, so automatic import can't run. Allow it in Health Connect, or use Import now.",
   "healthConnectImportNow": "Import now",
   "healthConnectLastSuccess": "Last successful import: {time}",
-  "@healthConnectLastSuccess": {"placeholders": {"time": {"type": "String"}}},
+  "@healthConnectLastSuccess": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "healthConnectNeverImported": "Nothing imported yet",
   "healthConnectOutcomeImported": "{count, plural, =1{Last check: 1 workout added or updated} other{Last check: {count} workouts added or updated}}",
-  "@healthConnectOutcomeImported": {"placeholders": {"count": {"type": "int"}}},
+  "@healthConnectOutcomeImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthConnectOutcomeNoNew": "Last check: no new workouts",
   "healthConnectOutcomeUnavailable": "Last check failed: Health Connect isn't available",
   "healthConnectOutcomePermission": "Last check failed: access to exercise data is off in Health Connect",
@@ -916,7 +999,16 @@
   "healthConnectWorkoutsTitle": "Imported workouts",
   "healthConnectNoWorkouts": "No workouts yet. The first import covers the last 30 days; older workouts aren't imported.",
   "healthConnectWorkoutSource": "{duration} · from {app}",
-  "@healthConnectWorkoutSource": {"placeholders": {"duration": {"type": "String"}, "app": {"type": "String"}}},
+  "@healthConnectWorkoutSource": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "workoutStrength": "Strength training",
   "workoutRunning": "Running",
   "workoutWalking": "Walking",
@@ -924,21 +1016,86 @@
   "workoutSwimming": "Swimming",
   "workoutYoga": "Yoga",
   "workoutOther": "Workout",
-  "onboardingHealthTitle": "Bring in your workouts",
-  "onboardingHealthBody": "Optional. Import workouts from apps like Hevy through Health Connect. FocusTrace only reads exercise sessions and keeps them on this device. You can change this anytime in Settings.",
-  "onboardingHealthConnect": "Connect Health Connect",
-  "onboardingHealthSkip": "Not now",
-  "onboardingHealthConnected": "Connected. Your workouts are in Settings, under Health Connect.",
-  "onboardingHealthDenied": "No access was given. You can connect later in Settings.",
   "settingsClearDataHealth": "Health Connect import turns off and imported workouts are deleted. Nothing in Health Connect changes.",
   "preferredUsageTitle": "Preferred usage time",
   "preferredUsageBody": "Choose how long you want to spend each day on a category or an app. Nothing gets blocked: a red outline appears around the screen when you get close to that time and when you reach it.",
   "preferredUsageAddCategory": "Add category",
   "preferredUsageAddApp": "Add app",
   "preferredUsagePerDay": "{duration} a day",
-  "@preferredUsagePerDay": {"placeholders": {"duration": {"type": "String"}}},
+  "@preferredUsagePerDay": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageRemove": "Remove",
   "usageByCategory": "Usage by category",
   "usageCategoryOther": "Other",
-  "usageListShowMore": "Show more"
+  "usageListShowMore": "Show more",
+  "onboardingPrivacyPill": "Your data never leaves your phone.",
+  "onboardingThemePicker": "Choose your look",
+  "onboardingTimeTitle": "See where your time goes.",
+  "onboardingTimeBody": "Get a clear picture of how you use your phone.",
+  "onboardingExample": "Example",
+  "onboardingToday": "Today",
+  "onboardingScreenTime": "Screen time",
+  "onboardingControlTitle": "Stay in control.",
+  "onboardingControlBody": "Set a preferred time for distracting apps.",
+  "onboardingPreferredTime": "Preferred time",
+  "onboardingNudgesTitle": "Gentle nudges",
+  "onboardingNudgesBody": "A soft reminder when you're near your preferred time, a stronger one when you go over. Nothing gets blocked unless you choose.",
+  "onboardingNudgeLeft": "{duration} left",
+  "@onboardingNudgeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNudgeOver": "Over by {duration}",
+  "@onboardingNudgeOver": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPermissionsTitle": "A few permissions",
+  "onboardingUsageAccessBody": "See which apps you use and for how long.",
+  "onboardingOverlayBody": "Show a pause screen over apps you limit.",
+  "onboardingNotificationsBody": "Send gentle reminders.",
+  "onboardingRequired": "Required",
+  "onboardingForBlocking": "For blocking",
+  "onboardingForNudges": "For nudges",
+  "onboardingStaysOnPhone": "Everything stays on your phone. No account, nothing uploaded.",
+  "onboardingSetUpPermissions": "Set up permissions",
+  "onboardingPickAppsTitle": "Pick your apps",
+  "onboardingPickAppsBody": "Choose apps to be more mindful of.",
+  "onboardingMostUsedToday": "Most used today",
+  "onboardingSetPreferredTime": "Set preferred time",
+  "onboardingSeeAllApps": "See all apps",
+  "onboardingGoalTitle": "Small steps.\nReal progress.",
+  "onboardingGoalBody": "Choose a goal to start your journey.",
+  "onboardingGoalLessScrolling": "Less scrolling",
+  "onboardingGoalMoreFocus": "More focus",
+  "onboardingGoalBalance": "Better balance",
+  "onboardingSuggestedTitle": "Suggested for you",
+  "onboardingSuggestedBody": "Nudges on · {duration} a day for {first} and {second}",
+  "@onboardingSuggestedBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPauseTitle": "Pause apps when I go over",
+  "onboardingPauseBody": "Shows a pause screen once a picked app passes its time.",
+  "onboardingLetsGo": "Let's go"
 }

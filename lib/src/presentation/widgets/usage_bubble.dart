@@ -180,10 +180,13 @@ class _BubbleContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconSize = (radius * 0.58).clamp(18.0, 34.0);
     final iconBytes = item.iconBytes;
-    // Pastel Peach Rose bubbles are light, so the fallback icon goes dark.
-    final iconColor = AppPalette.of(context).bubbleGradients != null
-        ? Theme.of(context).colorScheme.surface
-        : Colors.white;
+    // Pastel theme bubbles are light, so the fallback icon goes dark.
+    final theme = Theme.of(context);
+    final iconColor = AppPalette.of(context).bubbleGradients == null
+        ? Colors.white
+        : theme.brightness == Brightness.light
+        ? AppPalette.of(context).ink
+        : theme.colorScheme.surface;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

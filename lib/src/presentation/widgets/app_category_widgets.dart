@@ -8,19 +8,10 @@ import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 
 extension UsageCategoryColor on UsageCategory {
-  /// Same hue in every theme; light themes get a darker shade so labels and
-  /// icons on the tinted pill stay readable (WCAG AA on white surfaces).
+  /// Light themes carry their own darker, palette-matched shades so labels
+  /// and icons on the tinted pill stay readable; dark themes share [color].
   Color colorIn(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.light
-      ? switch (this) {
-          UsageCategory.entertainment => const Color(0xFF89600F),
-          UsageCategory.productivity => const Color(0xFF7251A6),
-          UsageCategory.web => const Color(0xFF166A88),
-          UsageCategory.communication => const Color(0xFF1A6E3F),
-          UsageCategory.system => const Color(0xFF536173),
-          UsageCategory.activity => const Color(0xFFA3472B),
-        }
-      : color;
+      AppPalette.of(context).categoryColors?[index] ?? color;
 
   /// The dark-theme shade, shared by Midnight and Peach Rose.
   Color get color => switch (this) {

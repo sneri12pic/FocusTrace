@@ -240,29 +240,11 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get onboardingContinue;
 
-  /// No description provided for @onboardingStartSoftBlocks.
-  ///
-  /// In en, this message translates to:
-  /// **'Start soft blocks'**
-  String get onboardingStartSoftBlocks;
-
   /// No description provided for @onboardingChooseLater.
   ///
   /// In en, this message translates to:
   /// **'Choose later'**
   String get onboardingChooseLater;
-
-  /// No description provided for @onboardingChooseWhatToLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to limit'**
-  String get onboardingChooseWhatToLimit;
-
-  /// No description provided for @onboardingChooseWhatToLimitDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Select apps and set a daily target for soft blocks.'**
-  String get onboardingChooseWhatToLimitDescription;
 
   /// No description provided for @onboardingNoAppsToChooseTitle.
   ///
@@ -291,26 +273,14 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Take back your screen time'**
+  /// **'Make time for what matters.'**
   String get onboardingWelcomeTitle;
 
   /// No description provided for @onboardingWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Understand where your attention goes.\nSet gentle limits.\nBuild better habits at your pace.'**
+  /// **'Understand your screen time and build habits that feel right for you.'**
   String get onboardingWelcomeBody;
-
-  /// No description provided for @onboardingAccessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Give FocusTrace access'**
-  String get onboardingAccessTitle;
-
-  /// No description provided for @onboardingAccessBody.
-  ///
-  /// In en, this message translates to:
-  /// **'FocusTrace needs two permissions to work.\nEverything stays on your device.'**
-  String get onboardingAccessBody;
 
   /// No description provided for @onboardingNoPermissionsTitle.
   ///
@@ -330,41 +300,11 @@ abstract class AppLocalizations {
   /// **'Usage access'**
   String get onboardingUsageAccessTitle;
 
-  /// No description provided for @onboardingUsageAccessSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'To measure your app time'**
-  String get onboardingUsageAccessSubtitle;
-
   /// No description provided for @onboardingOverlayAccessTitle.
   ///
   /// In en, this message translates to:
   /// **'Display over other apps'**
   String get onboardingOverlayAccessTitle;
-
-  /// No description provided for @onboardingOverlayAccessSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'To show the block screen over apps you limit'**
-  String get onboardingOverlayAccessSubtitle;
-
-  /// No description provided for @onboardingPermissionsSettingsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Android Settings controls the first two permissions.'**
-  String get onboardingPermissionsSettingsHint;
-
-  /// No description provided for @onboardingAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow'**
-  String get onboardingAllow;
-
-  /// No description provided for @onboardingOpenSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open settings'**
-  String get onboardingOpenSettings;
 
   /// No description provided for @onboardingNotificationsTitle.
   ///
@@ -372,29 +312,11 @@ abstract class AppLocalizations {
   /// **'Notifications'**
   String get onboardingNotificationsTitle;
 
-  /// No description provided for @onboardingNotificationsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional: get alerts before reaching a daily limit'**
-  String get onboardingNotificationsSubtitle;
-
   /// No description provided for @onboardingSearchApps.
   ///
   /// In en, this message translates to:
   /// **'Search apps'**
   String get onboardingSearchApps;
-
-  /// No description provided for @onboardingAppUsageToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{appKey} · {duration} today'**
-  String onboardingAppUsageToday(String appKey, String duration);
-
-  /// No description provided for @onboardingDailyTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily target'**
-  String get onboardingDailyTarget;
 
   /// No description provided for @restrictionsTitle.
   ///
@@ -1580,6 +1502,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Peach Rose'**
   String get themePeachRose;
+
+  /// No description provided for @themeSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get themeSage;
 
   /// No description provided for @settingsLanguageUpdateError.
   ///
@@ -2973,42 +2901,6 @@ abstract class AppLocalizations {
   /// **'Workout'**
   String get workoutOther;
 
-  /// No description provided for @onboardingHealthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring in your workouts'**
-  String get onboardingHealthTitle;
-
-  /// No description provided for @onboardingHealthBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional. Import workouts from apps like Hevy through Health Connect. FocusTrace only reads exercise sessions and keeps them on this device. You can change this anytime in Settings.'**
-  String get onboardingHealthBody;
-
-  /// No description provided for @onboardingHealthConnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect Health Connect'**
-  String get onboardingHealthConnect;
-
-  /// No description provided for @onboardingHealthSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get onboardingHealthSkip;
-
-  /// No description provided for @onboardingHealthConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected. Your workouts are in Settings, under Health Connect.'**
-  String get onboardingHealthConnected;
-
-  /// No description provided for @onboardingHealthDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'No access was given. You can connect later in Settings.'**
-  String get onboardingHealthDenied;
-
   /// No description provided for @settingsClearDataHealth.
   ///
   /// In en, this message translates to:
@@ -3068,6 +2960,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show more'**
   String get usageListShowMore;
+
+  /// No description provided for @onboardingPrivacyPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data never leaves your phone.'**
+  String get onboardingPrivacyPill;
+
+  /// No description provided for @onboardingThemePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your look'**
+  String get onboardingThemePicker;
+
+  /// No description provided for @onboardingTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See where your time goes.'**
+  String get onboardingTimeTitle;
+
+  /// No description provided for @onboardingTimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a clear picture of how you use your phone.'**
+  String get onboardingTimeBody;
+
+  /// No description provided for @onboardingExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get onboardingExample;
+
+  /// No description provided for @onboardingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get onboardingToday;
+
+  /// No description provided for @onboardingScreenTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time'**
+  String get onboardingScreenTime;
+
+  /// No description provided for @onboardingControlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in control.'**
+  String get onboardingControlTitle;
+
+  /// No description provided for @onboardingControlBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a preferred time for distracting apps.'**
+  String get onboardingControlBody;
+
+  /// No description provided for @onboardingPreferredTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred time'**
+  String get onboardingPreferredTime;
+
+  /// No description provided for @onboardingNudgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle nudges'**
+  String get onboardingNudgesTitle;
+
+  /// No description provided for @onboardingNudgesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft reminder when you\'re near your preferred time, a stronger one when you go over. Nothing gets blocked unless you choose.'**
+  String get onboardingNudgesBody;
+
+  /// No description provided for @onboardingNudgeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} left'**
+  String onboardingNudgeLeft(String duration);
+
+  /// No description provided for @onboardingNudgeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {duration}'**
+  String onboardingNudgeOver(String duration);
+
+  /// No description provided for @onboardingPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few permissions'**
+  String get onboardingPermissionsTitle;
+
+  /// No description provided for @onboardingUsageAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See which apps you use and for how long.'**
+  String get onboardingUsageAccessBody;
+
+  /// No description provided for @onboardingOverlayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a pause screen over apps you limit.'**
+  String get onboardingOverlayBody;
+
+  /// No description provided for @onboardingNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send gentle reminders.'**
+  String get onboardingNotificationsBody;
+
+  /// No description provided for @onboardingRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get onboardingRequired;
+
+  /// No description provided for @onboardingForBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'For blocking'**
+  String get onboardingForBlocking;
+
+  /// No description provided for @onboardingForNudges.
+  ///
+  /// In en, this message translates to:
+  /// **'For nudges'**
+  String get onboardingForNudges;
+
+  /// No description provided for @onboardingStaysOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone. No account, nothing uploaded.'**
+  String get onboardingStaysOnPhone;
+
+  /// No description provided for @onboardingSetUpPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up permissions'**
+  String get onboardingSetUpPermissions;
+
+  /// No description provided for @onboardingPickAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your apps'**
+  String get onboardingPickAppsTitle;
+
+  /// No description provided for @onboardingPickAppsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps to be more mindful of.'**
+  String get onboardingPickAppsBody;
+
+  /// No description provided for @onboardingMostUsedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Most used today'**
+  String get onboardingMostUsedToday;
+
+  /// No description provided for @onboardingSetPreferredTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Set preferred time'**
+  String get onboardingSetPreferredTime;
+
+  /// No description provided for @onboardingSeeAllApps.
+  ///
+  /// In en, this message translates to:
+  /// **'See all apps'**
+  String get onboardingSeeAllApps;
+
+  /// No description provided for @onboardingGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Small steps.\nReal progress.'**
+  String get onboardingGoalTitle;
+
+  /// No description provided for @onboardingGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a goal to start your journey.'**
+  String get onboardingGoalBody;
+
+  /// No description provided for @onboardingGoalLessScrolling.
+  ///
+  /// In en, this message translates to:
+  /// **'Less scrolling'**
+  String get onboardingGoalLessScrolling;
+
+  /// No description provided for @onboardingGoalMoreFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'More focus'**
+  String get onboardingGoalMoreFocus;
+
+  /// No description provided for @onboardingGoalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Better balance'**
+  String get onboardingGoalBalance;
+
+  /// No description provided for @onboardingSuggestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get onboardingSuggestedTitle;
+
+  /// No description provided for @onboardingSuggestedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudges on · {duration} a day for {first} and {second}'**
+  String onboardingSuggestedBody(String duration, String first, String second);
+
+  /// No description provided for @onboardingPauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause apps when I go over'**
+  String get onboardingPauseTitle;
+
+  /// No description provided for @onboardingPauseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a pause screen once a picked app passes its time.'**
+  String get onboardingPauseBody;
+
+  /// No description provided for @onboardingLetsGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get onboardingLetsGo;
 }
 
 class _AppLocalizationsDelegate
