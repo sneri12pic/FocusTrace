@@ -46,42 +46,19 @@
   "onboardingSkip": "Ignorer",
   "onboardingGetStarted": "Commencer",
   "onboardingContinue": "Continuer",
-  "onboardingStartSoftBlocks": "Activer les blocages souples",
   "onboardingChooseLater": "Choisir plus tard",
-  "onboardingChooseWhatToLimit": "Choisissez les applications à limiter",
-  "onboardingChooseWhatToLimitDescription": "Sélectionnez des applications et définissez un objectif quotidien pour les blocages souples.",
   "onboardingNoAppsToChooseTitle": "Aucune application à choisir pour le moment",
   "onboardingNoAppsToChooseBody": "FocusTrace a besoin de données d’utilisation récentes avant de pouvoir afficher des applications ici. Vous pouvez ignorer la configuration et ajouter des restrictions plus tard dans les paramètres.",
   "onboardingNoMatchingAppsTitle": "Aucune application trouvée",
   "onboardingNoMatchingAppsBody": "Essayez un autre terme de recherche.",
-  "onboardingWelcomeTitle": "Reprenez le contrôle de votre temps d’écran",
-  "onboardingWelcomeBody": "Comprenez où va votre attention.\nFixez des limites souples.\nAdoptez de meilleures habitudes à votre rythme.",
-  "onboardingAccessTitle": "Accordez les accès à FocusTrace",
-  "onboardingAccessBody": "FocusTrace a besoin de deux autorisations pour fonctionner.\nToutes vos données restent sur votre appareil.",
+  "onboardingWelcomeTitle": "Du temps pour ce qui compte.",
+  "onboardingWelcomeBody": "Comprenez votre temps d'écran et prenez des habitudes qui vous conviennent.",
   "onboardingNoPermissionsTitle": "Aucune autorisation à accorder ici",
   "onboardingNoPermissionsBody": "Ces autorisations ne sont nécessaires que sur Android.",
   "onboardingUsageAccessTitle": "Accès aux données d’utilisation",
-  "onboardingUsageAccessSubtitle": "Pour mesurer le temps passé sur vos applications",
   "onboardingOverlayAccessTitle": "Affichage par-dessus d’autres applications",
-  "onboardingOverlayAccessSubtitle": "Pour afficher l’écran de blocage sur les applications que vous limitez",
-  "onboardingPermissionsSettingsHint": "Les deux premières autorisations sont contrôlées dans les paramètres Android.",
-  "onboardingAllow": "Autoriser",
-  "onboardingOpenSettings": "Ouvrir les paramètres",
   "onboardingNotificationsTitle": "Notifications",
-  "onboardingNotificationsSubtitle": "Facultatif : recevez une alerte avant d’atteindre une limite quotidienne",
   "onboardingSearchApps": "Rechercher des applications",
-  "onboardingAppUsageToday": "{appKey} · {duration} aujourd’hui",
-  "@onboardingAppUsageToday": {
-    "placeholders": {
-      "appKey": {
-        "type": "String"
-      },
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingDailyTarget": "Objectif quotidien",
   "restrictionsTitle": "Restrictions",
   "restrictionsSearchApps": "Rechercher des applications",
   "restrictionsAddRestriction": "Ajouter une restriction",
@@ -559,6 +536,7 @@
   "themeMidnight": "Minuit",
   "themePaper": "Papier",
   "themePeachRose": "Rose pêche",
+  "themeSage": "Sauge",
   "settingsLanguageUpdateError": "La préférence linguistique n’a pas pu être appliquée. Veuillez réessayer.",
   "settingsExcludedAppsTitle": "Exclusions du suivi",
   "settingsExcludedAppsEmpty": "Aucune application n’est exclue du suivi. Appuyez longuement sur une application du tableau de bord pour l’ajouter ici.",
@@ -841,11 +819,44 @@
   "rxModerateExplain": "Débloquer plus tôt, ou modifier ou supprimer cette règle pendant un blocage, lance une attente de cinq minutes. L’app reste bloquée pendant ce temps. Une fois l’attente terminée, refaites l’action et confirmez à nouveau. Rien ne se débloque tout seul.",
   "rxHardExplain": "Tant que cette règle bloque, FocusTrace ne la débloque pas plus tôt et vous ne pouvez ni la modifier ni la supprimer avant la fin du blocage. En dehors des périodes de blocage, vous pouvez la modifier normalement.",
   "rxModerateUnblockBody": "Cela lance une attente de cinq minutes. L’app reste bloquée jusqu’à la fin. Choisissez ensuite à nouveau Débloquer et confirmez.",
-  "@rxSharedLimit": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxMoreApps": {"placeholders": {"names": {"type": "String"}, "count": {"type": "int"}}},
-  "@rxUsed": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLeft": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLockedUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@rxSharedLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxMoreApps": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rxUsed": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineLastAppPrompt": "Cette routine n’a plus d’apps. Supprimer la routine ?",
   "routineKeepRoutine": "Garder la routine",
   "routineNamePrompt": "Ajoutez un nom de routine",
@@ -853,27 +864,81 @@
   "routineNoAppsShort": "Aucune app pour l’instant",
   "routinePickerAll": "Toutes",
   "routinePickerSelectCategory": "Tout sélectionner dans {category}",
-  "@routinePickerSelectCategory": {"placeholders": {"category": {"type": "String"}}},
+  "@routinePickerSelectCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "routineAddApps": "Ajouter des apps",
   "routineAddSelected": "{count, plural, one{Ajouter 1 app} other{Ajouter {count} apps}}",
-  "@routineAddSelected": {"placeholders": {"count": {"type": "int"}}},
+  "@routineAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "routineAppLimit": "Limite d’app {duration}",
-  "@routineAppLimit": {"placeholders": {"duration": {"type": "String"}}},
+  "@routineAppLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "routineNoAppLimit": "Pas de limite d’app",
   "routineAppLimitTitle": "Limite quotidienne pour {app}",
-  "@routineAppLimitTitle": {"placeholders": {"app": {"type": "String"}}},
+  "@routineAppLimitTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "routineAppLimitHint": "Limite seulement cette app. Son temps compte toujours dans le temps partagé.",
   "routineReasonShared": "{routine} : temps partagé épuisé",
-  "@routineReasonShared": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonShared": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "routineReasonApp": "{routine} : limite de l’app atteinte",
-  "@routineReasonApp": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonApp": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "reasonDailyAppLimit": "Limite quotidienne de l’app atteinte",
   "reasonScheduleUntil": "Bloquée par l’horaire jusqu’à {time}",
-  "@reasonScheduleUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonScheduleUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "reasonTemporaryUntil": "Blocage temporaire jusqu’à {time}",
-  "@reasonTemporaryUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonTemporaryUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineOpenDetails": "Ouvrir les détails de {app}",
-  "@routineOpenDetails": {"placeholders": {"app": {"type": "String"}}},
+  "@routineOpenDetails": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "usageTimelineHint": "Touchez ou glissez pour les heures exactes · maintenez pour restreindre une plage",
   "rxRangeQuestion": "Restreindre cette plage horaire ?",
   "rxRangeHint": "Faites glisser ou touchez l’anneau pour déplacer la fin",
@@ -920,25 +985,117 @@
   "workoutSwimming": "Natation",
   "workoutYoga": "Yoga",
   "workoutOther": "Entraînement",
-  "onboardingHealthTitle": "Ajoutez vos entraînements",
-  "onboardingHealthBody": "Facultatif. Importez des entraînements depuis des apps comme Hevy via Health Connect. FocusTrace ne lit que les séances d'exercice et les garde sur cet appareil. Vous pouvez changer cela à tout moment dans les réglages.",
-  "onboardingHealthConnect": "Connecter Health Connect",
-  "onboardingHealthSkip": "Pas maintenant",
-  "onboardingHealthConnected": "Connecté. Vos entraînements sont dans les réglages, sous Health Connect.",
-  "onboardingHealthDenied": "Aucun accès accordé. Vous pourrez connecter plus tard dans les réglages.",
   "settingsClearDataHealth": "L'import Health Connect est désactivé et les entraînements importés sont supprimés. Rien ne change dans Health Connect.",
-  "@healthConnectSettingsOn": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectLastSuccess": {"placeholders": {"time": {"type": "String"}}},
-  "@healthConnectOutcomeImported": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectWorkoutSource": {"placeholders": {"duration": {"type": "String"}, "app": {"type": "String"}}},
+  "@healthConnectSettingsOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectLastSuccess": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@healthConnectOutcomeImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectWorkoutSource": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageTitle": "Temps d'utilisation souhaité",
   "preferredUsageBody": "Choisissez le temps que vous voulez passer chaque jour sur une catégorie ou une appli. Rien n'est bloqué : un contour rouge apparaît autour de l'écran quand vous approchez de ce temps et quand vous l'atteignez.",
   "preferredUsageAddCategory": "Ajouter une catégorie",
   "preferredUsageAddApp": "Ajouter une appli",
   "preferredUsagePerDay": "{duration} par jour",
-  "@preferredUsagePerDay": {"placeholders": {"duration": {"type": "String"}}},
+  "@preferredUsagePerDay": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageRemove": "Retirer",
   "usageByCategory": "Utilisation par catégorie",
   "usageCategoryOther": "Autre",
-  "usageListShowMore": "Afficher plus"
+  "usageListShowMore": "Afficher plus",
+  "onboardingPrivacyPill": "Vos données ne quittent jamais votre téléphone.",
+  "onboardingThemePicker": "Choisissez votre style",
+  "onboardingTimeTitle": "Voyez où passe votre temps.",
+  "onboardingTimeBody": "Une vue claire de votre usage du téléphone.",
+  "onboardingExample": "Exemple",
+  "onboardingToday": "Aujourd'hui",
+  "onboardingScreenTime": "Temps d'écran",
+  "onboardingControlTitle": "Gardez le contrôle.",
+  "onboardingControlBody": "Fixez un temps souhaité pour les apps qui vous distraient.",
+  "onboardingPreferredTime": "Temps souhaité",
+  "onboardingNudgesTitle": "Rappels en douceur",
+  "onboardingNudgesBody": "Un léger rappel quand vous approchez de votre temps souhaité, un plus net quand vous le dépassez. Rien n'est bloqué sauf si vous le choisissez.",
+  "onboardingNudgeLeft": "Encore {duration}",
+  "@onboardingNudgeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNudgeOver": "{duration} de trop",
+  "@onboardingNudgeOver": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPermissionsTitle": "Quelques autorisations",
+  "onboardingUsageAccessBody": "Voyez quelles apps vous utilisez et combien de temps.",
+  "onboardingOverlayBody": "Affiche un écran de pause sur les apps que vous limitez.",
+  "onboardingNotificationsBody": "Envoie des rappels en douceur.",
+  "onboardingRequired": "Requis",
+  "onboardingForBlocking": "Pour bloquer",
+  "onboardingForNudges": "Pour les rappels",
+  "onboardingStaysOnPhone": "Tout reste sur votre téléphone. Aucun compte, rien n'est envoyé.",
+  "onboardingSetUpPermissions": "Configurer les autorisations",
+  "onboardingPickAppsTitle": "Choisissez vos apps",
+  "onboardingPickAppsBody": "Choisissez les apps à surveiller de plus près.",
+  "onboardingMostUsedToday": "Les plus utilisées aujourd'hui",
+  "onboardingSetPreferredTime": "Fixer le temps souhaité",
+  "onboardingSeeAllApps": "Voir toutes les apps",
+  "onboardingGoalTitle": "Petits pas.\nVrais progrès.",
+  "onboardingGoalBody": "Choisissez un objectif pour commencer.",
+  "onboardingGoalLessScrolling": "Moins de défilement",
+  "onboardingGoalMoreFocus": "Plus de concentration",
+  "onboardingGoalBalance": "Meilleur équilibre",
+  "onboardingSuggestedTitle": "Suggéré pour vous",
+  "onboardingSuggestedBody": "Rappels activés · {duration} par jour pour {first} et {second}",
+  "@onboardingSuggestedBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPauseTitle": "Mettre les apps en pause si je dépasse",
+  "onboardingPauseBody": "Affiche un écran de pause dès qu'une app choisie dépasse son temps.",
+  "onboardingLetsGo": "C'est parti"
 }

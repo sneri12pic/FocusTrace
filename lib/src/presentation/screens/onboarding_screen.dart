@@ -1,23 +1,20 @@
-import 'dart:math' as math;
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../app_theme.dart';
+import '../haptics.dart';
 import '../../domain/models/app_usage_summary.dart';
-import '../../domain/models/health_connect.dart';
 import '../../domain/models/platform_capabilities.dart';
+import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
+import '../view_models/onboarding_view_model.dart';
+import '../widgets/app_category_widgets.dart';
+import '../widgets/app_icon_avatar.dart';
 import '../widgets/preferred_limits_editor.dart';
+import '../widgets/routine_app_picker.dart';
 import 'home_shell.dart';
-import 'restriction_editor_sheet.dart';
-
-const _ctaGradient = LinearGradient(
-  colors: [Color(0xFF5BC0EB), Color(0xFF3D6DF0)],
-);
 
 class OnboardingGate extends ConsumerWidget {
   const OnboardingGate({super.key});
@@ -25,21 +22,14 @@ class OnboardingGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(onboardingViewModelProvider);
-    // Hold the gate until installed apps arrive so the welcome orbit shows
-    // real icons immediately instead of popping in.
+    // Hold the gate until installed apps arrive so the app list has real
+    // icons and names right away.
     if (state.isLoading ||
         (!state.isCompleted && ref.watch(installedAppsProvider).isLoading)) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    if (state.isCompleted) {
-      return const HomeShell();
-    }
-    // Onboarding is designed on the dark brand look and runs before a theme
-    // can be picked, so it always uses Midnight.
-    return Theme(
-      data: buildAppTheme(AppThemeChoice.midnight),
-      child: const OnboardingScreen(),
-    );
+    // Onboarding follows the app theme, which the welcome page can change.
+    return state.isCompleted ? const HomeShell() : const OnboardingScreen();
   }
 }
 
@@ -50,16 +40,22 @@ class OnboardingScreen extends ConsumerStatefulWidget {
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
+enum _Permission { usage, overlay, notifications }
+
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     with WidgetsBindingObserver {
+  static const _pageCount = 6;
+  static const _permissionsPage = 3;
+  static const _goalPage = 5;
+
   final PageController _pageController = PageController();
   int _page = 0;
   String _query = '';
+  UsageCategory? _category;
 
-  /// The optional Health Connect step sits before choosing apps, on Android.
-  bool get _hasHealthPage => ref.read(healthConnectSupportedProvider);
-  int get _preferredUsagePage => _hasHealthPage ? 3 : 2;
-  int get _pickAppsPage => _preferredUsagePage + 1;
+  /// Permissions the CTA already opened, so a declined optional one does not
+  /// trap the user on the permissions page.
+  final Set<_Permission> _asked = {};
 
   @override
   void initState() {
@@ -80,8 +76,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       return;
     }
     // Recheck permissions when the user comes back from system settings.
-    // refreshSilently also reloads summaries, so the app list on the last
-    // page fills in right after usage access is granted.
+    // refreshSilently also reloads summaries, so the app list fills in right
+    // after usage access is granted.
     ref.read(dashboardViewModelProvider.notifier).refreshSilently();
     ref.read(restrictionsViewModelProvider.notifier).refreshOverlayPermission();
   }
@@ -97,7 +93,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   @override
   Widget build(BuildContext context) {
     final onboardingState = ref.watch(onboardingViewModelProvider);
-    final onboardingViewModel = ref.read(onboardingViewModelProvider.notifier);
 
     return PopScope(
       canPop: _page == 0,
@@ -108,38 +103,696 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       },
       child: Scaffold(
         body: SafeArea(
+          // Pages scroll when they must, but never show a scrollbar.
+          child: ScrollConfiguration(
+            behavior: ScrollConfiguration.of(
+              context,
+            ).copyWith(scrollbars: false),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: TextButton(
+                        onPressed: onboardingState.isSaving
+                            ? null
+                            : () => ref
+                                  .read(onboardingViewModelProvider.notifier)
+                                  .skip(),
+                        child: Text(context.l10n.onboardingSkip),
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: PageView(
+                    controller: _pageController,
+                    onPageChanged: (page) => setState(() => _page = page),
+                    children: [
+                      const _WelcomePage(),
+                      const _TimePage(),
+                      const _ControlPage(),
+                      _PermissionsPage(onOpen: _openPermission),
+                      _buildPickAppsPage(),
+                      const _GoalPage(),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _DotsIndicator(page: _page, count: _pageCount),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+                  child: _buildCta(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Permissions this platform asks for that are not granted yet.
+  List<_Permission> _missingPermissions() {
+    final dashboard = ref.watch(dashboardViewModelProvider);
+    final restrictions = ref.watch(restrictionsViewModelProvider);
+    final capabilities = PlatformCapabilities.forPlatform(dashboard.platform);
+    return [
+      if (capabilities.usageAccessPermission && !dashboard.hasUsageAccess)
+        _Permission.usage,
+      if (capabilities.overlayPermission && !restrictions.hasOverlayPermission)
+        _Permission.overlay,
+      if (capabilities.notificationsPermission &&
+          !restrictions.hasNotificationsPermission)
+        _Permission.notifications,
+    ];
+  }
+
+  Future<void> _openPermission(_Permission permission) async {
+    setState(() => _asked.add(permission));
+    switch (permission) {
+      case _Permission.usage:
+        await ref
+            .read(dashboardViewModelProvider.notifier)
+            .openPermissionSettings();
+      case _Permission.overlay:
+        await ref
+            .read(restrictionsViewModelProvider.notifier)
+            .openOverlaySettings();
+      case _Permission.notifications:
+        await ref
+            .read(restrictionsViewModelProvider.notifier)
+            .requestNotificationsPermission();
+    }
+  }
+
+  Widget _buildCta() {
+    final l = context.l10n;
+    final onboardingState = ref.watch(onboardingViewModelProvider);
+    final VoidCallback? next = onboardingState.isSaving
+        ? null
+        : () => _goTo(_page + 1);
+    switch (_page) {
+      case 0:
+        return _CtaButton(label: l.onboardingGetStarted, onPressed: next);
+      case _permissionsPage:
+        final pending = _missingPermissions()
+            .where((permission) => !_asked.contains(permission))
+            .firstOrNull;
+        if (pending != null) {
+          return _CtaButton(
+            key: const ValueKey('onboarding-permissions-cta'),
+            label: l.onboardingSetUpPermissions,
+            onPressed: () => _openPermission(pending),
+          );
+        }
+        return _CtaButton(
+          key: const ValueKey('onboarding-permissions-cta'),
+          label: l.onboardingContinue,
+          onPressed: next,
+        );
+      case _goalPage:
+        return _CtaButton(
+          key: const ValueKey('onboarding-finish'),
+          label: l.onboardingLetsGo,
+          onPressed: onboardingState.isSaving ? null : _complete,
+        );
+      default:
+        return _CtaButton(label: l.onboardingContinue, onPressed: next);
+    }
+  }
+
+  Widget _buildPickAppsPage() {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final onboardingState = ref.watch(onboardingViewModelProvider);
+    final onboardingViewModel = ref.read(onboardingViewModelProvider.notifier);
+    final dashboardState = ref.watch(dashboardViewModelProvider);
+    final overrides =
+        ref.watch(appCategoriesViewModelProvider).asData?.value ??
+        const <String, UsageCategory>{};
+    final apps = _candidates();
+    final categoryOf = {
+      for (final app in apps) app.appKey: resolveUsageCategory(app, overrides),
+    };
+    final query = _query.trim().toLowerCase();
+    final matches = [
+      for (final app in apps)
+        if ((_category == null || categoryOf[app.appKey] == _category) &&
+            (query.isEmpty || app.appName.toLowerCase().contains(query)))
+          app,
+    ];
+    // Without a search, the five most used plus anything already picked.
+    final shown = query.isNotEmpty
+        ? matches
+        : [
+            for (final (i, app) in matches.indexed)
+              if (i < 5 || onboardingState.selectedAppKeys.contains(app.appKey))
+                app,
+          ];
+    final present = {for (final app in apps) categoryOf[app.appKey]!};
+
+    return RefreshIndicator(
+      onRefresh: ref.read(dashboardViewModelProvider.notifier).refresh,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        children: [
+          _PageHeader(
+            title: l.onboardingPickAppsTitle,
+            body: l.onboardingPickAppsBody,
+          ),
+          const SizedBox(height: 16),
+          _SearchField(onChanged: (value) => setState(() => _query = value)),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                ChoiceChip(
+                  label: Text(l.appCategoryAll),
+                  selected: _category == null,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() => _category = null),
+                ),
+                for (final category in UsageCategory.values)
+                  if (present.contains(category))
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: ChoiceChip(
+                        avatar: CategoryIcon(category),
+                        label: Text(l.usageCategoryLabel(category)),
+                        selected: _category == category,
+                        showCheckmark: false,
+                        onSelected: (_) => setState(
+                          () => _category = _category == category
+                              ? null
+                              : category,
+                        ),
+                      ),
+                    ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (dashboardState.isLoading && apps.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 40),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (apps.isEmpty)
+            _InfoCard(
+              title: l.onboardingNoAppsToChooseTitle,
+              body: l.onboardingNoAppsToChooseBody,
+            )
+          else if (shown.isEmpty)
+            _InfoCard(
+              title: l.onboardingNoMatchingAppsTitle,
+              body: l.onboardingNoMatchingAppsBody,
+            )
+          else
+            _Section(
+              padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.onboardingMostUsedToday,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        l.onboardingSetPreferredTime,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 6),
+                for (final app in shown)
+                  _PickAppRow(
+                    app: app,
+                    isSelected: onboardingState.selectedAppKeys.contains(
+                      app.appKey,
+                    ),
+                    minutes: onboardingState.minutesFor(app.appKey),
+                    onToggle: onboardingState.isSaving
+                        ? null
+                        : () {
+                            Haptics.tick();
+                            onboardingViewModel.toggleApp(app.appKey);
+                          },
+                    onEditMinutes: () async {
+                      final minutes = await showPreferredMinutesSheet(
+                        context,
+                        title: app.appName,
+                        minutes: onboardingState.minutesFor(app.appKey),
+                      );
+                      if (minutes != null) {
+                        onboardingViewModel.setAppMinutes(app.appKey, minutes);
+                      }
+                    },
+                  ),
+              ],
+            ),
+          if (apps.isNotEmpty)
+            Center(
+              child: TextButton.icon(
+                key: const ValueKey('onboarding-see-all-apps'),
+                onPressed: () => _showAllApps(apps),
+                icon: const Icon(Icons.apps),
+                label: Text(l.onboardingSeeAllApps),
+              ),
+            ),
+          Center(
+            child: TextButton(
+              key: const ValueKey('onboarding-choose-later'),
+              onPressed: onboardingState.isSaving
+                  ? null
+                  : () {
+                      onboardingViewModel.setSelectedApps(const {});
+                      _goTo(_goalPage);
+                    },
+              child: Text(
+                l.onboardingChooseLater,
+                style: const TextStyle(decoration: TextDecoration.underline),
+              ),
+            ),
+          ),
+          if (onboardingState.errorMessage != null)
+            Text(
+              l.commonUnexpectedError,
+              style: TextStyle(color: theme.colorScheme.error),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// The full list, with search and whole-category selection.
+  Future<void> _showAllApps(List<AppUsageSummary> apps) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        showDragHandle: true,
+        builder: (context) => SizedBox(
+          height: MediaQuery.sizeOf(context).height * .8,
+          child: Consumer(
+            builder: (context, ref, _) => RoutineAppPicker(
+              apps: apps,
+              selected: ref.watch(onboardingViewModelProvider).selectedAppKeys,
+              onChanged: ref
+                  .read(onboardingViewModelProvider.notifier)
+                  .setSelectedApps,
+            ),
+          ),
+        ),
+      );
+
+  /// Today's usage plus every other installed app, once each, most used
+  /// first. FocusTrace itself is left out.
+  List<AppUsageSummary> _candidates() {
+    final usage = ref.watch(dashboardViewModelProvider).summaries;
+    final installed =
+        ref.watch(installedAppsProvider).valueOrNull ??
+        const <AppUsageSummary>[];
+    return orderRoutineCandidates([...usage, ...installed])..sort((a, b) {
+      final byUsage = b.totalDurationSeconds.compareTo(a.totalDurationSeconds);
+      return byUsage != 0
+          ? byUsage
+          : a.appName.toLowerCase().compareTo(b.appName.toLowerCase());
+    });
+  }
+
+  Future<void> _complete() async {
+    await ref
+        .read(onboardingViewModelProvider.notifier)
+        .complete(_candidates());
+    if (ref.read(onboardingViewModelProvider).isCompleted) {
+      await ref.read(restrictionsViewModelProvider.notifier).load();
+    }
+  }
+}
+
+/// Large left-aligned title with a muted line under it.
+class _PageHeader extends StatelessWidget {
+  const _PageHeader({required this.title, this.body});
+
+  final String title;
+  final String? body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Text(
+          title,
+          style: theme.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+            height: 1.15,
+          ),
+        ),
+        if (body case final body?) ...[
+          const SizedBox(height: 10),
+          Text(
+            body,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// A rounded section panel that app rows and cards stand out from.
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.children,
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  final List<Widget> children;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: AppPalette.of(context).sheet,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.icon, required this.title});
+
+  final IconData icon;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(icon, color: theme.colorScheme.primary),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A tinted pill with an optional leading icon.
+class _Pill extends StatelessWidget {
+  const _Pill({required this.label, required this.color, this.icon});
+
+  final String label;
+  final Color color;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: ShapeDecoration(
+        color: color.withValues(alpha: 0.16),
+        shape: const StadiumBorder(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 15, color: color),
+            const SizedBox(width: 5),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The real Quiet Path mark (docs/brand/quiet-path), drawn from its SVG.
+class _QuietPathLogo extends StatelessWidget {
+  const _QuietPathLogo();
+
+  @override
+  Widget build(BuildContext context) =>
+      const CustomPaint(size: Size.square(40), painter: _QuietPathPainter());
+}
+
+class _QuietPathPainter extends CustomPainter {
+  const _QuietPathPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 108);
+    final tile = Path()
+      ..moveTo(54, 0)
+      ..cubicTo(94, 0, 108, 14, 108, 54)
+      ..cubicTo(108, 94, 94, 108, 54, 108)
+      ..cubicTo(14, 108, 0, 94, 0, 54)
+      ..cubicTo(0, 14, 14, 0, 54, 0)
+      ..close();
+    canvas.drawPath(tile, Paint()..color = const Color(0xFF0E1520));
+    canvas
+      ..translate(54, 54)
+      ..scale(0.128)
+      ..translate(-635, -312);
+    const radius = Radius.circular(45);
+    final path = Path()
+      ..moveTo(487, 462)
+      ..lineTo(487, 428)
+      ..arcToPoint(const Offset(532, 383), radius: radius)
+      ..lineTo(610, 383)
+      ..arcToPoint(const Offset(655, 338), radius: radius, clockwise: false)
+      ..lineTo(655, 307)
+      ..arcToPoint(const Offset(700, 262), radius: radius)
+      ..lineTo(772, 262);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0xFF5BC0EB)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 64
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawCircle(
+      const Offset(775, 172),
+      40,
+      Paint()..color = const Color(0xFFA8DDF5),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _WelcomePage extends ConsumerWidget {
+  const _WelcomePage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final current = ref.watch(appThemeProvider);
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const _QuietPathLogo(),
+                    const SizedBox(width: 12),
+                    Text(
+                      l.appTitle,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                _PageHeader(
+                  title: l.onboardingWelcomeTitle,
+                  body: l.onboardingWelcomeBody,
+                ),
+                const SizedBox(height: 14),
+                _PrivacyPill(
+                  icon: Icons.lock_outline,
+                  text: l.onboardingPrivacyPill,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  l.onboardingThemePicker,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (final choice in _themeOrder)
+                      _ThemeOption(
+                        choice: choice,
+                        label: _themeName(context, choice),
+                        isSelected: choice == current,
+                        onTap: () {
+                          Haptics.tick();
+                          ref.read(appThemeProvider.notifier).select(choice);
+                        },
+                      ),
+                  ],
+                ),
+                const Expanded(
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12),
+                      child: _PhoneIllustration(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static const _themeOrder = [
+    AppThemeChoice.peachRose,
+    AppThemeChoice.midnight,
+    AppThemeChoice.sage,
+    AppThemeChoice.paper,
+  ];
+
+  static String _themeName(BuildContext context, AppThemeChoice choice) =>
+      switch (choice) {
+        AppThemeChoice.midnight => context.l10n.themeMidnight,
+        AppThemeChoice.paper => context.l10n.themePaper,
+        AppThemeChoice.peachRose => context.l10n.themePeachRose,
+        AppThemeChoice.sage => context.l10n.themeSage,
+      };
+}
+
+/// A swatch that previews a theme: its background with its accent inside.
+class _ThemeOption extends StatelessWidget {
+  const _ThemeOption({
+    required this.choice,
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final AppThemeChoice choice;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final preview = buildAppTheme(choice).colorScheme;
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: label,
+      child: InkWell(
+        key: ValueKey('onboarding-theme-${choice.name}'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: SizedBox(
+          width: 72,
           child: Column(
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 12, top: 4),
-                  child: TextButton(
-                    onPressed: onboardingState.isSaving
-                        ? null
-                        : () => onboardingViewModel.skip(),
-                    child: Text(context.l10n.onboardingSkip),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                width: 48,
+                height: 48,
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    width: 2.5,
+                    color: isSelected
+                        ? theme.colorScheme.primary
+                        : Colors.transparent,
+                  ),
+                ),
+                child: Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: preview.surface,
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                  ),
+                  child: CircleAvatar(
+                    radius: 8,
+                    backgroundColor: preview.primary,
                   ),
                 ),
               ),
-              Expanded(
-                child: PageView(
-                  controller: _pageController,
-                  onPageChanged: (page) => setState(() => _page = page),
-                  children: [
-                    const _WelcomePage(),
-                    const _AccessPage(),
-                    if (_hasHealthPage) const _HealthConnectPage(),
-                    const _PreferredUsagePage(),
-                    _buildPickAppsPage(),
-                  ],
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? theme.colorScheme.onSurface
+                      : theme.colorScheme.onSurfaceVariant,
                 ),
-              ),
-              const SizedBox(height: 12),
-              _DotsIndicator(page: _page, count: _pickAppsPage + 1),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-                child: _buildCta(),
               ),
             ],
           ),
@@ -147,371 +800,359 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       ),
     );
   }
-
-  Widget _buildCta() {
-    final onboardingState = ref.watch(onboardingViewModelProvider);
-    final onboardingViewModel = ref.read(onboardingViewModelProvider.notifier);
-
-    switch (_page) {
-      case 0:
-        return _GradientButton(
-          label: context.l10n.onboardingGetStarted,
-          onPressed: () => _goTo(1),
-        );
-      case 1:
-        return _GradientButton(
-          label: context.l10n.onboardingContinue,
-          onPressed: () => _goTo(2),
-        );
-      case 2 when _hasHealthPage:
-        return _HealthConnectCta(onNext: () => _goTo(_preferredUsagePage));
-      case final page when page == _preferredUsagePage:
-        return _GradientButton(
-          key: const ValueKey('onboarding-preferred-continue'),
-          label: context.l10n.onboardingContinue,
-          onPressed: () => _goTo(_pickAppsPage),
-        );
-      default:
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _GradientButton(
-              label: context.l10n.onboardingStartSoftBlocks,
-              onPressed:
-                  onboardingState.isSaving ||
-                      onboardingState.selectedAppKeys.isEmpty
-                  ? null
-                  : () => _completeOnboarding(_allApps()),
-            ),
-            const SizedBox(height: 4),
-            TextButton(
-              onPressed: onboardingState.isSaving
-                  ? null
-                  : () => onboardingViewModel.skip(),
-              child: Text(context.l10n.onboardingChooseLater),
-            ),
-          ],
-        );
-    }
-  }
-
-  Widget _buildPickAppsPage() {
-    final onboardingState = ref.watch(onboardingViewModelProvider);
-    final onboardingViewModel = ref.read(onboardingViewModelProvider.notifier);
-    final dashboardState = ref.watch(dashboardViewModelProvider);
-    final dashboardViewModel = ref.read(dashboardViewModelProvider.notifier);
-    final allApps = _allApps();
-    final summaries = _filteredSummaries(allApps);
-    final textTheme = Theme.of(context).textTheme;
-
-    return RefreshIndicator(
-      onRefresh: dashboardViewModel.refresh,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-        children: [
-          Text(
-            context.l10n.onboardingChooseWhatToLimit,
-            textAlign: TextAlign.center,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            context.l10n.onboardingChooseWhatToLimitDescription,
-            textAlign: TextAlign.center,
-            style: textTheme.bodyMedium?.copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.7),
-            ),
-          ),
-          const SizedBox(height: 20),
-          _SearchBarBox(onChanged: (value) => setState(() => _query = value)),
-          const SizedBox(height: 12),
-          _DailyTargetTile(
-            limitMinutes: onboardingState.limitMinutes,
-            isEnabled: !onboardingState.isSaving,
-            onChanged: onboardingViewModel.updateLimitMinutes,
-          ),
-          const SizedBox(height: 12),
-          if (dashboardState.isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else if (allApps.isEmpty)
-            _OnboardingInfoCard(
-              title: context.l10n.onboardingNoAppsToChooseTitle,
-              body: context.l10n.onboardingNoAppsToChooseBody,
-            )
-          else if (summaries.isEmpty)
-            _OnboardingInfoCard(
-              title: context.l10n.onboardingNoMatchingAppsTitle,
-              body: context.l10n.onboardingNoMatchingAppsBody,
-            )
-          else
-            for (final summary in summaries)
-              _SelectableAppTile(
-                summary: summary,
-                isSelected: onboardingState.selectedAppKeys.contains(
-                  summary.appKey,
-                ),
-                onChanged: onboardingState.isSaving
-                    ? null
-                    : (_) => onboardingViewModel.toggleApp(summary.appKey),
-              ),
-          if (onboardingState.errorMessage != null) ...[
-            const SizedBox(height: 12),
-            Text(
-              context.l10n.commonUnexpectedError,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  /// Today's usage summaries plus every other installed app with zero usage,
-  /// so search can find apps that were not used today.
-  List<AppUsageSummary> _allApps() {
-    final usage = ref.watch(dashboardViewModelProvider).summaries;
-    final installed =
-        ref.watch(installedAppsProvider).valueOrNull ??
-        const <AppUsageSummary>[];
-    final usedKeys = usage.map((summary) => summary.appKey).toSet();
-    return [
-      ...usage,
-      ...installed.where((app) => !usedKeys.contains(app.appKey)),
-    ];
-  }
-
-  List<AppUsageSummary> _filteredSummaries(List<AppUsageSummary> summaries) {
-    final query = _query.trim().toLowerCase();
-    final visible = query.isEmpty
-        ? summaries.toList()
-        : summaries
-              .where(
-                (summary) =>
-                    summary.appName.toLowerCase().contains(query) ||
-                    summary.appKey.toLowerCase().contains(query),
-              )
-              .toList();
-    return visible..sort((first, second) {
-      final byUsage = second.totalDurationSeconds.compareTo(
-        first.totalDurationSeconds,
-      );
-      if (byUsage != 0) {
-        return byUsage;
-      }
-      return first.appName.toLowerCase().compareTo(
-        second.appName.toLowerCase(),
-      );
-    });
-  }
-
-  Future<void> _completeOnboarding(List<AppUsageSummary> summaries) async {
-    await ref
-        .read(onboardingViewModelProvider.notifier)
-        .completeWithSoftBlocks(summaries);
-    if (!ref.read(onboardingViewModelProvider).isCompleted) {
-      return;
-    }
-    await ref.read(restrictionsViewModelProvider.notifier).load();
-    if (mounted) {
-      await promptRestrictionPermissionsIfNeeded(context, ref);
-    }
-  }
 }
 
-class _WelcomePage extends StatelessWidget {
-  const _WelcomePage();
+class _PrivacyPill extends StatelessWidget {
+  const _PrivacyPill({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: ShapeDecoration(
+        color: theme.colorScheme.primary.withValues(alpha: 0.12),
+        shape: const StadiumBorder(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.onboardingWelcomeTitle,
-            textAlign: TextAlign.center,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+          Icon(icon, size: 18, color: theme.colorScheme.primary),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            context.l10n.onboardingWelcomeBody,
-            textAlign: TextAlign.center,
-            style: textTheme.bodyMedium?.copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.7),
-            ),
-          ),
-          const Expanded(child: Center(child: _AppOrbit())),
         ],
       ),
     );
   }
 }
 
-class _AppOrbit extends ConsumerWidget {
-  const _AppOrbit();
-
-  static const _fallbackSatellites = <(IconData, Color)>[
-    (Icons.music_note, Color(0xFFE91E63)),
-    (Icons.chat_bubble, Color(0xFF5865F2)),
-    (Icons.play_arrow, Color(0xFFE53935)),
-    (Icons.photo_camera, Color(0xFF8E24AA)),
-    (Icons.public, Color(0xFF1877F2)),
-    (Icons.send, Color(0xFF29B6F6)),
-    (Icons.videogame_asset, Color(0xFF43A047)),
-    (Icons.alternate_email, Color(0xFFFF7043)),
-  ];
+/// Simple vector art: a phone showing a bar chart between two leaves.
+class _PhoneIllustration extends StatelessWidget {
+  const _PhoneIllustration();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final icons = (ref.watch(installedAppsProvider).valueOrNull ?? const [])
-        .map((app) => app.iconBytes)
-        .whereType<Uint8List>()
-        .take(8)
-        .toList();
-    final count = icons.isEmpty ? _fallbackSatellites.length : icons.length;
-
-    Widget satellite(int i) {
-      final Widget child;
-      if (icons.isEmpty) {
-        final (icon, color) = _fallbackSatellites[i];
-        child = Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-          child: Icon(icon, size: 22, color: Colors.white),
-        );
-      } else {
-        child = ClipOval(
-          child: Image.memory(
-            icons[i],
-            width: 40,
-            height: 40,
-            cacheWidth: 120,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
-          ),
-        );
-      }
-      return Container(
-        width: 62,
-        height: 62,
-        alignment: Alignment.center,
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    Widget leaf(double angle) => Transform.rotate(
+      angle: angle,
+      child: Container(
+        width: 34,
+        height: 70,
         decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: const Color(0xFF5BC0EB).withValues(alpha: 0.10),
-          border: Border.all(
-            color: const Color(0xFF5BC0EB).withValues(alpha: 0.28),
-          ),
+          color: scheme.secondary.withValues(alpha: 0.45),
+          borderRadius: const BorderRadius.all(Radius.elliptical(34, 70)),
         ),
-        child: child,
-      );
-    }
-
+      ),
+    );
+    Widget bar(double height) => Container(
+      width: 12,
+      height: height,
+      margin: const EdgeInsets.symmetric(horizontal: 2.5),
+      decoration: BoxDecoration(
+        color: scheme.primary,
+        borderRadius: BorderRadius.circular(5),
+      ),
+    );
     return SizedBox(
       width: 300,
-      height: 300,
+      height: 200,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          const Positioned.fill(
-            child: CustomPaint(painter: _OrbitRingPainter()),
-          ),
+          Positioned(left: 64, top: 30, child: leaf(-0.7)),
+          Positioned(right: 64, top: 30, child: leaf(0.7)),
           Container(
-            width: 150,
-            height: 150,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: _ctaGradient,
+            width: 104,
+            height: 170,
+            padding: const EdgeInsets.fromLTRB(14, 26, 14, 18),
+            decoration: BoxDecoration(
+              color: scheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: scheme.primary, width: 3),
             ),
-            child: const _RoundedBars(),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [bar(26), bar(44), bar(34), bar(60)],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                for (final width in const [60.0, 44.0])
+                  Container(
+                    width: width,
+                    height: 6,
+                    margin: const EdgeInsets.only(top: 6),
+                    decoration: BoxDecoration(
+                      color: scheme.onSurfaceVariant.withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+              ],
+            ),
           ),
-          for (var i = 0; i < count; i++)
-            Transform.translate(
-              offset: Offset(
-                120 * math.cos(-math.pi / 2 + i * 2 * math.pi / count),
-                120 * math.sin(-math.pi / 2 + i * 2 * math.pi / count),
-              ),
-              child: satellite(i),
-            ),
+          const Positioned(left: 26, bottom: 0, child: _Clock()),
+          const Positioned(
+            right: 22,
+            bottom: 0,
+            child: _Mascot(width: 92, height: 74),
+          ),
         ],
       ),
     );
   }
 }
 
-/// Faint concentric rings behind the orbit, same style as the dashboard's
-/// bubble-chart scale rings.
-class _OrbitRingPainter extends CustomPainter {
-  const _OrbitRingPainter();
+/// A preview of the dashboard. The numbers are an example, and say so:
+/// usage access is only asked for two pages later.
+class _TimePage extends StatelessWidget {
+  const _TimePage();
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = Colors.white.withValues(alpha: 0.08);
-
-    // 120 is the satellite orbit radius; the others echo outward/inward.
-    for (final radius in const [86.0, 120.0, 148.0]) {
-      canvas.drawCircle(center, radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _RoundedBars extends StatelessWidget {
-  const _RoundedBars();
+  static const _week = [1.8, 1.9, 2.1, 3.4, 1.6, 1.6, 2.4];
 
   @override
   Widget build(BuildContext context) {
-    Widget bar(double height) => Container(
-      width: 14,
-      height: height,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(7),
-      ),
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.labelSmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
     );
-    return Center(
-      child: SizedBox(
-        height: 58,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+    final locale = Localizations.localeOf(context).toString();
+    // 2024-01-01 was a Monday.
+    final days = [
+      for (var i = 0; i < 7; i++)
+        DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
+    ];
+    final rows = [
+      (UsageCategory.communication, const Duration(hours: 1, minutes: 12)),
+      (UsageCategory.entertainment, const Duration(minutes: 56)),
+      (null, const Duration(hours: 1, minutes: 16)),
+    ];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+      children: [
+        _PageHeader(title: l.onboardingTimeTitle, body: l.onboardingTimeBody),
+        const SizedBox(height: 4),
+        Stack(
           children: [
-            bar(34),
-            const SizedBox(width: 10),
-            bar(58),
-            const SizedBox(width: 10),
-            bar(24),
+            const Positioned(
+              right: 28,
+              top: 0,
+              child: _Mascot(width: 64, height: 50, sparks: true),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 34),
+              child: _Section(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.onboardingToday,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      _Pill(
+                        label: l.onboardingExample,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                  Text(
+                    l.compactDuration(const Duration(hours: 3, minutes: 24)),
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(l.onboardingScreenTime, style: muted),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 120,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            for (var hours = 4; hours >= 0; hours--)
+                              Text(l.durationHoursShort(hours), style: muted),
+                            const SizedBox(height: 14),
+                          ],
+                        ),
+                        const SizedBox(width: 8),
+                        for (var i = 0; i < 7; i++)
+                          Expanded(
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.bottomCenter,
+                                    child: FractionallySizedBox(
+                                      heightFactor: _week[i] / 4,
+                                      widthFactor: 0.55,
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          color: theme.colorScheme.primary
+                                              .withValues(
+                                                alpha: i == 3 ? 1 : 0.55,
+                                              ),
+                                          borderRadius:
+                                              const BorderRadius.vertical(
+                                                top: Radius.circular(5),
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(days[i], maxLines: 1, style: muted),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  for (final (category, duration) in rows)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: Row(
+                        children: [
+                          category == null
+                              ? Icon(
+                                  Icons.grid_view_rounded,
+                                  size: 22,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                )
+                              : CategoryIcon(category, size: 22),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              category == null
+                                  ? l.usageCategoryOther
+                                  : l.usageCategoryLabel(category),
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            l.compactDuration(duration),
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
-      ),
+      ],
     );
   }
 }
 
-class _AccessPage extends ConsumerWidget {
-  const _AccessPage();
+/// Preferred times (add by category or app) and how nudges work.
+class _ControlPage extends StatelessWidget {
+  const _ControlPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+      children: [
+        _PageHeader(
+          title: l.onboardingControlTitle,
+          body: l.onboardingControlBody,
+        ),
+        const SizedBox(height: 20),
+        _Section(
+          children: [
+            _SectionTitle(
+              icon: Icons.hourglass_empty_rounded,
+              title: l.onboardingPreferredTime,
+            ),
+            const SizedBox(height: 12),
+            const PreferredLimitsEditor(),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _Section(
+          children: [
+            _SectionTitle(
+              icon: Icons.notifications_none_rounded,
+              title: l.onboardingNudgesTitle,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l.onboardingNudgesBody,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _Pill(
+                  icon: Icons.notifications_none_rounded,
+                  label: l.onboardingNudgeLeft(
+                    l.compactDuration(const Duration(minutes: 5)),
+                  ),
+                  color: isLight
+                      ? const Color(0xFF8A5A00)
+                      : const Color(0xFFFFC870),
+                ),
+                _Pill(
+                  icon: Icons.error_outline_rounded,
+                  label: l.onboardingNudgeOver(
+                    l.compactDuration(const Duration(minutes: 3)),
+                  ),
+                  color: isLight
+                      ? const Color(0xFFB3261E)
+                      : const Color(0xFFFF8A80),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _PermissionsPage extends ConsumerWidget {
+  const _PermissionsPage({required this.onOpen});
+
+  final ValueChanged<_Permission> onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
     final dashboardState = ref.watch(dashboardViewModelProvider);
     final restrictionsState = ref.watch(restrictionsViewModelProvider);
     final capabilities = PlatformCapabilities.forPlatform(
@@ -521,109 +1162,77 @@ class _AccessPage extends ConsumerWidget {
         capabilities.usageAccessPermission ||
         capabilities.overlayPermission ||
         capabilities.notificationsPermission;
-    final theme = Theme.of(context);
-    final mutedStyle = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-    );
 
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
       children: [
+        _PageHeader(title: l.onboardingPermissionsTitle),
         const SizedBox(height: 16),
-        Text(
-          context.l10n.onboardingAccessTitle,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.onboardingAccessBody,
-          textAlign: TextAlign.center,
-          style: mutedStyle,
-        ),
-        const SizedBox(height: 28),
         Center(
-          child: Container(
-            width: 132,
-            height: 132,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: _ctaGradient,
-            ),
-            child: const Icon(
-              Icons.shield_outlined,
-              size: 64,
-              color: Colors.white,
-            ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Icon(
+                Icons.shield_rounded,
+                size: 96,
+                color: theme.colorScheme.primary,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Icon(
+                  Icons.lock_rounded,
+                  size: 34,
+                  color: theme.colorScheme.surface,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 16),
         if (!asksPermissions)
-          _OnboardingInfoCard(
-            title: context.l10n.onboardingNoPermissionsTitle,
-            body: context.l10n.onboardingNoPermissionsBody,
+          _InfoCard(
+            title: l.onboardingNoPermissionsTitle,
+            body: l.onboardingNoPermissionsBody,
           )
         else ...[
           if (capabilities.usageAccessPermission) ...[
             _PermissionTile(
-              icon: Icons.insert_chart_outlined,
-              title: context.l10n.onboardingUsageAccessTitle,
-              subtitle: context.l10n.onboardingUsageAccessSubtitle,
+              key: const ValueKey('onboarding-permission-usage'),
+              icon: Icons.bar_chart_rounded,
+              title: l.onboardingUsageAccessTitle,
+              subtitle: l.onboardingUsageAccessBody,
+              tag: l.onboardingRequired,
               isGranted: dashboardState.hasUsageAccess,
-              actionLabel: context.l10n.onboardingOpenSettings,
-              onAllow: ref
-                  .read(dashboardViewModelProvider.notifier)
-                  .openPermissionSettings,
+              onTap: () => onOpen(_Permission.usage),
             ),
             if (dashboardState.hasUsageAccess) const _HistoryImportNote(),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
           ],
           if (capabilities.overlayPermission) ...[
             _PermissionTile(
-              icon: Icons.picture_in_picture_alt_outlined,
-              title: context.l10n.onboardingOverlayAccessTitle,
-              subtitle: context.l10n.onboardingOverlayAccessSubtitle,
+              key: const ValueKey('onboarding-permission-overlay'),
+              icon: Icons.filter_none_rounded,
+              title: l.onboardingOverlayAccessTitle,
+              subtitle: l.onboardingOverlayBody,
+              tag: l.onboardingForBlocking,
               isGranted: restrictionsState.hasOverlayPermission,
-              actionLabel: context.l10n.onboardingOpenSettings,
-              onAllow: () => ref
-                  .read(restrictionsViewModelProvider.notifier)
-                  .openOverlaySettings(),
+              onTap: () => onOpen(_Permission.overlay),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
           ],
           if (capabilities.notificationsPermission)
             _PermissionTile(
-              icon: Icons.notifications_outlined,
-              title: context.l10n.onboardingNotificationsTitle,
-              subtitle: context.l10n.onboardingNotificationsSubtitle,
+              key: const ValueKey('onboarding-permission-notifications'),
+              icon: Icons.notifications_rounded,
+              title: l.onboardingNotificationsTitle,
+              subtitle: l.onboardingNotificationsBody,
+              tag: l.onboardingForNudges,
               isGranted: restrictionsState.hasNotificationsPermission,
-              actionLabel: context.l10n.onboardingAllow,
-              onAllow: () => ref
-                  .read(restrictionsViewModelProvider.notifier)
-                  .requestNotificationsPermission(),
+              onTap: () => onOpen(_Permission.notifications),
             ),
         ],
-        const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.lock_outline,
-              size: 16,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                context.l10n.onboardingPermissionsSettingsHint,
-                textAlign: TextAlign.center,
-                style: mutedStyle,
-              ),
-            ),
-          ],
-        ),
+        const SizedBox(height: 16),
+        _PrivacyPill(icon: Icons.info_outline, text: l.onboardingStaysOnPhone),
       ],
     );
   }
@@ -631,157 +1240,6 @@ class _AccessPage extends ConsumerWidget {
 
 /// Once usage access is granted, imports what Android kept from before and
 /// says how far back it goes, so new users know their charts aren't empty.
-/// Optional Health Connect step. Uses the same view model and permission flow
-/// as Settings; skipping or denying never blocks onboarding.
-class _HealthConnectPage extends ConsumerWidget {
-  const _HealthConnectPage();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(healthConnectViewModelProvider);
-    final status = state.status;
-    final theme = Theme.of(context);
-    final mutedStyle = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-    );
-    final String? note;
-    if (state.isLoading) {
-      note = null;
-    } else if (status.availability == HealthConnectAvailability.unavailable) {
-      note = context.l10n.healthConnectUnavailable;
-    } else if (status.availability ==
-        HealthConnectAvailability.updateRequired) {
-      note = context.l10n.healthConnectUpdateRequired;
-    } else if (status.enabled) {
-      note = context.l10n.onboardingHealthConnected;
-    } else if (state.attemptedEnable) {
-      note = context.l10n.onboardingHealthDenied;
-    } else {
-      note = null;
-    }
-
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
-        const SizedBox(height: 16),
-        Text(
-          context.l10n.onboardingHealthTitle,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.onboardingHealthBody,
-          textAlign: TextAlign.center,
-          style: mutedStyle,
-        ),
-        const SizedBox(height: 28),
-        Center(
-          child: Container(
-            width: 132,
-            height: 132,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: _ctaGradient,
-            ),
-            child: const Icon(
-              Icons.fitness_center,
-              size: 60,
-              color: Colors.white,
-            ),
-          ),
-        ),
-        if (note != null) ...[
-          const SizedBox(height: 28),
-          _OnboardingInfoCard(
-            title: context.l10n.healthConnectTitle,
-            body: note,
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-/// Optional: Continue works with no preferred usage time set.
-class _PreferredUsagePage extends StatelessWidget {
-  const _PreferredUsagePage();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
-        const SizedBox(height: 16),
-        Text(
-          context.l10n.preferredUsageTitle,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.preferredUsageBody,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-          ),
-        ),
-        const SizedBox(height: 24),
-        const PreferredLimitsEditor(),
-      ],
-    );
-  }
-}
-
-class _HealthConnectCta extends ConsumerWidget {
-  const _HealthConnectCta({required this.onNext});
-
-  final VoidCallback onNext;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(healthConnectViewModelProvider);
-    final status = state.status;
-    final canConnect =
-        !state.isLoading &&
-        !state.isBusy &&
-        status.availability == HealthConnectAvailability.available &&
-        !status.enabled;
-    if (status.enabled ||
-        (!state.isLoading &&
-            status.availability != HealthConnectAvailability.available)) {
-      return _GradientButton(
-        label: context.l10n.onboardingContinue,
-        onPressed: onNext,
-      );
-    }
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _GradientButton(
-          key: const ValueKey('onboarding-health-connect'),
-          label: context.l10n.onboardingHealthConnect,
-          onPressed: canConnect
-              ? () => ref.read(healthConnectViewModelProvider.notifier).enable()
-              : null,
-        ),
-        const SizedBox(height: 4),
-        // As prominent as connecting: this step is optional.
-        TextButton(
-          key: const ValueKey('onboarding-health-skip'),
-          onPressed: state.isBusy ? null : onNext,
-          child: Text(context.l10n.onboardingHealthSkip),
-        ),
-      ],
-    );
-  }
-}
-
 class _HistoryImportNote extends ConsumerWidget {
   const _HistoryImportNote();
 
@@ -810,7 +1268,7 @@ class _HistoryImportNote extends ConsumerWidget {
               text,
               key: const ValueKey('onboarding-history-note'),
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -822,39 +1280,117 @@ class _HistoryImportNote extends ConsumerWidget {
 
 class _PermissionTile extends StatelessWidget {
   const _PermissionTile({
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
+    required this.tag,
     required this.isGranted,
-    required this.actionLabel,
-    required this.onAllow,
+    required this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
+  final String tag;
   final bool isGranted;
-  final String actionLabel;
-  final VoidCallback onAllow;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
+    return Material(
+      color: AppPalette.of(context).sheet,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: isGranted ? null : onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          child: Row(
+            children: [
+              Icon(icon, size: 26, color: theme.colorScheme.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        _Pill(label: tag, color: theme.colorScheme.primary),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              isGranted
+                  ? const CircleAvatar(
+                      radius: 13,
+                      backgroundColor: Color(0xFF2ECC71),
+                      child: Icon(Icons.check, size: 17, color: Colors.white),
+                    )
+                  : Icon(
+                      Icons.chevron_right_rounded,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PickAppRow extends StatelessWidget {
+  const _PickAppRow({
+    required this.app,
+    required this.isSelected,
+    required this.minutes,
+    required this.onToggle,
+    required this.onEditMinutes,
+  });
+
+  final AppUsageSummary app;
+  final bool isSelected;
+  final int minutes;
+  final VoidCallback? onToggle;
+  final VoidCallback onEditMinutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onToggle,
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: theme.colorScheme.primary.withValues(alpha: 0.14),
-              ),
-              child: Icon(icon, color: theme.colorScheme.primary),
+            AppIconAvatar(
+              appName: app.appName,
+              iconBytes: app.iconBytes,
+              size: 36,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -862,37 +1398,43 @@ class _PermissionTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
-                    style: theme.textTheme.titleMedium?.copyWith(
+                    app.appName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                  if (app.totalDurationSeconds > 0)
+                    Text(
+                      l.compactDuration(app.totalDuration),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
-            const SizedBox(width: 12),
-            if (isGranted)
-              Container(
-                width: 32,
-                height: 32,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFF2ECC71),
+            if (isSelected)
+              ActionChip(
+                key: ValueKey('onboarding-app-minutes-${app.appKey}'),
+                label: Text(l.compactDuration(Duration(minutes: minutes))),
+                labelStyle: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
                 ),
-                child: const Icon(Icons.check, size: 20, color: Colors.white),
-              )
-            else
-              _GradientButton(
-                label: actionLabel,
-                onPressed: onAllow,
-                compact: true,
+                backgroundColor: theme.colorScheme.primary.withValues(
+                  alpha: 0.14,
+                ),
+                side: BorderSide.none,
+                shape: const StadiumBorder(),
+                visualDensity: VisualDensity.compact,
+                onPressed: onEditMinutes,
               ),
+            Checkbox(
+              value: isSelected,
+              onChanged: onToggle == null ? null : (_) => onToggle!(),
+            ),
           ],
         ),
       ),
@@ -900,44 +1442,127 @@ class _PermissionTile extends StatelessWidget {
   }
 }
 
-class _GradientButton extends StatelessWidget {
-  const _GradientButton({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.compact = false,
-  });
+class _GoalPage extends ConsumerWidget {
+  const _GoalPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final state = ref.watch(onboardingViewModelProvider);
+    final viewModel = ref.read(onboardingViewModelProvider.notifier);
+    final goals = [
+      (
+        OnboardingGoal.lessScrolling,
+        Icons.smartphone_rounded,
+        l.onboardingGoalLessScrolling,
+      ),
+      (
+        OnboardingGoal.moreFocus,
+        Icons.track_changes_rounded,
+        l.onboardingGoalMoreFocus,
+      ),
+      (
+        OnboardingGoal.betterBalance,
+        Icons.balance_rounded,
+        l.onboardingGoalBalance,
+      ),
+    ];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+      children: [
+        _PageHeader(title: l.onboardingGoalTitle, body: l.onboardingGoalBody),
+        const SizedBox(height: 20),
+        _Section(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          children: [
+            for (final (goal, icon, label) in goals)
+              RadioListTile<OnboardingGoal>(
+                key: ValueKey('onboarding-goal-${goal.name}'),
+                value: goal,
+                groupValue: state.goal,
+                onChanged: (goal) {
+                  if (goal == null) return;
+                  Haptics.tick();
+                  viewModel.setGoal(goal);
+                },
+                controlAffinity: ListTileControlAffinity.trailing,
+                secondary: Icon(icon, color: theme.colorScheme.primary),
+                title: Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: goal == state.goal
+                        ? FontWeight.w700
+                        : FontWeight.w500,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _Section(
+          children: [
+            _SectionTitle(
+              icon: Icons.auto_awesome_rounded,
+              title: l.onboardingSuggestedTitle,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l.onboardingSuggestedBody(
+                l.compactDuration(Duration(minutes: state.goal.minutes)),
+                l.usageCategoryLabel(OnboardingGoal.categories[0]),
+                l.usageCategoryLabel(OnboardingGoal.categories[1]),
+              ),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _Section(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          children: [
+            SwitchListTile(
+              key: const ValueKey('onboarding-pause-toggle'),
+              value: state.pauseWhenOver,
+              onChanged: state.isSaving
+                  ? null
+                  : (value) {
+                      Haptics.tick();
+                      viewModel.setPauseWhenOver(value);
+                    },
+              title: Text(
+                l.onboardingPauseTitle,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(l.onboardingPauseBody),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        const _SunriseArt(),
+      ],
+    );
+  }
+}
+
+class _CtaButton extends StatelessWidget {
+  const _CtaButton({super.key, required this.label, required this.onPressed});
 
   final String label;
   final VoidCallback? onPressed;
-  final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(28),
-    );
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        shape: shape,
-        gradient: onPressed == null ? null : _ctaGradient,
-        color: onPressed == null
-            ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.12)
-            : null,
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(54),
+        shape: const StadiumBorder(),
+        textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          disabledBackgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          minimumSize: compact ? const Size(88, 40) : const Size.fromHeight(52),
-          shape: shape,
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
-        child: Text(label),
-      ),
+      child: Text(label),
     );
   }
 }
@@ -957,14 +1582,14 @@ class _DotsIndicator extends StatelessWidget {
         for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            margin: const EdgeInsets.symmetric(horizontal: 5),
-            width: 9,
-            height: 9,
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            width: i == page ? 10 : 7,
+            height: i == page ? 10 : 7,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: i == page
                   ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurface.withValues(alpha: 0.25),
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.22),
             ),
           ),
       ],
@@ -972,215 +1597,261 @@ class _DotsIndicator extends StatelessWidget {
   }
 }
 
-class _SearchBarBox extends StatelessWidget {
-  const _SearchBarBox({required this.onChanged});
+class _SearchField extends StatelessWidget {
+  const _SearchField({required this.onChanged});
 
   final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      child: TextField(
-        decoration: InputDecoration(
-          prefixIcon: const Icon(Icons.search),
-          hintText: context.l10n.onboardingSearchApps,
-          filled: true,
-          fillColor: Colors.transparent,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(28),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(28),
-            borderSide: BorderSide(
-              color: Theme.of(
-                context,
-              ).colorScheme.outline.withValues(alpha: 0.6),
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(28),
-            borderSide: BorderSide(
-              color: Theme.of(context).colorScheme.primary,
-              width: 1.6,
-            ),
-          ),
-        ),
-        onChanged: onChanged,
-      ),
-    );
-  }
-}
-
-class _SelectableAppTile extends StatelessWidget {
-  const _SelectableAppTile({
-    required this.summary,
-    required this.isSelected,
-    required this.onChanged,
-  });
-
-  final AppUsageSummary summary;
-  final bool isSelected;
-  final ValueChanged<bool?>? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      margin: const EdgeInsets.only(bottom: 10),
-      child: CheckboxListTile(
-        value: isSelected,
-        onChanged: onChanged,
-        secondary: _AppIcon(summary: summary),
-        title: Text(
-          summary.appName,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        subtitle: Text(
-          summary.totalDurationSeconds == 0
-              ? summary.appKey
-              : context.l10n.onboardingAppUsageToday(
-                  summary.appKey,
-                  context.l10n.compactDuration(summary.totalDuration),
-                ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        controlAffinity: ListTileControlAffinity.trailing,
-      ),
-    );
-  }
-}
-
-class _DailyTargetTile extends StatelessWidget {
-  const _DailyTargetTile({
-    required this.limitMinutes,
-    required this.isEnabled,
-    required this.onChanged,
-  });
-
-  final int limitMinutes;
-  final bool isEnabled;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final rangeStyle = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(28),
+      borderSide: BorderSide(color: theme.colorScheme.outlineVariant),
     );
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Text(
-                  context.l10n.onboardingDailyTarget,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  context.l10n.compactDuration(Duration(minutes: limitMinutes)),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
-              ],
-            ),
-            Slider(
-              value: limitMinutes.clamp(30, 480).toDouble(),
-              min: 30,
-              max: 480,
-              divisions: 30,
-              label: context.l10n.compactDuration(
-                Duration(minutes: limitMinutes),
-              ),
-              onChanged: isEnabled ? (value) => onChanged(value.round()) : null,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  context.l10n.compactDuration(const Duration(minutes: 30)),
-                  style: rangeStyle,
-                ),
-                Text(
-                  context.l10n.compactDuration(const Duration(hours: 8)),
-                  style: rangeStyle,
-                ),
-              ],
-            ),
-          ],
+    return TextField(
+      decoration: InputDecoration(
+        prefixIcon: const Icon(Icons.search),
+        hintText: context.l10n.onboardingSearchApps,
+        isDense: true,
+        filled: true,
+        fillColor: AppPalette.of(context).sheet,
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border.copyWith(
+          borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.6),
         ),
       ),
+      onChanged: onChanged,
     );
   }
 }
 
-class _AppIcon extends StatelessWidget {
-  const _AppIcon({required this.summary});
-
-  final AppUsageSummary summary;
-
-  @override
-  Widget build(BuildContext context) {
-    final iconBytes = summary.iconBytes;
-    if (iconBytes != null) {
-      return ClipOval(
-        child: Image.memory(
-          iconBytes,
-          width: 40,
-          height: 40,
-          cacheWidth: 120,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-        ),
-      );
-    }
-    return CircleAvatar(
-      child: Text(
-        summary.appName.isEmpty ? '?' : summary.appName[0].toUpperCase(),
-      ),
-    );
-  }
-}
-
-class _OnboardingInfoCard extends StatelessWidget {
-  const _OnboardingInfoCard({required this.title, required this.body});
+class _InfoCard extends StatelessWidget {
+  const _InfoCard({required this.title, required this.body});
 
   final String title;
   final String body;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            Text(body),
-          ],
+    return _Section(
+      children: [
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
+        const SizedBox(height: 8),
+        Text(body),
+      ],
+    );
+  }
+}
+
+/// The optional mascot: a soft dome with eyes, in the theme accent.
+class _Mascot extends StatelessWidget {
+  const _Mascot({
+    required this.width,
+    required this.height,
+    this.sleepy = false,
+    this.sparks = false,
+  });
+
+  final double width;
+  final double height;
+  final bool sleepy;
+  final bool sparks;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size(width, height),
+    painter: _MascotPainter(
+      body: Theme.of(context).colorScheme.primary,
+      sleepy: sleepy,
+      sparks: sparks,
+    ),
+  );
+}
+
+class _MascotPainter extends CustomPainter {
+  const _MascotPainter({
+    required this.body,
+    required this.sleepy,
+    required this.sparks,
+  });
+
+  final Color body;
+  final bool sleepy;
+  final bool sparks;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Leave room on the right for the spark lines.
+    final w = sparks ? size.width * 0.8 : size.width;
+    final h = size.height;
+    final dome = Path()
+      ..moveTo(w * 0.06, h)
+      ..cubicTo(-w * 0.02, h * 0.3, w * 0.24, 0, w * 0.5, 0)
+      ..cubicTo(w * 0.76, 0, w * 1.02, h * 0.3, w * 0.94, h)
+      ..close();
+    canvas.drawPath(dome, Paint()..color = body);
+    canvas.drawCircle(
+      Offset(w * 0.3, h * 0.28),
+      w * 0.07,
+      Paint()..color = Colors.white.withValues(alpha: 0.35),
+    );
+    const ink = Color(0xFF1B1B1F);
+    for (final x in [w * 0.38, w * 0.62]) {
+      final eye = Offset(x, h * 0.5);
+      if (sleepy) {
+        canvas.drawArc(
+          Rect.fromCircle(center: eye, radius: w * 0.07),
+          0.2,
+          2.7,
+          false,
+          Paint()
+            ..color = ink
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * 0.03
+            ..strokeCap = StrokeCap.round,
+        );
+      } else {
+        canvas.drawCircle(eye, w * 0.1, Paint()..color = Colors.white);
+        canvas.drawCircle(
+          eye + Offset(w * 0.025, w * 0.01),
+          w * 0.055,
+          Paint()..color = ink,
+        );
+      }
+    }
+    if (sparks) {
+      final paint = Paint()
+        ..color = body
+        ..strokeWidth = 2.5
+        ..strokeCap = StrokeCap.round;
+      final origin = Offset(w * 0.98, h * 0.3);
+      for (final (dx, dy) in const [(0.0, -1.0), (0.7, -0.7), (1.0, 0.0)]) {
+        final dir = Offset(dx, dy) * size.width * 0.06;
+        canvas.drawLine(origin + dir, origin + dir * 2.4, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MascotPainter old) =>
+      old.body != body || old.sleepy != sleepy || old.sparks != sparks;
+}
+
+/// A simple clock face for the welcome art.
+class _Clock extends StatelessWidget {
+  const _Clock();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    Widget hand(double length, double angle) => Transform.rotate(
+      angle: angle,
+      child: Container(
+        width: 4,
+        height: length * 2,
+        alignment: Alignment.topCenter,
+        child: Container(
+          width: 4,
+          height: length,
+          decoration: BoxDecoration(
+            color: scheme.onSurface,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+      ),
+    );
+    return Container(
+      width: 76,
+      height: 76,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: scheme.surfaceContainerLow,
+        border: Border.all(color: scheme.primary, width: 5),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [hand(18, 0), hand(24, 2.2)],
+      ),
+    );
+  }
+}
+
+/// Hills, a rising sun and the sleeping mascot under the goal page.
+class _SunriseArt extends StatelessWidget {
+  const _SunriseArt();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    const sun = Color(0xFFF6B94C);
+    return SizedBox(
+      height: 120,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          Positioned(
+            right: 56,
+            bottom: 14,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final angle in const [-0.5, 0.0, 0.5])
+                      Transform.rotate(
+                        angle: angle,
+                        child: Container(
+                          width: 4,
+                          height: 14,
+                          margin: const EdgeInsets.symmetric(horizontal: 9),
+                          decoration: BoxDecoration(
+                            color: sun,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: sun,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // A wide oval, mostly below the bottom edge, reads as a hill.
+          Positioned(
+            left: -40,
+            right: -40,
+            bottom: -60,
+            height: 120,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: scheme.secondary.withValues(alpha: 0.3),
+                borderRadius: const BorderRadius.all(
+                  Radius.elliptical(260, 60),
+                ),
+              ),
+            ),
+          ),
+          const Positioned(
+            left: 70,
+            bottom: 18,
+            child: _Mascot(width: 96, height: 72, sleepy: true),
+          ),
+        ],
       ),
     );
   }

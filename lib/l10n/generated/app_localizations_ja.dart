@@ -81,17 +81,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingContinue => '続ける';
 
   @override
-  String get onboardingStartSoftBlocks => 'ソフトブロックを開始';
-
-  @override
   String get onboardingChooseLater => '後で選ぶ';
-
-  @override
-  String get onboardingChooseWhatToLimit => '制限するアプリを選ぶ';
-
-  @override
-  String get onboardingChooseWhatToLimitDescription =>
-      'アプリを選び、ソフトブロックの1日の目標を設定します。';
 
   @override
   String get onboardingNoAppsToChooseTitle => '選べるアプリがまだありません';
@@ -107,18 +97,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingNoMatchingAppsBody => '別の検索語をお試しください。';
 
   @override
-  String get onboardingWelcomeTitle => 'スクリーンタイムを取り戻そう';
+  String get onboardingWelcomeTitle => '大切なことに時間を。';
 
   @override
-  String get onboardingWelcomeBody =>
-      '時間の使い方を把握しましょう。\n無理のない制限を設定しましょう。\n自分のペースでより良い習慣を身につけましょう。';
-
-  @override
-  String get onboardingAccessTitle => 'FocusTraceにアクセスを許可';
-
-  @override
-  String get onboardingAccessBody =>
-      'FocusTraceが機能するには2つの権限が必要です。\nすべてのデータは端末内に保存されます。';
+  String get onboardingWelcomeBody => 'スクリーンタイムを把握して、自分に合った習慣を作りましょう。';
 
   @override
   String get onboardingNoPermissionsTitle => '許可する項目はありません';
@@ -130,39 +112,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingUsageAccessTitle => '使用状況へのアクセス';
 
   @override
-  String get onboardingUsageAccessSubtitle => 'アプリの使用時間を計測するため';
-
-  @override
   String get onboardingOverlayAccessTitle => '他のアプリの上に表示';
-
-  @override
-  String get onboardingOverlayAccessSubtitle => '制限したアプリの上にブロック画面を表示するため';
-
-  @override
-  String get onboardingPermissionsSettingsHint => '最初の2つの権限はAndroidの設定で管理されます。';
-
-  @override
-  String get onboardingAllow => '許可';
-
-  @override
-  String get onboardingOpenSettings => '設定を開く';
 
   @override
   String get onboardingNotificationsTitle => '通知';
 
   @override
-  String get onboardingNotificationsSubtitle => '任意：1日の上限に達する前にお知らせします';
-
-  @override
   String get onboardingSearchApps => 'アプリを検索';
-
-  @override
-  String onboardingAppUsageToday(String appKey, String duration) {
-    return '$appKey・今日 $duration';
-  }
-
-  @override
-  String get onboardingDailyTarget => '1日の目標';
 
   @override
   String get restrictionsTitle => '制限';
@@ -843,6 +799,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get themePeachRose => 'ピーチローズ';
+
+  @override
+  String get themeSage => 'セージ';
 
   @override
   String get settingsLanguageUpdateError => '言語設定を適用できませんでした。もう一度お試しください。';
@@ -1672,26 +1631,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get workoutOther => 'ワークアウト';
 
   @override
-  String get onboardingHealthTitle => 'ワークアウトも取り込む';
-
-  @override
-  String get onboardingHealthBody =>
-      '任意です。Health Connect を通じて Hevy などのアプリからワークアウトを取り込みます。FocusTrace はエクササイズセッションだけを読み取り、この端末に保存します。設定でいつでも変更できます。';
-
-  @override
-  String get onboardingHealthConnect => 'Health Connect に接続';
-
-  @override
-  String get onboardingHealthSkip => '今はしない';
-
-  @override
-  String get onboardingHealthConnected =>
-      '接続しました。ワークアウトは設定の Health Connect にあります。';
-
-  @override
-  String get onboardingHealthDenied => 'アクセスは許可されませんでした。あとから設定で接続できます。';
-
-  @override
   String get settingsClearDataHealth =>
       'Health Connect からの取り込みはオフになり、取り込んだワークアウトは削除されます。Health Connect 内のデータは変わりません。';
 
@@ -1724,4 +1663,125 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get usageListShowMore => 'もっと見る';
+
+  @override
+  String get onboardingPrivacyPill => 'データはスマホの外に出ません。';
+
+  @override
+  String get onboardingThemePicker => 'テーマを選ぶ';
+
+  @override
+  String get onboardingTimeTitle => '時間の使い道を見てみよう。';
+
+  @override
+  String get onboardingTimeBody => 'スマホの使い方がひと目でわかります。';
+
+  @override
+  String get onboardingExample => '例';
+
+  @override
+  String get onboardingToday => '今日';
+
+  @override
+  String get onboardingScreenTime => 'スクリーンタイム';
+
+  @override
+  String get onboardingControlTitle => '自分でコントロール。';
+
+  @override
+  String get onboardingControlBody => '気が散るアプリに希望の使用時間を設定します。';
+
+  @override
+  String get onboardingPreferredTime => '希望の使用時間';
+
+  @override
+  String get onboardingNudgesTitle => 'やさしい通知';
+
+  @override
+  String get onboardingNudgesBody =>
+      '希望の時間に近づくと控えめに、超えるとはっきりお知らせします。自分で選ばない限り何もブロックされません。';
+
+  @override
+  String onboardingNudgeLeft(String duration) {
+    return '残り$duration';
+  }
+
+  @override
+  String onboardingNudgeOver(String duration) {
+    return '$duration超過';
+  }
+
+  @override
+  String get onboardingPermissionsTitle => 'いくつかの権限';
+
+  @override
+  String get onboardingUsageAccessBody => 'どのアプリをどれくらい使っているかがわかります。';
+
+  @override
+  String get onboardingOverlayBody => '制限したアプリの上に一時停止画面を表示します。';
+
+  @override
+  String get onboardingNotificationsBody => 'やさしいリマインダーを送ります。';
+
+  @override
+  String get onboardingRequired => '必須';
+
+  @override
+  String get onboardingForBlocking => 'ブロック用';
+
+  @override
+  String get onboardingForNudges => '通知用';
+
+  @override
+  String get onboardingStaysOnPhone => 'すべてスマホの中に残ります。アカウント不要、アップロードもしません。';
+
+  @override
+  String get onboardingSetUpPermissions => '権限を設定';
+
+  @override
+  String get onboardingPickAppsTitle => 'アプリを選ぶ';
+
+  @override
+  String get onboardingPickAppsBody => '意識して使いたいアプリを選びましょう。';
+
+  @override
+  String get onboardingMostUsedToday => '今日よく使ったアプリ';
+
+  @override
+  String get onboardingSetPreferredTime => '希望の時間を設定';
+
+  @override
+  String get onboardingSeeAllApps => 'すべてのアプリを見る';
+
+  @override
+  String get onboardingGoalTitle => '小さな一歩。\n確かな前進。';
+
+  @override
+  String get onboardingGoalBody => '最初の目標を選びましょう。';
+
+  @override
+  String get onboardingGoalLessScrolling => 'スクロールを減らす';
+
+  @override
+  String get onboardingGoalMoreFocus => '集中を高める';
+
+  @override
+  String get onboardingGoalBalance => 'バランスを整える';
+
+  @override
+  String get onboardingSuggestedTitle => 'おすすめ';
+
+  @override
+  String onboardingSuggestedBody(String duration, String first, String second) {
+    return '通知オン・$firstと$secondに1日$duration';
+  }
+
+  @override
+  String get onboardingPauseTitle => '時間を超えたらアプリを一時停止';
+
+  @override
+  String get onboardingPauseBody => '選んだアプリが時間を超えると一時停止画面を表示します。';
+
+  @override
+  String get onboardingLetsGo => 'はじめよう';
 }

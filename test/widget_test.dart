@@ -736,77 +736,34 @@ void main() {
     expect(Localizations.localeOf(settingsContext).languageCode, 'es');
   });
 
-  testWidgets('onboarding distinguishes settings access from runtime prompt', (
+  testWidgets('onboarding walks six pages and asks each permission once', (
     tester,
   ) async {
-    final usageRepository = _FakeUsageRepository(hasUsageAccessValue: false);
-    final platformDataSource = _FakePlatformDataSource(
-      overlayPermission: false,
-      notificationsPermission: false,
-      notificationRequestResult: true,
-    );
-    final settingsRepository = _FakeSettingsRepository()
-      .._onboardingCompleted = false;
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          usagePlatformProvider.overrideWithValue(UsagePlatform.android),
-          usageRepositoryProvider.overrideWithValue(usageRepository),
-          reportRepositoryProvider.overrideWithValue(_FakeReportRepository()),
-          platformDataSourceProvider.overrideWithValue(platformDataSource),
-          settingsRepositoryProvider.overrideWithValue(settingsRepository),
-          appLanguageRepositoryProvider.overrideWithValue(
-            _FakeAppLanguageRepository(),
-          ),
-        ],
-        child: const FocusTraceApp(),
-      ),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-
-    await tester.tap(find.text('Get started'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-
-    expect(find.text('Open settings'), findsNWidgets(2));
-    await tester.drag(find.byType(ListView).first, const Offset(0, -300));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Notifications'), findsOneWidget);
-    expect(find.text('Allow'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.tap(find.text('Allow'));
-    await tester.pump();
-
-    expect(find.text('Allow'), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('onboarding Health Connect step can be skipped', (tester) async {
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final healthConnect = FakeHealthConnectChannel();
     final settingsRepository = _FakeSettingsRepository()
       .._onboardingCompleted = false;
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           usagePlatformProvider.overrideWithValue(UsagePlatform.android),
-          usageRepositoryProvider.overrideWithValue(_FakeUsageRepository()),
+          usageRepositoryProvider.overrideWithValue(
+            _FakeUsageRepository(hasUsageAccessValue: false),
+          ),
           reportRepositoryProvider.overrideWithValue(_FakeReportRepository()),
           platformDataSourceProvider.overrideWithValue(
-            _FakePlatformDataSource(),
+            _FakePlatformDataSource(
+              overlayPermission: false,
+              notificationsPermission: false,
+              notificationRequestResult: true,
+            ),
           ),
           settingsRepositoryProvider.overrideWithValue(settingsRepository),
           appLanguageRepositoryProvider.overrideWithValue(
             _FakeAppLanguageRepository(),
           ),
-          healthConnectChannelProvider.overrideWithValue(healthConnect),
         ],
         child: const FocusTraceApp(),
       ),
@@ -814,31 +771,46 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
+    Future<void> tapAndSettle(Finder finder) async {
+      await tester.tap(finder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
 
-    await tester.tap(find.text('Get started'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text('Continue'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Bring in your workouts'), findsOneWidget);
-    expect(find.text('Connect Health Connect'), findsOneWidget);
+    expect(find.text('Make time for what matters.'), findsOneWidget);
+    await tapAndSettle(find.text('Get started'));
+    expect(find.text('See where your time goes.'), findsOneWidget);
+    await tapAndSettle(find.text('Continue'));
+    expect(find.text('Stay in control.'), findsOneWidget);
+    await tapAndSettle(find.text('Continue'));
+    expect(find.text('A few permissions'), findsOneWidget);
+    expect(find.text('Required'), findsOneWidget);
+    expect(find.text('For blocking'), findsOneWidget);
+    expect(find.text('For nudges'), findsOneWidget);
 
-    // Skipping asks for nothing and moves on to preferred usage, then apps.
-    await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('onboarding-health-skip')));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Preferred usage time'), findsOneWidget);
-    await tester.tap(
-      find.byKey(const ValueKey('onboarding-preferred-continue')),
+    // The CTA opens each missing permission in turn, then moves on.
+    final cta = find.byKey(const ValueKey('onboarding-permissions-cta'));
+    for (var i = 0; i < 3; i++) {
+      expect(find.text('Set up permissions'), findsOneWidget);
+      await tapAndSettle(cta);
+    }
+    expect(find.text('Set up permissions'), findsNothing);
+    await tapAndSettle(cta);
+    expect(find.text('Pick your apps'), findsOneWidget);
+    expect(find.text('Bring in your workouts'), findsNothing);
+
+    await tapAndSettle(find.text('Continue'));
+    expect(find.textContaining('Real progress.'), findsOneWidget);
+    final pause = tester.widget<SwitchListTile>(
+      find.byKey(const ValueKey('onboarding-pause-toggle')),
     );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Choose what to limit'), findsOneWidget);
-    expect(healthConnect.calls, isNot(contains('enable')));
+    expect(pause.value, isFalse);
+
+    await tapAndSettle(find.byKey(const ValueKey('onboarding-finish')));
+    expect(settingsRepository._onboardingCompleted, isTrue);
     expect(tester.takeException(), isNull);
   });
+
   group('settings', () {
     Future<_FakeUsageRepository> openSettings(
       WidgetTester tester, {

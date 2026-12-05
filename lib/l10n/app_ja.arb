@@ -46,42 +46,19 @@
   "onboardingSkip": "スキップ",
   "onboardingGetStarted": "はじめる",
   "onboardingContinue": "続ける",
-  "onboardingStartSoftBlocks": "ソフトブロックを開始",
   "onboardingChooseLater": "後で選ぶ",
-  "onboardingChooseWhatToLimit": "制限するアプリを選ぶ",
-  "onboardingChooseWhatToLimitDescription": "アプリを選び、ソフトブロックの1日の目標を設定します。",
   "onboardingNoAppsToChooseTitle": "選べるアプリがまだありません",
   "onboardingNoAppsToChooseBody": "FocusTraceでアプリを表示するには、現在の使用状況データが必要です。設定をスキップし、後で「設定」から制限を追加できます。",
   "onboardingNoMatchingAppsTitle": "一致するアプリがありません",
   "onboardingNoMatchingAppsBody": "別の検索語をお試しください。",
-  "onboardingWelcomeTitle": "スクリーンタイムを取り戻そう",
-  "onboardingWelcomeBody": "時間の使い方を把握しましょう。\n無理のない制限を設定しましょう。\n自分のペースでより良い習慣を身につけましょう。",
-  "onboardingAccessTitle": "FocusTraceにアクセスを許可",
-  "onboardingAccessBody": "FocusTraceが機能するには2つの権限が必要です。\nすべてのデータは端末内に保存されます。",
+  "onboardingWelcomeTitle": "大切なことに時間を。",
+  "onboardingWelcomeBody": "スクリーンタイムを把握して、自分に合った習慣を作りましょう。",
   "onboardingNoPermissionsTitle": "許可する項目はありません",
   "onboardingNoPermissionsBody": "これらの権限が必要なのはAndroidだけです。",
   "onboardingUsageAccessTitle": "使用状況へのアクセス",
-  "onboardingUsageAccessSubtitle": "アプリの使用時間を計測するため",
   "onboardingOverlayAccessTitle": "他のアプリの上に表示",
-  "onboardingOverlayAccessSubtitle": "制限したアプリの上にブロック画面を表示するため",
-  "onboardingPermissionsSettingsHint": "最初の2つの権限はAndroidの設定で管理されます。",
-  "onboardingAllow": "許可",
-  "onboardingOpenSettings": "設定を開く",
   "onboardingNotificationsTitle": "通知",
-  "onboardingNotificationsSubtitle": "任意：1日の上限に達する前にお知らせします",
   "onboardingSearchApps": "アプリを検索",
-  "onboardingAppUsageToday": "{appKey}・今日 {duration}",
-  "@onboardingAppUsageToday": {
-    "placeholders": {
-      "appKey": {
-        "type": "String"
-      },
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingDailyTarget": "1日の目標",
   "restrictionsTitle": "制限",
   "restrictionsSearchApps": "アプリを検索",
   "restrictionsAddRestriction": "制限を追加",
@@ -559,6 +536,7 @@
   "themeMidnight": "ミッドナイト",
   "themePaper": "ペーパー",
   "themePeachRose": "ピーチローズ",
+  "themeSage": "セージ",
   "settingsLanguageUpdateError": "言語設定を適用できませんでした。もう一度お試しください。",
   "settingsExcludedAppsTitle": "追跡から除外したアプリ",
   "settingsExcludedAppsEmpty": "追跡から除外したアプリはありません。ダッシュボードでアプリを長押しすると、ここに追加できます。",
@@ -841,11 +819,44 @@
   "rxModerateExplain": "早めの解除や、ブロック中のルールの編集・削除をすると5分間の待機が始まります。その間アプリはブロックされたままです。待機後にもう一度操作して確認してください。自動では解除されません。",
   "rxHardExplain": "このルールがブロック中の間、FocusTraceは早めに解除せず、ブロックが終わるまで編集・削除もできません。ブロック時間外は通常どおり変更できます。",
   "rxModerateUnblockBody": "5分間の待機が始まります。終わるまでアプリはブロックされたままです。その後もう一度「ブロック解除」を選んで確認してください。",
-  "@rxSharedLimit": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxMoreApps": {"placeholders": {"names": {"type": "String"}, "count": {"type": "int"}}},
-  "@rxUsed": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLeft": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLockedUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@rxSharedLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxMoreApps": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rxUsed": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineLastAppPrompt": "このルーティンにはアプリが残っていません。ルーティンを削除しますか？",
   "routineKeepRoutine": "ルーティンを残す",
   "routineNamePrompt": "ルーティン名を追加",
@@ -853,27 +864,81 @@
   "routineNoAppsShort": "アプリはまだありません",
   "routinePickerAll": "すべて",
   "routinePickerSelectCategory": "{category} をすべて選択",
-  "@routinePickerSelectCategory": {"placeholders": {"category": {"type": "String"}}},
+  "@routinePickerSelectCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "routineAddApps": "アプリを追加",
   "routineAddSelected": "{count, plural, other{{count}個のアプリを追加}}",
-  "@routineAddSelected": {"placeholders": {"count": {"type": "int"}}},
+  "@routineAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "routineAppLimit": "アプリ上限 {duration}",
-  "@routineAppLimit": {"placeholders": {"duration": {"type": "String"}}},
+  "@routineAppLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "routineNoAppLimit": "アプリ上限なし",
   "routineAppLimitTitle": "{app} の1日の上限",
-  "@routineAppLimitTitle": {"placeholders": {"app": {"type": "String"}}},
+  "@routineAppLimitTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "routineAppLimitHint": "このアプリだけを制限します。使用時間は共有の時間にも含まれます。",
   "routineReasonShared": "{routine}：共有の時間を使い切りました",
-  "@routineReasonShared": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonShared": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "routineReasonApp": "{routine}：アプリの上限に達しました",
-  "@routineReasonApp": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonApp": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "reasonDailyAppLimit": "アプリの1日の上限に達しました",
   "reasonScheduleUntil": "スケジュールにより {time} までブロック",
-  "@reasonScheduleUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonScheduleUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "reasonTemporaryUntil": "{time} まで一時ブロック",
-  "@reasonTemporaryUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonTemporaryUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineOpenDetails": "{app} の詳細を開く",
-  "@routineOpenDetails": {"placeholders": {"app": {"type": "String"}}},
+  "@routineOpenDetails": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "usageTimelineHint": "タップまたはなぞると正確な時刻 · 長押しで時間帯を制限",
   "rxRangeQuestion": "この時間帯を制限しますか？",
   "rxRangeHint": "リングをなぞるかタップして終了時刻を変更",
@@ -920,25 +985,117 @@
   "workoutSwimming": "水泳",
   "workoutYoga": "ヨガ",
   "workoutOther": "ワークアウト",
-  "onboardingHealthTitle": "ワークアウトも取り込む",
-  "onboardingHealthBody": "任意です。Health Connect を通じて Hevy などのアプリからワークアウトを取り込みます。FocusTrace はエクササイズセッションだけを読み取り、この端末に保存します。設定でいつでも変更できます。",
-  "onboardingHealthConnect": "Health Connect に接続",
-  "onboardingHealthSkip": "今はしない",
-  "onboardingHealthConnected": "接続しました。ワークアウトは設定の Health Connect にあります。",
-  "onboardingHealthDenied": "アクセスは許可されませんでした。あとから設定で接続できます。",
   "settingsClearDataHealth": "Health Connect からの取り込みはオフになり、取り込んだワークアウトは削除されます。Health Connect 内のデータは変わりません。",
-  "@healthConnectSettingsOn": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectLastSuccess": {"placeholders": {"time": {"type": "String"}}},
-  "@healthConnectOutcomeImported": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectWorkoutSource": {"placeholders": {"duration": {"type": "String"}, "app": {"type": "String"}}},
+  "@healthConnectSettingsOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectLastSuccess": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@healthConnectOutcomeImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectWorkoutSource": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageTitle": "希望の利用時間",
   "preferredUsageBody": "カテゴリやアプリごとに、1日に使いたい時間を選びます。ブロックはされません。その時間に近づいたときと達したときに、画面の周りに赤い枠が表示されます。",
   "preferredUsageAddCategory": "カテゴリを追加",
   "preferredUsageAddApp": "アプリを追加",
   "preferredUsagePerDay": "1日 {duration}",
-  "@preferredUsagePerDay": {"placeholders": {"duration": {"type": "String"}}},
+  "@preferredUsagePerDay": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageRemove": "削除",
   "usageByCategory": "カテゴリ別の使用時間",
   "usageCategoryOther": "その他",
-  "usageListShowMore": "もっと見る"
+  "usageListShowMore": "もっと見る",
+  "onboardingPrivacyPill": "データはスマホの外に出ません。",
+  "onboardingThemePicker": "テーマを選ぶ",
+  "onboardingTimeTitle": "時間の使い道を見てみよう。",
+  "onboardingTimeBody": "スマホの使い方がひと目でわかります。",
+  "onboardingExample": "例",
+  "onboardingToday": "今日",
+  "onboardingScreenTime": "スクリーンタイム",
+  "onboardingControlTitle": "自分でコントロール。",
+  "onboardingControlBody": "気が散るアプリに希望の使用時間を設定します。",
+  "onboardingPreferredTime": "希望の使用時間",
+  "onboardingNudgesTitle": "やさしい通知",
+  "onboardingNudgesBody": "希望の時間に近づくと控えめに、超えるとはっきりお知らせします。自分で選ばない限り何もブロックされません。",
+  "onboardingNudgeLeft": "残り{duration}",
+  "@onboardingNudgeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNudgeOver": "{duration}超過",
+  "@onboardingNudgeOver": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPermissionsTitle": "いくつかの権限",
+  "onboardingUsageAccessBody": "どのアプリをどれくらい使っているかがわかります。",
+  "onboardingOverlayBody": "制限したアプリの上に一時停止画面を表示します。",
+  "onboardingNotificationsBody": "やさしいリマインダーを送ります。",
+  "onboardingRequired": "必須",
+  "onboardingForBlocking": "ブロック用",
+  "onboardingForNudges": "通知用",
+  "onboardingStaysOnPhone": "すべてスマホの中に残ります。アカウント不要、アップロードもしません。",
+  "onboardingSetUpPermissions": "権限を設定",
+  "onboardingPickAppsTitle": "アプリを選ぶ",
+  "onboardingPickAppsBody": "意識して使いたいアプリを選びましょう。",
+  "onboardingMostUsedToday": "今日よく使ったアプリ",
+  "onboardingSetPreferredTime": "希望の時間を設定",
+  "onboardingSeeAllApps": "すべてのアプリを見る",
+  "onboardingGoalTitle": "小さな一歩。\n確かな前進。",
+  "onboardingGoalBody": "最初の目標を選びましょう。",
+  "onboardingGoalLessScrolling": "スクロールを減らす",
+  "onboardingGoalMoreFocus": "集中を高める",
+  "onboardingGoalBalance": "バランスを整える",
+  "onboardingSuggestedTitle": "おすすめ",
+  "onboardingSuggestedBody": "通知オン・{first}と{second}に1日{duration}",
+  "@onboardingSuggestedBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPauseTitle": "時間を超えたらアプリを一時停止",
+  "onboardingPauseBody": "選んだアプリが時間を超えると一時停止画面を表示します。",
+  "onboardingLetsGo": "はじめよう"
 }

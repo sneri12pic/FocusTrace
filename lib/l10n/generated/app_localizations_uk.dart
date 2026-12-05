@@ -83,17 +83,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onboardingContinue => 'Продовжити';
 
   @override
-  String get onboardingStartSoftBlocks => 'Увімкнути м\'які блокування';
-
-  @override
   String get onboardingChooseLater => 'Вибрати пізніше';
-
-  @override
-  String get onboardingChooseWhatToLimit => 'Виберіть, що обмежити';
-
-  @override
-  String get onboardingChooseWhatToLimitDescription =>
-      'Виберіть застосунки та встановіть денну ціль для м\'яких блокувань.';
 
   @override
   String get onboardingNoAppsToChooseTitle =>
@@ -110,18 +100,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onboardingNoMatchingAppsBody => 'Спробуйте інший пошуковий запит.';
 
   @override
-  String get onboardingWelcomeTitle => 'Поверніть контроль над екранним часом';
+  String get onboardingWelcomeTitle => 'Час для того, що важливо.';
 
   @override
   String get onboardingWelcomeBody =>
-      'Зрозумійте, куди йде ваша увага.\nВстановіть м\'які обмеження.\nФормуйте кращі звички у своєму темпі.';
-
-  @override
-  String get onboardingAccessTitle => 'Надайте FocusTrace доступ';
-
-  @override
-  String get onboardingAccessBody =>
-      'Для роботи FocusTrace потрібні два дозволи.\nУсе залишається на вашому пристрої.';
+      'Зрозумійте свій екранний час і сформуйте звички, які вам підходять.';
 
   @override
   String get onboardingNoPermissionsTitle => 'Тут нічого надавати';
@@ -134,43 +117,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onboardingUsageAccessTitle => 'Доступ до даних про використання';
 
   @override
-  String get onboardingUsageAccessSubtitle =>
-      'Щоб вимірювати час у застосунках';
-
-  @override
   String get onboardingOverlayAccessTitle => 'Показ поверх інших застосунків';
-
-  @override
-  String get onboardingOverlayAccessSubtitle =>
-      'Щоб показувати екран блокування поверх обмежених застосунків';
-
-  @override
-  String get onboardingPermissionsSettingsHint =>
-      'Перші два дозволи керуються в налаштуваннях Android.';
-
-  @override
-  String get onboardingAllow => 'Дозволити';
-
-  @override
-  String get onboardingOpenSettings => 'Відкрити налаштування';
 
   @override
   String get onboardingNotificationsTitle => 'Сповіщення';
 
   @override
-  String get onboardingNotificationsSubtitle =>
-      'Необов’язково: отримуйте попередження перед досягненням денного ліміту';
-
-  @override
   String get onboardingSearchApps => 'Пошук застосунків';
-
-  @override
-  String onboardingAppUsageToday(String appKey, String duration) {
-    return '$appKey · $duration сьогодні';
-  }
-
-  @override
-  String get onboardingDailyTarget => 'Денна ціль';
 
   @override
   String get restrictionsTitle => 'Обмеження';
@@ -882,6 +835,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get themePeachRose => 'Персикова троянда';
+
+  @override
+  String get themeSage => 'Шавлія';
 
   @override
   String get settingsLanguageUpdateError =>
@@ -1759,27 +1715,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get workoutOther => 'Тренування';
 
   @override
-  String get onboardingHealthTitle => 'Додайте свої тренування';
-
-  @override
-  String get onboardingHealthBody =>
-      'Необов\'язково. Імпортуйте тренування із застосунків на кшталт Hevy через Health Connect. FocusTrace читає лише сеанси вправ і зберігає їх на цьому пристрої. Це можна будь-коли змінити в налаштуваннях.';
-
-  @override
-  String get onboardingHealthConnect => 'Підключити Health Connect';
-
-  @override
-  String get onboardingHealthSkip => 'Не зараз';
-
-  @override
-  String get onboardingHealthConnected =>
-      'Підключено. Ваші тренування в налаштуваннях, у розділі Health Connect.';
-
-  @override
-  String get onboardingHealthDenied =>
-      'Доступ не надано. Підключити можна пізніше в налаштуваннях.';
-
-  @override
   String get settingsClearDataHealth =>
       'Імпорт із Health Connect вимкнеться, а імпортовані тренування буде видалено. У Health Connect нічого не зміниться.';
 
@@ -1812,4 +1747,133 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get usageListShowMore => 'Показати більше';
+
+  @override
+  String get onboardingPrivacyPill => 'Ваші дані ніколи не залишають телефон.';
+
+  @override
+  String get onboardingThemePicker => 'Оберіть вигляд';
+
+  @override
+  String get onboardingTimeTitle => 'Подивіться, куди йде ваш час.';
+
+  @override
+  String get onboardingTimeBody =>
+      'Отримайте чітку картину того, як ви користуєтеся телефоном.';
+
+  @override
+  String get onboardingExample => 'Приклад';
+
+  @override
+  String get onboardingToday => 'Сьогодні';
+
+  @override
+  String get onboardingScreenTime => 'Екранний час';
+
+  @override
+  String get onboardingControlTitle => 'Залишайтеся при керуванні.';
+
+  @override
+  String get onboardingControlBody =>
+      'Задайте бажаний час для застосунків, що відволікають.';
+
+  @override
+  String get onboardingPreferredTime => 'Бажаний час';
+
+  @override
+  String get onboardingNudgesTitle => 'М\'які нагадування';
+
+  @override
+  String get onboardingNudgesBody =>
+      'Легке нагадування, коли ви наближаєтеся до бажаного часу, і сильніше, коли перевищуєте його. Нічого не блокується, якщо ви самі цього не оберете.';
+
+  @override
+  String onboardingNudgeLeft(String duration) {
+    return 'Залишилося $duration';
+  }
+
+  @override
+  String onboardingNudgeOver(String duration) {
+    return 'Понад на $duration';
+  }
+
+  @override
+  String get onboardingPermissionsTitle => 'Кілька дозволів';
+
+  @override
+  String get onboardingUsageAccessBody =>
+      'Бачте, якими застосунками ви користуєтеся і як довго.';
+
+  @override
+  String get onboardingOverlayBody =>
+      'Показує екран паузи поверх застосунків, які ви обмежуєте.';
+
+  @override
+  String get onboardingNotificationsBody => 'Надсилає м\'які нагадування.';
+
+  @override
+  String get onboardingRequired => 'Потрібно';
+
+  @override
+  String get onboardingForBlocking => 'Для блокування';
+
+  @override
+  String get onboardingForNudges => 'Для нагадувань';
+
+  @override
+  String get onboardingStaysOnPhone =>
+      'Усе залишається на телефоні. Без акаунта, нічого не вивантажується.';
+
+  @override
+  String get onboardingSetUpPermissions => 'Налаштувати дозволи';
+
+  @override
+  String get onboardingPickAppsTitle => 'Оберіть застосунки';
+
+  @override
+  String get onboardingPickAppsBody =>
+      'Оберіть застосунки, з якими хочете бути уважнішими.';
+
+  @override
+  String get onboardingMostUsedToday => 'Найбільше сьогодні';
+
+  @override
+  String get onboardingSetPreferredTime => 'Задати бажаний час';
+
+  @override
+  String get onboardingSeeAllApps => 'Усі застосунки';
+
+  @override
+  String get onboardingGoalTitle => 'Маленькі кроки.\nСправжній прогрес.';
+
+  @override
+  String get onboardingGoalBody => 'Оберіть ціль, щоб почати.';
+
+  @override
+  String get onboardingGoalLessScrolling => 'Менше гортання';
+
+  @override
+  String get onboardingGoalMoreFocus => 'Більше фокусу';
+
+  @override
+  String get onboardingGoalBalance => 'Кращий баланс';
+
+  @override
+  String get onboardingSuggestedTitle => 'Пропонуємо вам';
+
+  @override
+  String onboardingSuggestedBody(String duration, String first, String second) {
+    return 'Нагадування увімкнено · $duration на день для $first і $second';
+  }
+
+  @override
+  String get onboardingPauseTitle =>
+      'Ставити застосунки на паузу, коли перевищую';
+
+  @override
+  String get onboardingPauseBody =>
+      'Показує екран паузи, щойно вибраний застосунок перевищить свій час.';
+
+  @override
+  String get onboardingLetsGo => 'Почнімо';
 }

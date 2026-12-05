@@ -46,42 +46,19 @@
   "onboardingSkip": "Пропустити",
   "onboardingGetStarted": "Розпочати",
   "onboardingContinue": "Продовжити",
-  "onboardingStartSoftBlocks": "Увімкнути м'які блокування",
   "onboardingChooseLater": "Вибрати пізніше",
-  "onboardingChooseWhatToLimit": "Виберіть, що обмежити",
-  "onboardingChooseWhatToLimitDescription": "Виберіть застосунки та встановіть денну ціль для м'яких блокувань.",
   "onboardingNoAppsToChooseTitle": "Поки немає застосунків для вибору",
   "onboardingNoAppsToChooseBody": "FocusTrace потребує актуальних даних про використання, щоб показати застосунки тут. Ви можете пропустити налаштування та додати обмеження пізніше в Налаштуваннях.",
   "onboardingNoMatchingAppsTitle": "Немає відповідних застосунків",
   "onboardingNoMatchingAppsBody": "Спробуйте інший пошуковий запит.",
-  "onboardingWelcomeTitle": "Поверніть контроль над екранним часом",
-  "onboardingWelcomeBody": "Зрозумійте, куди йде ваша увага.\nВстановіть м'які обмеження.\nФормуйте кращі звички у своєму темпі.",
-  "onboardingAccessTitle": "Надайте FocusTrace доступ",
-  "onboardingAccessBody": "Для роботи FocusTrace потрібні два дозволи.\nУсе залишається на вашому пристрої.",
+  "onboardingWelcomeTitle": "Час для того, що важливо.",
+  "onboardingWelcomeBody": "Зрозумійте свій екранний час і сформуйте звички, які вам підходять.",
   "onboardingNoPermissionsTitle": "Тут нічого надавати",
   "onboardingNoPermissionsBody": "Ці дозволи потрібні лише на Android.",
   "onboardingUsageAccessTitle": "Доступ до даних про використання",
-  "onboardingUsageAccessSubtitle": "Щоб вимірювати час у застосунках",
   "onboardingOverlayAccessTitle": "Показ поверх інших застосунків",
-  "onboardingOverlayAccessSubtitle": "Щоб показувати екран блокування поверх обмежених застосунків",
-  "onboardingPermissionsSettingsHint": "Перші два дозволи керуються в налаштуваннях Android.",
-  "onboardingAllow": "Дозволити",
-  "onboardingOpenSettings": "Відкрити налаштування",
   "onboardingNotificationsTitle": "Сповіщення",
-  "onboardingNotificationsSubtitle": "Необов’язково: отримуйте попередження перед досягненням денного ліміту",
   "onboardingSearchApps": "Пошук застосунків",
-  "onboardingAppUsageToday": "{appKey} · {duration} сьогодні",
-  "@onboardingAppUsageToday": {
-    "placeholders": {
-      "appKey": {
-        "type": "String"
-      },
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "onboardingDailyTarget": "Денна ціль",
   "restrictionsTitle": "Обмеження",
   "restrictionsSearchApps": "Пошук застосунків",
   "restrictionsAddRestriction": "Додати обмеження",
@@ -559,6 +536,7 @@
   "themeMidnight": "Північ",
   "themePaper": "Папір",
   "themePeachRose": "Персикова троянда",
+  "themeSage": "Шавлія",
   "settingsLanguageUpdateError": "Не вдалося застосувати мовне налаштування. Спробуйте ще раз.",
   "settingsExcludedAppsTitle": "Виключення з відстеження",
   "settingsExcludedAppsEmpty": "Немає застосунків, виключених із відстеження. Утримуйте застосунок на панелі, щоб додати його сюди.",
@@ -841,11 +819,44 @@
   "rxModerateExplain": "Дострокове розблокування, зміна чи видалення правила під час блокування запускає п’ятихвилинне очікування. Увесь цей час застосунок лишається заблокованим. Після очікування повторіть дію й підтвердьте ще раз. Нічого не розблоковується само.",
   "rxHardExplain": "Поки це правило блокує, FocusTrace не розблокує застосунок раніше, а змінити чи видалити правило можна лише після завершення блокування. Поза блокуванням його можна змінювати як зазвичай.",
   "rxModerateUnblockBody": "Почнеться п’ятихвилинне очікування. До його завершення застосунок лишається заблокованим. Потім знову виберіть «Розблокувати» і підтвердьте.",
-  "@rxSharedLimit": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxMoreApps": {"placeholders": {"names": {"type": "String"}, "count": {"type": "int"}}},
-  "@rxUsed": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLeft": {"placeholders": {"duration": {"type": "String"}}},
-  "@rxLockedUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@rxSharedLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxMoreApps": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rxUsed": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@rxLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineLastAppPrompt": "У цій рутині не лишилося застосунків. Видалити рутину?",
   "routineKeepRoutine": "Залишити рутину",
   "routineNamePrompt": "Додайте назву рутини",
@@ -853,27 +864,81 @@
   "routineNoAppsShort": "Ще немає застосунків",
   "routinePickerAll": "Усі",
   "routinePickerSelectCategory": "Вибрати все в категорії {category}",
-  "@routinePickerSelectCategory": {"placeholders": {"category": {"type": "String"}}},
+  "@routinePickerSelectCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "routineAddApps": "Додати застосунки",
   "routineAddSelected": "{count, plural, one{Додати {count} застосунок} few{Додати {count} застосунки} many{Додати {count} застосунків} other{Додати {count} застосунку}}",
-  "@routineAddSelected": {"placeholders": {"count": {"type": "int"}}},
+  "@routineAddSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "routineAppLimit": "Ліміт застосунку {duration}",
-  "@routineAppLimit": {"placeholders": {"duration": {"type": "String"}}},
+  "@routineAppLimit": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "routineNoAppLimit": "Без ліміту застосунку",
   "routineAppLimitTitle": "Денний ліміт для {app}",
-  "@routineAppLimitTitle": {"placeholders": {"app": {"type": "String"}}},
+  "@routineAppLimitTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "routineAppLimitHint": "Обмежує лише цей застосунок. Його час і далі враховується у спільному часі.",
   "routineReasonShared": "{routine}: спільний час вичерпано",
-  "@routineReasonShared": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonShared": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "routineReasonApp": "{routine}: ліміт застосунку вичерпано",
-  "@routineReasonApp": {"placeholders": {"routine": {"type": "String"}}},
+  "@routineReasonApp": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
   "reasonDailyAppLimit": "Денний ліміт застосунку вичерпано",
   "reasonScheduleUntil": "Заблоковано розкладом до {time}",
-  "@reasonScheduleUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonScheduleUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "reasonTemporaryUntil": "Тимчасове блокування до {time}",
-  "@reasonTemporaryUntil": {"placeholders": {"time": {"type": "String"}}},
+  "@reasonTemporaryUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "routineOpenDetails": "Відкрити подробиці {app}",
-  "@routineOpenDetails": {"placeholders": {"app": {"type": "String"}}},
+  "@routineOpenDetails": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "usageTimelineHint": "Торкніться або проведіть, щоб побачити точний час · утримуйте, щоб обмежити проміжок",
   "rxRangeQuestion": "Обмежити цей проміжок часу?",
   "rxRangeHint": "Проведіть або торкніться кільця, щоб змінити кінець",
@@ -920,25 +985,117 @@
   "workoutSwimming": "Плавання",
   "workoutYoga": "Йога",
   "workoutOther": "Тренування",
-  "onboardingHealthTitle": "Додайте свої тренування",
-  "onboardingHealthBody": "Необов'язково. Імпортуйте тренування із застосунків на кшталт Hevy через Health Connect. FocusTrace читає лише сеанси вправ і зберігає їх на цьому пристрої. Це можна будь-коли змінити в налаштуваннях.",
-  "onboardingHealthConnect": "Підключити Health Connect",
-  "onboardingHealthSkip": "Не зараз",
-  "onboardingHealthConnected": "Підключено. Ваші тренування в налаштуваннях, у розділі Health Connect.",
-  "onboardingHealthDenied": "Доступ не надано. Підключити можна пізніше в налаштуваннях.",
   "settingsClearDataHealth": "Імпорт із Health Connect вимкнеться, а імпортовані тренування буде видалено. У Health Connect нічого не зміниться.",
-  "@healthConnectSettingsOn": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectLastSuccess": {"placeholders": {"time": {"type": "String"}}},
-  "@healthConnectOutcomeImported": {"placeholders": {"count": {"type": "int"}}},
-  "@healthConnectWorkoutSource": {"placeholders": {"duration": {"type": "String"}, "app": {"type": "String"}}},
+  "@healthConnectSettingsOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectLastSuccess": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@healthConnectOutcomeImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@healthConnectWorkoutSource": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageTitle": "Бажаний час використання",
   "preferredUsageBody": "Виберіть, скільки часу на день ви хочете проводити в категорії чи застосунку. Нічого не блокується: коли ви наближаєтеся до цього часу і коли досягаєте його, навколо екрана з’являється червона рамка.",
   "preferredUsageAddCategory": "Додати категорію",
   "preferredUsageAddApp": "Додати застосунок",
   "preferredUsagePerDay": "{duration} на день",
-  "@preferredUsagePerDay": {"placeholders": {"duration": {"type": "String"}}},
+  "@preferredUsagePerDay": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "preferredUsageRemove": "Вилучити",
   "usageByCategory": "Використання за категоріями",
   "usageCategoryOther": "Інше",
-  "usageListShowMore": "Показати більше"
+  "usageListShowMore": "Показати більше",
+  "onboardingPrivacyPill": "Ваші дані ніколи не залишають телефон.",
+  "onboardingThemePicker": "Оберіть вигляд",
+  "onboardingTimeTitle": "Подивіться, куди йде ваш час.",
+  "onboardingTimeBody": "Отримайте чітку картину того, як ви користуєтеся телефоном.",
+  "onboardingExample": "Приклад",
+  "onboardingToday": "Сьогодні",
+  "onboardingScreenTime": "Екранний час",
+  "onboardingControlTitle": "Залишайтеся при керуванні.",
+  "onboardingControlBody": "Задайте бажаний час для застосунків, що відволікають.",
+  "onboardingPreferredTime": "Бажаний час",
+  "onboardingNudgesTitle": "М'які нагадування",
+  "onboardingNudgesBody": "Легке нагадування, коли ви наближаєтеся до бажаного часу, і сильніше, коли перевищуєте його. Нічого не блокується, якщо ви самі цього не оберете.",
+  "onboardingNudgeLeft": "Залишилося {duration}",
+  "@onboardingNudgeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingNudgeOver": "Понад на {duration}",
+  "@onboardingNudgeOver": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPermissionsTitle": "Кілька дозволів",
+  "onboardingUsageAccessBody": "Бачте, якими застосунками ви користуєтеся і як довго.",
+  "onboardingOverlayBody": "Показує екран паузи поверх застосунків, які ви обмежуєте.",
+  "onboardingNotificationsBody": "Надсилає м'які нагадування.",
+  "onboardingRequired": "Потрібно",
+  "onboardingForBlocking": "Для блокування",
+  "onboardingForNudges": "Для нагадувань",
+  "onboardingStaysOnPhone": "Усе залишається на телефоні. Без акаунта, нічого не вивантажується.",
+  "onboardingSetUpPermissions": "Налаштувати дозволи",
+  "onboardingPickAppsTitle": "Оберіть застосунки",
+  "onboardingPickAppsBody": "Оберіть застосунки, з якими хочете бути уважнішими.",
+  "onboardingMostUsedToday": "Найбільше сьогодні",
+  "onboardingSetPreferredTime": "Задати бажаний час",
+  "onboardingSeeAllApps": "Усі застосунки",
+  "onboardingGoalTitle": "Маленькі кроки.\nСправжній прогрес.",
+  "onboardingGoalBody": "Оберіть ціль, щоб почати.",
+  "onboardingGoalLessScrolling": "Менше гортання",
+  "onboardingGoalMoreFocus": "Більше фокусу",
+  "onboardingGoalBalance": "Кращий баланс",
+  "onboardingSuggestedTitle": "Пропонуємо вам",
+  "onboardingSuggestedBody": "Нагадування увімкнено · {duration} на день для {first} і {second}",
+  "@onboardingSuggestedBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingPauseTitle": "Ставити застосунки на паузу, коли перевищую",
+  "onboardingPauseBody": "Показує екран паузи, щойно вибраний застосунок перевищить свій час.",
+  "onboardingLetsGo": "Почнімо"
 }

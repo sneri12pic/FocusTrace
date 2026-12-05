@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrace/src/domain/models/usage_item.dart';
 import 'package:focustrace/src/presentation/app_theme.dart';
 
 void main() {
@@ -18,6 +19,18 @@ void main() {
     final rose = buildAppTheme(AppThemeChoice.peachRose);
     expect(rose.colorScheme.primary, const Color(0xFFE7B49C));
     expect(rose.extension<AppPalette>()!.bubbleGradients, hasLength(5));
+
+    final sage = buildAppTheme(AppThemeChoice.sage);
+    expect(sage.brightness, Brightness.light);
+    expect(sage.scaffoldBackgroundColor, const Color(0xFFF4EFE6));
+    expect(sage.colorScheme.primary, const Color(0xFF1F5E3F));
+
+    // Light themes bring their own bubble and category colours.
+    for (final light in [paper, sage]) {
+      final palette = light.extension<AppPalette>()!;
+      expect(palette.bubbleGradients, isNotEmpty);
+      expect(palette.categoryColors, hasLength(UsageCategory.values.length));
+    }
 
     final midnight = buildAppTheme(AppThemeChoice.midnight);
     expect(midnight.extension<AppPalette>()!.ink, Colors.white);

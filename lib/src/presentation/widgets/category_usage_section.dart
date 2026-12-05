@@ -11,7 +11,10 @@ const _duration = Duration(milliseconds: 200);
 const _otherColor = Color(0xFF8A94A6);
 
 Color _colorOf(BuildContext context, UsageCategory? category) =>
-    category?.colorIn(context) ?? _otherColor;
+    category?.colorIn(context) ??
+    (AppPalette.of(context).categoryColors == null
+        ? _otherColor
+        : Theme.of(context).colorScheme.outline);
 
 String _labelOf(BuildContext context, UsageCategory? category) =>
     category == null
@@ -44,7 +47,11 @@ class CategoryUsageSection extends StatelessWidget {
         gradient: LinearGradient(
           begin: AlignmentDirectional.centerStart,
           end: AlignmentDirectional.centerEnd,
-          colors: [tint.withValues(alpha: 0.3), tint.withValues(alpha: 0.06)],
+          // Light themes' category shades are dark, so a strong wash goes
+          // muddy on cream and white at full strength; ease it off there.
+          colors: theme.brightness == Brightness.light
+              ? [tint.withValues(alpha: 0.22), tint.withValues(alpha: 0.04)]
+              : [tint.withValues(alpha: 0.3), tint.withValues(alpha: 0.06)],
         ),
       ),
       // Keeps the ink ripple above the tint.

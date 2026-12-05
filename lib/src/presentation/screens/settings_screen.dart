@@ -379,6 +379,7 @@ class SettingsScreen extends ConsumerWidget {
         AppThemeChoice.midnight => context.l10n.themeMidnight,
         AppThemeChoice.paper => context.l10n.themePaper,
         AppThemeChoice.peachRose => context.l10n.themePeachRose,
+        AppThemeChoice.sage => context.l10n.themeSage,
       };
 
   String _languageName(BuildContext context, AppLanguage language) {

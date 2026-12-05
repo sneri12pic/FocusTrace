@@ -14,7 +14,7 @@ import 'app_icon_avatar.dart';
 const _ownPackage = 'com.stepandemianenko.focustrace';
 
 /// The most-used app first, then every other app alphabetically, each once.
-@visibleForTesting
+/// FocusTrace itself is left out. Also used by onboarding.
 List<AppUsageSummary> orderRoutineCandidates(List<AppUsageSummary> apps) {
   final byKey = <String, AppUsageSummary>{};
   for (final app in apps) {

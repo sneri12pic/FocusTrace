@@ -104,40 +104,68 @@ class _FakeSettingsRepository implements SettingsRepository {
 }
 
 void main() {
-  test(
-    'completeWithSoftBlocks saves daily limits and marks completed',
-    () async {
-      final repository = _FakeSettingsRepository();
-      final viewModel = OnboardingViewModel(settingsRepository: repository);
-      await viewModel.load();
+  const apps = [
+    AppUsageSummary(
+      appName: 'Social',
+      packageName: 'com.example.social',
+      totalDurationSeconds: 3600,
+      percentageOfTotal: 0.5,
+    ),
+    AppUsageSummary(
+      appName: 'Video',
+      packageName: 'com.example.video',
+      totalDurationSeconds: 3600,
+      percentageOfTotal: 0.5,
+    ),
+  ];
 
-      viewModel.toggleApp('com.example.social');
-      viewModel.toggleApp('com.example.video');
-      viewModel.updateLimitMinutes(45);
-      await viewModel.completeWithSoftBlocks(const [
-        AppUsageSummary(
-          appName: 'Social',
-          packageName: 'com.example.social',
-          totalDurationSeconds: 3600,
-          percentageOfTotal: 0.5,
-        ),
-        AppUsageSummary(
-          appName: 'Video',
-          packageName: 'com.example.video',
-          totalDurationSeconds: 3600,
-          percentageOfTotal: 0.5,
-        ),
-      ]);
+  test('complete saves preferred times and goal defaults, no blocks', () async {
+    final repository = _FakeSettingsRepository()
+      ..preferredLimitsStore = const [
+        PreferredLimit(category: UsageCategory.communication, minutes: 90),
+      ];
+    final viewModel = OnboardingViewModel(settingsRepository: repository);
+    await viewModel.load();
 
-      expect(viewModel.state.isCompleted, isTrue);
-      expect(repository.completed, isTrue);
-      expect(repository.rules, hasLength(2));
-      expect(
-        repository.rules.map((rule) => '${rule.appName}:${rule.limitMinutes}'),
-        containsAll(['Social:45', 'Video:45']),
-      );
-    },
-  );
+    viewModel.toggleApp('com.example.social');
+    viewModel.toggleApp('com.example.video');
+    viewModel.setAppMinutes('com.example.video', 45);
+    viewModel.setGoal(OnboardingGoal.lessScrolling);
+    await viewModel.complete(apps);
+
+    expect(viewModel.state.isCompleted, isTrue);
+    expect(repository.completed, isTrue);
+    expect(repository.rules, isEmpty);
+    expect(
+      repository.preferredLimitsStore.map(
+        (l) => '${l.appName ?? l.category!.name}:${l.minutes}',
+      ),
+      unorderedEquals([
+        'Social:30',
+        'Video:45',
+        // The user's own category time is kept; the goal fills the gap.
+        'communication:90',
+        'entertainment:30',
+      ]),
+    );
+  });
+
+  test('pause toggle adds soft blocks at each app time', () async {
+    final repository = _FakeSettingsRepository();
+    final viewModel = OnboardingViewModel(settingsRepository: repository);
+    await viewModel.load();
+
+    viewModel.toggleApp('com.example.social');
+    viewModel.toggleApp('com.example.video');
+    viewModel.setAppMinutes('com.example.video', 45);
+    viewModel.setPauseWhenOver(true);
+    await viewModel.complete(apps);
+
+    expect(
+      repository.rules.map((rule) => '${rule.appName}:${rule.limitMinutes}'),
+      unorderedEquals(['Social:30', 'Video:45']),
+    );
+  });
 
   test('skip marks onboarding complete without rules', () async {
     final repository = _FakeSettingsRepository();
