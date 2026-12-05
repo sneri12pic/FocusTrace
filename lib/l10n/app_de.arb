@@ -349,7 +349,7 @@
       }
     }
   },
-  "summaryLaunchCount": "Starts: {count}",
+  "summaryLaunchCount": "{count, plural, =1{1 Start} other{{count} Starts}}",
   "@summaryLaunchCount": {
     "placeholders": {
       "count": {
@@ -357,9 +357,6 @@
       }
     }
   },
-  "usageTrendDayShort": "T",
-  "usageTrendWeekShort": "W",
-  "usageTrendMonthShort": "M",
   "usageTrendIncrease": "{period}: Nutzung um {percentage} % gestiegen",
   "@usageTrendIncrease": {
     "placeholders": {
@@ -392,21 +389,31 @@
   },
   "usageTrendNew": "Neu",
   "usageTrendNewLabel": "{period}: neue Nutzung, kein früherer Vergleichswert",
-  "@usageTrendNewLabel": {
+  "usageTrendNoPriorUse": "Vorher nicht genutzt",
+  "usageTrendUnavailable": "{period}: zu wenig Verlauf für einen Vergleich",
+  "@usageTrendUnavailable": {
     "placeholders": {
       "period": {
         "type": "String"
       }
     }
   },
-  "usageTrendIncreaseAboveCap": "{period}: Nutzung um mehr als {percentage} % gestiegen",
-  "@usageTrendIncreaseAboveCap": {
+  "usageComparePreviousDayToday": "Gestern",
+  "usageComparePreviousDay": "Vortag",
+  "usageCompareWeek": "Letzte 7 Tage",
+  "usageCompareMonth": "Letzte 30 Tage",
+  "summaryShareOfTotal": "{percentage} % der Gesamtzeit",
+  "@summaryShareOfTotal": {
+    "placeholders": {
+      "percentage": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageTrendNewLabel": {
     "placeholders": {
       "period": {
         "type": "String"
-      },
-      "percentage": {
-        "type": "int"
       }
     }
   },

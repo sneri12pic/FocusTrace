@@ -1038,26 +1038,8 @@ abstract class AppLocalizations {
   /// No description provided for @summaryLaunchCount.
   ///
   /// In en, this message translates to:
-  /// **'Launches: {count}'**
+  /// **'{count, plural, =1{1 launch} other{{count} launches}}'**
   String summaryLaunchCount(int count);
-
-  /// No description provided for @usageTrendDayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'D'**
-  String get usageTrendDayShort;
-
-  /// No description provided for @usageTrendWeekShort.
-  ///
-  /// In en, this message translates to:
-  /// **'W'**
-  String get usageTrendWeekShort;
-
-  /// No description provided for @usageTrendMonthShort.
-  ///
-  /// In en, this message translates to:
-  /// **'M'**
-  String get usageTrendMonthShort;
 
   /// No description provided for @usageTrendIncrease.
   ///
@@ -1089,11 +1071,47 @@ abstract class AppLocalizations {
   /// **'{period}: new usage, nothing earlier to compare'**
   String usageTrendNewLabel(String period);
 
-  /// No description provided for @usageTrendIncreaseAboveCap.
+  /// No description provided for @usageTrendNoPriorUse.
   ///
   /// In en, this message translates to:
-  /// **'{period}: usage increased by more than {percentage}%'**
-  String usageTrendIncreaseAboveCap(String period, int percentage);
+  /// **'No prior use'**
+  String get usageTrendNoPriorUse;
+
+  /// No description provided for @usageTrendUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{period}: not enough history to compare'**
+  String usageTrendUnavailable(String period);
+
+  /// No description provided for @usageComparePreviousDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get usageComparePreviousDayToday;
+
+  /// No description provided for @usageComparePreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get usageComparePreviousDay;
+
+  /// No description provided for @usageCompareWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get usageCompareWeek;
+
+  /// No description provided for @usageCompareMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get usageCompareMonth;
+
+  /// No description provided for @summaryShareOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentage}% of total'**
+  String summaryShareOfTotal(String percentage);
 
   /// No description provided for @usageDetailsLastSevenDays.
   ///

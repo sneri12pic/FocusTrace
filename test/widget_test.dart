@@ -81,8 +81,11 @@ void main() {
           tester.widget<BubbleChart>(find.byType(BubbleChart)).items,
           hasLength(2),
         );
-        final dot = tester.widget<UsageCategoryLabel>(
-          find.byType(UsageCategoryLabel),
+        final dot = tester.widget<CategoryPill>(
+          find.descendant(
+            of: find.byType(SummaryTile),
+            matching: find.byType(CategoryPill),
+          ),
         );
         expect(dot.category, UsageCategory.entertainment);
         expect(dot.category.color, const Color(0xFFFFD166));
@@ -304,8 +307,9 @@ void main() {
     expect(find.text('Usage Bubbles'), findsOneWidget);
     expect(find.text('Editor'), findsOneWidget);
     expect(find.text('editor.exe'), findsNothing);
-    expect(find.text('Launches: 3'), findsOneWidget);
-    expect(find.text('D +50%'), findsOneWidget);
+    expect(find.text('3 launches'), findsOneWidget);
+    expect(find.text('Yesterday'), findsOneWidget);
+    expect(find.text('50%'), findsOneWidget);
     expect(
       find.bySemanticsLabel('Editor, Productivity, daily limit almost reached'),
       findsOneWidget,
@@ -571,7 +575,7 @@ void main() {
       final viewModel = container.read(dashboardViewModelProvider.notifier);
 
       expect(find.text('Usage by category'), findsOneWidget);
-      expect(find.text('100%'), findsWidgets);
+      expect(find.text('100% of total'), findsWidgets);
       final closedRows = find.byType(LinearProgressIndicator).evaluate().length;
       expect(
         tester.getSemantics(categoryToggle),

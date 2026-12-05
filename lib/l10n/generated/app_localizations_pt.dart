@@ -563,17 +563,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String summaryLaunchCount(int count) {
-    return 'Aberturas: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aberturas',
+      one: '1 abertura',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get usageTrendDayShort => 'D';
-
-  @override
-  String get usageTrendWeekShort => 'S';
-
-  @override
-  String get usageTrendMonthShort => 'M';
 
   @override
   String usageTrendIncrease(String period, int percentage) {
@@ -599,8 +596,28 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String usageTrendIncreaseAboveCap(String period, int percentage) {
-    return '$period: uso aumentou mais de $percentage%';
+  String get usageTrendNoPriorUse => 'Sem uso anterior';
+
+  @override
+  String usageTrendUnavailable(String period) {
+    return '$period: histórico insuficiente para comparar';
+  }
+
+  @override
+  String get usageComparePreviousDayToday => 'Ontem';
+
+  @override
+  String get usageComparePreviousDay => 'Dia anterior';
+
+  @override
+  String get usageCompareWeek => 'Últimos 7 dias';
+
+  @override
+  String get usageCompareMonth => 'Últimos 30 dias';
+
+  @override
+  String summaryShareOfTotal(String percentage) {
+    return '$percentage% do total';
   }
 
   @override
