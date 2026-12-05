@@ -1876,4 +1876,81 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get onboardingLetsGo => 'Почнімо';
+
+  @override
+  String get stpTitle => 'Звички екранного часу';
+
+  @override
+  String get stpSubtitle => 'Ваші цифрові звички з першого погляду.';
+
+  @override
+  String get stpThisMonth => 'Цей місяць';
+
+  @override
+  String get stpPreviousPeriod => 'Попередній період';
+
+  @override
+  String get stpNextPeriod => 'Наступний період';
+
+  @override
+  String get stpEmpty => 'За цей період використання не записано.';
+
+  @override
+  String get stpTotalsOnly =>
+      'За цей період записано лише підсумки, тому хронології немає.';
+
+  @override
+  String get stpTapHint => 'Торкніться блоку, щоб побачити деталі.';
+
+  @override
+  String get stpTimelineToday => 'Хронологія сьогодні';
+
+  @override
+  String get stpTimelineDay => 'Хронологія дня';
+
+  @override
+  String get stpTimelineWeek => 'Хронологія тижня';
+
+  @override
+  String get stpTimelineMonth => 'Хронологія місяця';
+
+  @override
+  String get stpLongestSession => 'Найдовший сеанс';
+
+  @override
+  String get stpPeakEntertainment => 'Пік розваг';
+
+  @override
+  String get stpNotEnoughData => 'Поки замало даних';
+
+  @override
+  String stpPeakTotal(String duration) {
+    return '$duration розваг';
+  }
+
+  @override
+  String stpActiveOf(String active, String elapsed) {
+    return 'Активно $active з $elapsed';
+  }
+
+  @override
+  String get stpZoomActive => 'Активні години';
+
+  @override
+  String get stpZoomFullDay => 'Увесь день';
+
+  @override
+  String get stpNoRecords => 'Немає записів';
+
+  @override
+  String get stpUpcoming => 'Попереду';
+
+  @override
+  String get stpSelectDay => 'Торкніться дня, щоб побачити його хронологію.';
+
+  @override
+  String get stpApps => 'Застосунки в цьому блоці';
+
+  @override
+  String get stpTotalsOnlyShort => 'Лише підсумки';
 }

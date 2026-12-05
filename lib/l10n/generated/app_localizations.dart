@@ -3188,6 +3188,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let\'s go'**
   String get onboardingLetsGo;
+
+  /// No description provided for @stpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time patterns'**
+  String get stpTitle;
+
+  /// No description provided for @stpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your digital habits at a glance.'**
+  String get stpSubtitle;
+
+  /// No description provided for @stpThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get stpThisMonth;
+
+  /// No description provided for @stpPreviousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get stpPreviousPeriod;
+
+  /// No description provided for @stpNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get stpNextPeriod;
+
+  /// No description provided for @stpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No usage recorded for this period.'**
+  String get stpEmpty;
+
+  /// No description provided for @stpTotalsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only totals were recorded for this period, so there is no timeline.'**
+  String get stpTotalsOnly;
+
+  /// No description provided for @stpTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a block for details.'**
+  String get stpTapHint;
+
+  /// No description provided for @stpTimelineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s timeline'**
+  String get stpTimelineToday;
+
+  /// No description provided for @stpTimelineDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily timeline'**
+  String get stpTimelineDay;
+
+  /// No description provided for @stpTimelineWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly timeline'**
+  String get stpTimelineWeek;
+
+  /// No description provided for @stpTimelineMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly timeline'**
+  String get stpTimelineMonth;
+
+  /// No description provided for @stpLongestSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest session'**
+  String get stpLongestSession;
+
+  /// No description provided for @stpPeakEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak entertainment time'**
+  String get stpPeakEntertainment;
+
+  /// No description provided for @stpNotEnoughData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet'**
+  String get stpNotEnoughData;
+
+  /// No description provided for @stpPeakTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} of entertainment'**
+  String stpPeakTotal(String duration);
+
+  /// No description provided for @stpActiveOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Active {active} of {elapsed}'**
+  String stpActiveOf(String active, String elapsed);
+
+  /// No description provided for @stpZoomActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active hours'**
+  String get stpZoomActive;
+
+  /// No description provided for @stpZoomFullDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Full day'**
+  String get stpZoomFullDay;
+
+  /// No description provided for @stpNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records'**
+  String get stpNoRecords;
+
+  /// No description provided for @stpUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get stpUpcoming;
+
+  /// No description provided for @stpSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see its timeline.'**
+  String get stpSelectDay;
+
+  /// No description provided for @stpApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps in this block'**
+  String get stpApps;
+
+  /// No description provided for @stpTotalsOnlyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals only'**
+  String get stpTotalsOnlyShort;
 }
 
 class _AppLocalizationsDelegate

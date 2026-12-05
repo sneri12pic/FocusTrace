@@ -18,7 +18,9 @@ import '../widgets/app_category_widgets.dart';
 import '../widgets/app_icon_avatar.dart';
 import '../widgets/trend_color.dart';
 import '../widgets/restriction_discovery.dart';
+import '../widgets/screen_time_patterns_card.dart';
 import '../view_models/restriction_insights.dart';
+import '../view_models/screen_time_patterns.dart';
 import 'restriction_editor_sheet.dart';
 import 'routine_editor_sheet.dart';
 import 'routine_details_screen.dart';
@@ -151,6 +153,7 @@ class RestrictionsScreen extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(restrictionPeriodInsightsProvider);
+          refreshScreenTimePatterns(ref);
           await viewModel.load();
         },
         child: ListView(
@@ -181,6 +184,8 @@ class RestrictionsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
             ],
+            const ScreenTimePatternsCard(),
+            const SizedBox(height: 28),
             _SectionTitle(
               title: context.l10n.rxYourRules,
               badge: state.isLoading ? null : _CountBadge(state.rules.length),

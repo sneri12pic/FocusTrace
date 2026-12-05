@@ -26,6 +26,12 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.navStrip,
     required this.selectedChip,
     required this.bubbleShadow,
+    required this.segmentTrack,
+    required this.segmentThumb,
+    required this.onSegmentThumb,
+    required this.timelineTrack,
+    required this.timelineFuture,
+    required this.insightTints,
     this.bubbleGradients,
     this.categoryColors,
   });
@@ -46,12 +52,30 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Multiplier on the coloured glow under usage bubbles.
   final double bubbleShadow;
 
+  /// Soft segmented selector: the tinted track, the filled active pill and
+  /// the label colour on that pill.
+  final Color segmentTrack;
+  final Color segmentThumb;
+  final Color onSegmentThumb;
+
+  /// Screen time timeline: time with no recorded use, and time not yet
+  /// reached (hatched over this fill).
+  final Color timelineTrack;
+  final Color timelineFuture;
+
+  /// Two soft surfaces for side-by-side insight cards (first: time,
+  /// second: entertainment), each a gentle wash of the theme.
+  final List<Color> insightTints;
+
   /// Replaces the brand bubble gradients, picked stably per app name.
   /// Null keeps the brand gradients (Midnight only).
   final List<List<Color>>? bubbleGradients;
 
   /// Category colours in UsageCategory order, dark enough for text on the
-  /// theme's light surfaces. Null keeps the shared dark-theme shades.
+  /// theme's light surfaces. Null keeps the shared dark-theme shades. Every
+  /// theme keeps one identity per category: entertainment yellow,
+  /// productivity purple, web blue, communication green, system grey,
+  /// activity orange (pills, Reports and the Screen time patterns timeline).
   final List<Color>? categoryColors;
 
   static AppPalette of(BuildContext context) =>
@@ -71,6 +95,12 @@ const _midnightPalette = AppPalette(
   navStrip: Color(0xB3070A10),
   selectedChip: Colors.white,
   bubbleShadow: 1,
+  segmentTrack: Color(0xFF161D29),
+  segmentThumb: Color(0xFF5BC0EB),
+  onSegmentThumb: Color(0xFF04131C),
+  timelineTrack: Color(0xFF1B2330),
+  timelineFuture: Color(0xFF121822),
+  insightTints: [Color(0xFF152536), Color(0xFF2A2617)],
 );
 
 ThemeData buildAppTheme(AppThemeChoice choice) {
@@ -108,6 +138,12 @@ ThemeData buildAppTheme(AppThemeChoice choice) {
         secondary: const Color(0xFF096B89),
         border: const Color(0xFFDDE4EC),
         bubbleShadow: 0.45,
+        segmentTrack: const Color(0xFFEDF1F5),
+        segmentThumb: const Color(0xFF096B89),
+        onSegmentThumb: const Color(0xFFFFFFFF),
+        timelineTrack: const Color(0xFFE4EAF0),
+        timelineFuture: const Color(0xFFF3F6F9),
+        insightTints: const [Color(0xFFE4F0F5), Color(0xFFFBF1DC)],
         bubbleGradients: const [
           [Color(0xFFB5DCE8), Color(0xFF4F97B0)], // teal
           [Color(0xFFC4D3EC), Color(0xFF7A93C2)], // dusty blue
@@ -119,7 +155,7 @@ ThemeData buildAppTheme(AppThemeChoice choice) {
           Color(0xFF7D6420), // entertainment
           Color(0xFF65589A), // productivity
           Color(0xFF096B89), // web
-          Color(0xFF2E7563), // communication
+          Color(0xFF2F7A45), // communication
           Color(0xFF526070), // system
           Color(0xFF9A5038), // activity
         ],
@@ -140,6 +176,12 @@ ThemeData buildAppTheme(AppThemeChoice choice) {
         secondary: const Color(0xFFDCA3B2),
         border: const Color(0xFF493B45),
         bubbleShadow: 0.7,
+        segmentTrack: const Color(0xFF3A2D34),
+        segmentThumb: const Color(0xFFE7B49C),
+        onSegmentThumb: const Color(0xFF2A1C1F),
+        timelineTrack: const Color(0xFF443640),
+        timelineFuture: const Color(0xFF30252B),
+        insightTints: const [Color(0xFF4A3036), Color(0xFF3A3A2E)],
         bubbleGradients: const [
           [Color(0xFFE9B4C7), Color(0xFFAD6685)], // rose
           [Color(0xFFC3DBC2), Color(0xFF729985)], // sage
@@ -164,6 +206,12 @@ ThemeData buildAppTheme(AppThemeChoice choice) {
         secondary: const Color(0xFF7FA67C),
         border: const Color(0xFFD6DDCB),
         bubbleShadow: 0.45,
+        segmentTrack: const Color(0xFFE4E7D8),
+        segmentThumb: const Color(0xFF1F5E3F),
+        onSegmentThumb: const Color(0xFFFFFFFF),
+        timelineTrack: const Color(0xFFE2E5D7),
+        timelineFuture: const Color(0xFFF1EEE5),
+        insightTints: const [Color(0xFFF2DFD3), Color(0xFFDCE8D5)],
         bubbleGradients: const [
           [Color(0xFFC3D8BE), Color(0xFF7FA67C)], // sage
           [Color(0xFFA8C9AE), Color(0xFF4F8A5F)], // forest
@@ -173,9 +221,9 @@ ThemeData buildAppTheme(AppThemeChoice choice) {
         ],
         categoryColors: const [
           Color(0xFF6E6420), // entertainment
-          Color(0xFF74506A), // productivity
-          Color(0xFF2F6B64), // web
-          Color(0xFF1F5E3F), // communication
+          Color(0xFF6A4F9E), // productivity
+          Color(0xFF2F5F94), // web
+          Color(0xFF2E7A3E), // communication
           Color(0xFF56665A), // system
           Color(0xFF94573A), // activity
         ],
@@ -196,6 +244,12 @@ ThemeData _flatTheme({
   required Color secondary,
   required Color border,
   required double bubbleShadow,
+  required Color segmentTrack,
+  required Color segmentThumb,
+  required Color onSegmentThumb,
+  required Color timelineTrack,
+  required Color timelineFuture,
+  required List<Color> insightTints,
   List<List<Color>>? bubbleGradients,
   List<Color>? categoryColors,
 }) {
@@ -245,6 +299,12 @@ ThemeData _flatTheme({
         navStrip: background.withValues(alpha: 0.9),
         selectedChip: accent,
         bubbleShadow: bubbleShadow,
+        segmentTrack: segmentTrack,
+        segmentThumb: segmentThumb,
+        onSegmentThumb: onSegmentThumb,
+        timelineTrack: timelineTrack,
+        timelineFuture: timelineFuture,
+        insightTints: insightTints,
         bubbleGradients: bubbleGradients,
         categoryColors: categoryColors,
       ),

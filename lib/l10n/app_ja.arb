@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "時間を超えたらアプリを一時停止",
   "onboardingPauseBody": "選んだアプリが時間を超えると一時停止画面を表示します。",
-  "onboardingLetsGo": "はじめよう"
+  "onboardingLetsGo": "はじめよう",
+  "stpTitle": "スクリーンタイムのパターン",
+  "stpSubtitle": "デジタル習慣がひと目でわかります。",
+  "stpThisMonth": "今月",
+  "stpPreviousPeriod": "前の期間",
+  "stpNextPeriod": "次の期間",
+  "stpEmpty": "この期間の使用記録はありません。",
+  "stpTotalsOnly": "この期間は合計のみ記録されているため、タイムラインはありません。",
+  "stpTapHint": "ブロックをタップすると詳細を表示します。",
+  "stpTimelineToday": "今日のタイムライン",
+  "stpTimelineDay": "日別タイムライン",
+  "stpTimelineWeek": "週間タイムライン",
+  "stpTimelineMonth": "月間タイムライン",
+  "stpLongestSession": "最長セッション",
+  "stpPeakEntertainment": "エンタメが多い時間帯",
+  "stpNotEnoughData": "まだデータが足りません",
+  "stpPeakTotal": "エンタメ {duration}",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "使用 {active} / {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "使用時間帯",
+  "stpZoomFullDay": "終日",
+  "stpNoRecords": "記録なし",
+  "stpUpcoming": "これから",
+  "stpSelectDay": "日をタップするとタイムラインを表示します。",
+  "stpApps": "このブロックのアプリ",
+  "stpTotalsOnlyShort": "合計のみ"
 }

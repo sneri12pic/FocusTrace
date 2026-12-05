@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "Pause apps when I go over",
   "onboardingPauseBody": "Shows a pause screen once a picked app passes its time.",
-  "onboardingLetsGo": "Let's go"
+  "onboardingLetsGo": "Let's go",
+  "stpTitle": "Screen time patterns",
+  "stpSubtitle": "Your digital habits at a glance.",
+  "stpThisMonth": "This month",
+  "stpPreviousPeriod": "Previous period",
+  "stpNextPeriod": "Next period",
+  "stpEmpty": "No usage recorded for this period.",
+  "stpTotalsOnly": "Only totals were recorded for this period, so there is no timeline.",
+  "stpTapHint": "Tap a block for details.",
+  "stpTimelineToday": "Today's timeline",
+  "stpTimelineDay": "Daily timeline",
+  "stpTimelineWeek": "Weekly timeline",
+  "stpTimelineMonth": "Monthly timeline",
+  "stpLongestSession": "Longest session",
+  "stpPeakEntertainment": "Peak entertainment time",
+  "stpNotEnoughData": "Not enough data yet",
+  "stpPeakTotal": "{duration} of entertainment",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "Active {active} of {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "Active hours",
+  "stpZoomFullDay": "Full day",
+  "stpNoRecords": "No records",
+  "stpUpcoming": "Upcoming",
+  "stpSelectDay": "Tap a day to see its timeline.",
+  "stpApps": "Apps in this block",
+  "stpTotalsOnlyShort": "Totals only"
 }

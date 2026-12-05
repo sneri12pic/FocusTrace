@@ -1851,4 +1851,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingLetsGo => 'Let\'s go';
+
+  @override
+  String get stpTitle => 'Screen time patterns';
+
+  @override
+  String get stpSubtitle => 'Your digital habits at a glance.';
+
+  @override
+  String get stpThisMonth => 'This month';
+
+  @override
+  String get stpPreviousPeriod => 'Previous period';
+
+  @override
+  String get stpNextPeriod => 'Next period';
+
+  @override
+  String get stpEmpty => 'No usage recorded for this period.';
+
+  @override
+  String get stpTotalsOnly =>
+      'Only totals were recorded for this period, so there is no timeline.';
+
+  @override
+  String get stpTapHint => 'Tap a block for details.';
+
+  @override
+  String get stpTimelineToday => 'Today\'s timeline';
+
+  @override
+  String get stpTimelineDay => 'Daily timeline';
+
+  @override
+  String get stpTimelineWeek => 'Weekly timeline';
+
+  @override
+  String get stpTimelineMonth => 'Monthly timeline';
+
+  @override
+  String get stpLongestSession => 'Longest session';
+
+  @override
+  String get stpPeakEntertainment => 'Peak entertainment time';
+
+  @override
+  String get stpNotEnoughData => 'Not enough data yet';
+
+  @override
+  String stpPeakTotal(String duration) {
+    return '$duration of entertainment';
+  }
+
+  @override
+  String stpActiveOf(String active, String elapsed) {
+    return 'Active $active of $elapsed';
+  }
+
+  @override
+  String get stpZoomActive => 'Active hours';
+
+  @override
+  String get stpZoomFullDay => 'Full day';
+
+  @override
+  String get stpNoRecords => 'No records';
+
+  @override
+  String get stpUpcoming => 'Upcoming';
+
+  @override
+  String get stpSelectDay => 'Tap a day to see its timeline.';
+
+  @override
+  String get stpApps => 'Apps in this block';
+
+  @override
+  String get stpTotalsOnlyShort => 'Totals only';
 }

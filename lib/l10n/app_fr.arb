@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "Mettre les apps en pause si je dépasse",
   "onboardingPauseBody": "Affiche un écran de pause dès qu'une app choisie dépasse son temps.",
-  "onboardingLetsGo": "C'est parti"
+  "onboardingLetsGo": "C'est parti",
+  "stpTitle": "Habitudes d'écran",
+  "stpSubtitle": "Vos habitudes numériques en un coup d'œil.",
+  "stpThisMonth": "Ce mois-ci",
+  "stpPreviousPeriod": "Période précédente",
+  "stpNextPeriod": "Période suivante",
+  "stpEmpty": "Aucune utilisation enregistrée pour cette période.",
+  "stpTotalsOnly": "Seuls les totaux ont été enregistrés pour cette période : pas de chronologie.",
+  "stpTapHint": "Touchez un bloc pour voir le détail.",
+  "stpTimelineToday": "Chronologie du jour",
+  "stpTimelineDay": "Chronologie quotidienne",
+  "stpTimelineWeek": "Chronologie de la semaine",
+  "stpTimelineMonth": "Chronologie du mois",
+  "stpLongestSession": "Session la plus longue",
+  "stpPeakEntertainment": "Pic de divertissement",
+  "stpNotEnoughData": "Pas encore assez de données",
+  "stpPeakTotal": "{duration} de divertissement",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "Actif {active} sur {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "Heures actives",
+  "stpZoomFullDay": "Journée entière",
+  "stpNoRecords": "Aucune donnée",
+  "stpUpcoming": "À venir",
+  "stpSelectDay": "Touchez un jour pour voir sa chronologie.",
+  "stpApps": "Apps dans ce bloc",
+  "stpTotalsOnlyShort": "Totaux seulement"
 }

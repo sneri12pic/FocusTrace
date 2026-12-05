@@ -324,9 +324,28 @@ void main() {
       find.byKey(const ValueKey('restrictions-scroll-view')),
       findsOneWidget,
     );
+    // Screen time patterns sit above the rules; scroll past them.
+    expect(find.text('Screen time patterns'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Choose apps to limit'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('restrictions-scroll-view')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.scrollUntilVisible(
+      find.text('Reader'),
+      200,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('restrictions-scroll-view')),
+        matching: find.byType(Scrollable),
+      ),
+    );
     expect(find.text('Choose apps to limit'), findsOneWidget);
     expect(find.text('Reader'), findsOneWidget);
-    expect(find.text('This week'), findsOneWidget);
+    // One in the patterns period selector, one in the app chooser.
+    expect(find.text('This week'), findsNWidgets(2));
     await tester.ensureVisible(find.text('Limit').first);
     await tester.pump();
     await tester.tap(find.text('Limit').first);

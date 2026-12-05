@@ -1097,5 +1097,46 @@
   },
   "onboardingPauseTitle": "Pausar apps cuando me pase",
   "onboardingPauseBody": "Muestra una pantalla de pausa cuando una app elegida supera su tiempo.",
-  "onboardingLetsGo": "Vamos"
+  "onboardingLetsGo": "Vamos",
+  "stpTitle": "Patrones de tiempo de pantalla",
+  "stpSubtitle": "Tus hábitos digitales de un vistazo.",
+  "stpThisMonth": "Este mes",
+  "stpPreviousPeriod": "Periodo anterior",
+  "stpNextPeriod": "Periodo siguiente",
+  "stpEmpty": "No se registró uso en este periodo.",
+  "stpTotalsOnly": "En este periodo solo se registraron totales, así que no hay cronología.",
+  "stpTapHint": "Toca un bloque para ver detalles.",
+  "stpTimelineToday": "Cronología de hoy",
+  "stpTimelineDay": "Cronología diaria",
+  "stpTimelineWeek": "Cronología semanal",
+  "stpTimelineMonth": "Cronología mensual",
+  "stpLongestSession": "Sesión más larga",
+  "stpPeakEntertainment": "Mayor entretenimiento",
+  "stpNotEnoughData": "Aún no hay suficientes datos",
+  "stpPeakTotal": "{duration} de entretenimiento",
+  "@stpPeakTotal": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "stpActiveOf": "Activo {active} de {elapsed}",
+  "@stpActiveOf": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "stpZoomActive": "Horas activas",
+  "stpZoomFullDay": "Día completo",
+  "stpNoRecords": "Sin registros",
+  "stpUpcoming": "Próximo",
+  "stpSelectDay": "Toca un día para ver su cronología.",
+  "stpApps": "Apps en este bloque",
+  "stpTotalsOnlyShort": "Solo totales"
 }

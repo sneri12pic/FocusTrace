@@ -1784,4 +1784,80 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingLetsGo => 'はじめよう';
+
+  @override
+  String get stpTitle => 'スクリーンタイムのパターン';
+
+  @override
+  String get stpSubtitle => 'デジタル習慣がひと目でわかります。';
+
+  @override
+  String get stpThisMonth => '今月';
+
+  @override
+  String get stpPreviousPeriod => '前の期間';
+
+  @override
+  String get stpNextPeriod => '次の期間';
+
+  @override
+  String get stpEmpty => 'この期間の使用記録はありません。';
+
+  @override
+  String get stpTotalsOnly => 'この期間は合計のみ記録されているため、タイムラインはありません。';
+
+  @override
+  String get stpTapHint => 'ブロックをタップすると詳細を表示します。';
+
+  @override
+  String get stpTimelineToday => '今日のタイムライン';
+
+  @override
+  String get stpTimelineDay => '日別タイムライン';
+
+  @override
+  String get stpTimelineWeek => '週間タイムライン';
+
+  @override
+  String get stpTimelineMonth => '月間タイムライン';
+
+  @override
+  String get stpLongestSession => '最長セッション';
+
+  @override
+  String get stpPeakEntertainment => 'エンタメが多い時間帯';
+
+  @override
+  String get stpNotEnoughData => 'まだデータが足りません';
+
+  @override
+  String stpPeakTotal(String duration) {
+    return 'エンタメ $duration';
+  }
+
+  @override
+  String stpActiveOf(String active, String elapsed) {
+    return '使用 $active / $elapsed';
+  }
+
+  @override
+  String get stpZoomActive => '使用時間帯';
+
+  @override
+  String get stpZoomFullDay => '終日';
+
+  @override
+  String get stpNoRecords => '記録なし';
+
+  @override
+  String get stpUpcoming => 'これから';
+
+  @override
+  String get stpSelectDay => '日をタップするとタイムラインを表示します。';
+
+  @override
+  String get stpApps => 'このブロックのアプリ';
+
+  @override
+  String get stpTotalsOnlyShort => '合計のみ';
 }
