@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:focustrace/focus_trace.dart';
 import 'package:focustrace/src/presentation/widgets/app_category_widgets.dart';
 
-import 'health_connect_test.dart' show FakeHealthConnectChannel;
 
 void main() {
   for (final historical in [false, true]) {
