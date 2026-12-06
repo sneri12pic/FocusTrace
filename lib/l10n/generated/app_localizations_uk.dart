@@ -606,7 +606,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get usageTrendNoPriorUse => 'Раніше не використовувався';
+  String get usageTrendNoUsage => 'Без використання';
+
+  @override
+  String get usageTrendNoData => 'Немає даних';
 
   @override
   String usageTrendUnavailable(String period) {

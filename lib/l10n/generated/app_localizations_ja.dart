@@ -569,7 +569,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get usageTrendNoPriorUse => '以前の使用なし';
+  String get usageTrendNoUsage => '使用なし';
+
+  @override
+  String get usageTrendNoData => 'データなし';
 
   @override
   String usageTrendUnavailable(String period) {

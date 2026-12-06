@@ -602,7 +602,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get usageTrendNoPriorUse => 'Sin uso previo';
+  String get usageTrendNoUsage => 'Sin uso';
+
+  @override
+  String get usageTrendNoData => 'Sin datos';
 
   @override
   String usageTrendUnavailable(String period) {

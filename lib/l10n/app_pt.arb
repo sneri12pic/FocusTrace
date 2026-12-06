@@ -389,7 +389,8 @@
   },
   "usageTrendNew": "Novo",
   "usageTrendNewLabel": "{period}: uso novo, sem dados anteriores para comparar",
-  "usageTrendNoPriorUse": "Sem uso anterior",
+  "usageTrendNoUsage": "Sem uso",
+  "usageTrendNoData": "Sem dados",
   "usageTrendUnavailable": "{period}: histórico insuficiente para comparar",
   "@usageTrendUnavailable": {
     "placeholders": {

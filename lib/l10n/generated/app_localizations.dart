@@ -1071,11 +1071,17 @@ abstract class AppLocalizations {
   /// **'{period}: new usage, nothing earlier to compare'**
   String usageTrendNewLabel(String period);
 
-  /// No description provided for @usageTrendNoPriorUse.
+  /// No description provided for @usageTrendNoUsage.
   ///
   /// In en, this message translates to:
-  /// **'No prior use'**
-  String get usageTrendNoPriorUse;
+  /// **'No usage'**
+  String get usageTrendNoUsage;
+
+  /// No description provided for @usageTrendNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get usageTrendNoData;
 
   /// No description provided for @usageTrendUnavailable.
   ///

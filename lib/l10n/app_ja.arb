@@ -389,7 +389,8 @@
   },
   "usageTrendNew": "新規",
   "usageTrendNewLabel": "{period}: 新しい使用、比較できる以前のデータなし",
-  "usageTrendNoPriorUse": "以前の使用なし",
+  "usageTrendNoUsage": "使用なし",
+  "usageTrendNoData": "データなし",
   "usageTrendUnavailable": "{period}: 比較できる履歴が不足しています",
   "@usageTrendUnavailable": {
     "placeholders": {

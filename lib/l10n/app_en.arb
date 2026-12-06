@@ -396,7 +396,8 @@
       }
     }
   },
-  "usageTrendNoPriorUse": "No prior use",
+  "usageTrendNoUsage": "No usage",
+  "usageTrendNoData": "No data",
   "usageTrendUnavailable": "{period}: not enough history to compare",
   "@usageTrendUnavailable": {
     "placeholders": {

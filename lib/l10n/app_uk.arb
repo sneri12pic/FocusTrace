@@ -389,7 +389,8 @@
   },
   "usageTrendNew": "Нове",
   "usageTrendNewLabel": "{period}: нове використання, немає попередніх даних для порівняння",
-  "usageTrendNoPriorUse": "Раніше не використовувався",
+  "usageTrendNoUsage": "Без використання",
+  "usageTrendNoData": "Немає даних",
   "usageTrendUnavailable": "{period}: недостатньо історії для порівняння",
   "@usageTrendUnavailable": {
     "placeholders": {

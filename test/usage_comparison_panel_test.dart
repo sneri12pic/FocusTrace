@@ -88,9 +88,10 @@ void main() {
       isToday: false,
     );
     expect(find.text('Previous day'), findsOneWidget);
-    expect(find.text('No prior use'), findsOneWidget);
+    expect(find.text('No usage'), findsOneWidget);
+    expect(find.text('No data'), findsOneWidget);
     expect(find.text('>999%'), findsOneWidget);
-    expect(find.text('—'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(2));
     // The cap is presentational; the exact value is still spoken.
     expect(
       find.bySemanticsLabel('Last 7 days: usage increased by 99900%'),

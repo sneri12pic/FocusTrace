@@ -596,7 +596,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get usageTrendNoPriorUse => 'Sem uso anterior';
+  String get usageTrendNoUsage => 'Sem uso';
+
+  @override
+  String get usageTrendNoData => 'Sem dados';
 
   @override
   String usageTrendUnavailable(String period) {

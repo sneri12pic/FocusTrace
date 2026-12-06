@@ -317,7 +317,9 @@ class UsageComparisonPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final lineColor = theme.colorScheme.outlineVariant.withValues(alpha: 0.7);
+    final lineColor = theme.colorScheme.onSurfaceVariant.withValues(
+      alpha: 0.28,
+    );
     final entries = [
       (
         isToday
@@ -365,8 +367,8 @@ class UsageComparisonPanel extends StatelessWidget {
           final divider = VerticalDivider(
             width: 1,
             thickness: 1,
-            indent: 4,
-            endIndent: 4,
+            indent: 6,
+            endIndent: 6,
             color: lineColor,
           );
           return Padding(
@@ -422,10 +424,7 @@ class _ComparisonCell extends StatelessWidget {
     final exact = percent.abs().round();
     final (String value, String semanticLabel) = switch (change.state) {
       UsageTrendState.unavailable => ('—', l10n.usageTrendUnavailable(period)),
-      UsageTrendState.newUsage => (
-        l10n.usageTrendNoPriorUse,
-        l10n.usageTrendNewLabel(period),
-      ),
+      UsageTrendState.newUsage => ('—', l10n.usageTrendNewLabel(period)),
       _ when !isChange => ('0%', l10n.usageTrendUnchanged(period)),
       _ when isIncrease => (
         change.exceedsDisplayCap
@@ -435,7 +434,19 @@ class _ComparisonCell extends StatelessWidget {
       ),
       _ => ('$magnitude%', l10n.usageTrendDecrease(period, exact)),
     };
-    final isWord = change.state == UsageTrendState.newUsage;
+    // No baseline: a neutral dash with a caption, never a percentage.
+    final caption = switch (change.state) {
+      UsageTrendState.unavailable => l10n.usageTrendNoData,
+      UsageTrendState.newUsage => l10n.usageTrendNoUsage,
+      _ => null,
+    };
+    final scaler = MediaQuery.textScalerOf(context);
+    final valueStyle = theme.textTheme.titleSmall?.copyWith(
+      color: color,
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     final align = stacked ? TextAlign.end : TextAlign.center;
 
     final label = Text(
@@ -445,36 +456,51 @@ class _ComparisonCell extends StatelessWidget {
       textAlign: stacked ? TextAlign.start : TextAlign.center,
       style: theme.textTheme.labelSmall?.copyWith(color: muted, fontSize: 11.5),
     );
-    final valueRow = Row(
-      mainAxisSize: stacked ? MainAxisSize.min : MainAxisSize.max,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (isChange) ...[
-          CustomPaint(
-            size: Size.square(MediaQuery.textScalerOf(context).scale(10)),
-            painter: _TrianglePainter(color: color, pointsUp: isIncrease),
-          ),
-          const SizedBox(width: 5),
-        ],
-        Flexible(
-          child: Text(
-            value,
-            maxLines: stacked ? null : 2,
-            textAlign: align,
-            style:
-                (isWord
-                        ? theme.textTheme.labelMedium
-                        : theme.textTheme.titleSmall)
-                    ?.copyWith(
-                      color: color,
-                      fontSize: isWord ? null : 15,
-                      fontWeight: FontWeight.w600,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-          ),
-        ),
-      ],
+    final captionStyle = theme.textTheme.labelSmall?.copyWith(
+      color: muted,
+      fontSize: 10.5,
+      fontWeight: FontWeight.w400,
+      height: 1.15,
     );
+    // Columns put the caption under the dash; stacked rows keep it inline.
+    final Widget valueWidget = caption != null && stacked
+        ? Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: '$value  ', style: valueStyle),
+                TextSpan(text: caption, style: captionStyle),
+              ],
+            ),
+          )
+        : caption != null
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(value, style: valueStyle?.copyWith(height: 1)),
+              Text(caption, textAlign: align, style: captionStyle),
+            ],
+          )
+        : Row(
+            mainAxisSize: stacked ? MainAxisSize.min : MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (isChange) ...[
+                CustomPaint(
+                  size: Size.square(scaler.scale(10)),
+                  painter: _TrianglePainter(color: color, pointsUp: isIncrease),
+                ),
+                const SizedBox(width: 5),
+              ],
+              Flexible(
+                child: Text(
+                  value,
+                  maxLines: stacked ? null : 1,
+                  textAlign: align,
+                  style: valueStyle,
+                ),
+              ),
+            ],
+          );
 
     return Semantics(
       label: semanticLabel,
@@ -486,7 +512,7 @@ class _ComparisonCell extends StatelessWidget {
                 children: [
                   Expanded(child: label),
                   const SizedBox(width: 12),
-                  Flexible(child: valueRow),
+                  Flexible(child: valueWidget),
                 ],
               ),
             )
@@ -494,7 +520,16 @@ class _ComparisonCell extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [label, const SizedBox(height: 3), valueRow],
+                children: [
+                  label,
+                  const SizedBox(height: 3),
+                  // Same slot height for every state, so a dash with a
+                  // caption never makes one panel taller than another.
+                  SizedBox(
+                    height: scaler.scale(30),
+                    child: Center(child: valueWidget),
+                  ),
+                ],
               ),
             ),
     );
