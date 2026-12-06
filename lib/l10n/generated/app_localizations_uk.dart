@@ -571,17 +571,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String summaryLaunchCount(int count) {
-    return 'Запуски: $count';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запуску',
+      many: '$count запусків',
+      few: '$count запуски',
+      one: '$count запуск',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get usageTrendDayShort => 'Д';
-
-  @override
-  String get usageTrendWeekShort => 'Т';
-
-  @override
-  String get usageTrendMonthShort => 'М';
 
   @override
   String usageTrendIncrease(String period, int percentage) {
@@ -607,8 +606,31 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String usageTrendIncreaseAboveCap(String period, int percentage) {
-    return '$period: використання зросло більш ніж на $percentage%';
+  String get usageTrendNoUsage => 'Без використання';
+
+  @override
+  String get usageTrendNoData => 'Немає даних';
+
+  @override
+  String usageTrendUnavailable(String period) {
+    return '$period: недостатньо історії для порівняння';
+  }
+
+  @override
+  String get usageComparePreviousDayToday => 'Учора';
+
+  @override
+  String get usageComparePreviousDay => 'Попередній день';
+
+  @override
+  String get usageCompareWeek => 'Останні 7 днів';
+
+  @override
+  String get usageCompareMonth => 'Останні 30 днів';
+
+  @override
+  String summaryShareOfTotal(String percentage) {
+    return '$percentage% від загального';
   }
 
   @override

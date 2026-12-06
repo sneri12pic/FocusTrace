@@ -45,6 +45,11 @@ class SummaryTile extends ConsumerWidget {
           usageSecondsToday: summary.totalDurationSeconds,
         );
 
+    // Productivity apps are "good": more use reads as green, as on the
+    // details screen.
+    final isGood = category == UsageCategory.productivity;
+    const tabular = [FontFeature.tabularFigures()];
+
     return Card(
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
@@ -53,9 +58,9 @@ class SummaryTile extends ConsumerWidget {
         onTap: () => _openUsageDetails(context, ref),
         onLongPress: isToday ? () => _showActions(context, ref) : null,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
@@ -81,14 +86,26 @@ class SummaryTile extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium,
                         ),
-                        UsageCategoryLabel(category),
-                        if (summary.launchCount > 0)
-                          Text(
-                            context.l10n.summaryLaunchCount(
-                              summary.launchCount,
-                            ),
-                            style: theme.textTheme.bodySmall,
-                          ),
+                        const SizedBox(height: 2),
+                        // Launches sit beside the category and wrap under it
+                        // when the name column is too narrow.
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            CategoryPill(category, compact: true),
+                            if (summary.launchCount > 0)
+                              Text(
+                                context.l10n.summaryLaunchCount(
+                                  summary.launchCount,
+                                ),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -98,30 +115,43 @@ class SummaryTile extends ConsumerWidget {
                     children: [
                       Text(
                         context.l10n.compactDuration(summary.totalDuration),
-                        style: theme.textTheme.titleMedium?.copyWith(
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
+                          fontFeatures: tabular,
                         ),
                       ),
                       Text(
-                        context.l10n.percentageValue(
+                        context.l10n.summaryShareOfTotal(
                           percentage.toStringAsFixed(0),
                         ),
-                        style: theme.textTheme.bodySmall,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontFeatures: tabular,
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
-              if (trend?.hasData ?? false) ...[
-                const SizedBox(height: 10),
-                _UsageTrendBadges(trend: trend!),
-              ],
               const SizedBox(height: 12),
               LinearProgressIndicator(
                 value: summary.percentageOfTotal.clamp(0, 1),
-                minHeight: 7,
+                minHeight: 5,
                 borderRadius: BorderRadius.circular(8),
+                color: theme.colorScheme.primary,
+                backgroundColor: theme.colorScheme.onSurface.withValues(
+                  alpha: 0.08,
+                ),
               ),
+              if (trend?.hasData ?? false) ...[
+                const SizedBox(height: 12),
+                UsageComparisonPanel(
+                  trend: trend!,
+                  isToday: isToday,
+                  isGood: isGood,
+                ),
+              ],
             ],
           ),
         ),
@@ -260,102 +290,282 @@ class SummaryTile extends ConsumerWidget {
   }
 }
 
-class _UsageTrendBadges extends StatelessWidget {
-  const _UsageTrendBadges({required this.trend});
+/// One neutral surface with the previous day, 7-day and 30-day comparisons
+/// in equal columns. Only the arrows and values carry trend colour. When large
+/// text leaves a column too narrow for its label, the comparisons stack into
+/// rows instead of breaking words.
+class UsageComparisonPanel extends StatelessWidget {
+  const UsageComparisonPanel({
+    required this.trend,
+    required this.isToday,
+    required this.isGood,
+    super.key,
+  });
 
   final UsageTrend trend;
+  final bool isToday;
 
-  @override
-  Widget build(BuildContext context) {
-    final values = <({String period, UsageTrendChange change})>[
-      (period: context.l10n.usageTrendDayShort, change: trend.day),
-      (period: context.l10n.usageTrendWeekShort, change: trend.week),
-      (period: context.l10n.usageTrendMonthShort, change: trend.month),
-    ];
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (final entry in values)
-          if (entry.change.state != UsageTrendState.unavailable)
-            _UsageTrendBadge(period: entry.period, change: entry.change),
-      ],
-    );
-  }
-}
+  /// More use is the desired direction, so increases read green.
+  final bool isGood;
 
-class _UsageTrendBadge extends StatelessWidget {
-  const _UsageTrendBadge({required this.period, required this.change});
-
-  final String period;
-  final UsageTrendChange change;
+  /// Panel fill: a faint wash of the text colour over the card, so it stays
+  /// neutral in every theme and reads as part of the card, not a nested one.
+  static Color surfaceOf(ThemeData theme) => theme.colorScheme.onSurface
+      .withValues(alpha: theme.brightness == Brightness.light ? 0.045 : 0.06);
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final magnitude = change.displayMagnitude;
-    final isNew = change.state == UsageTrendState.newUsage;
-    final isFlat =
-        change.state == UsageTrendState.unchanged ||
-        (change.state == UsageTrendState.change && magnitude == 0);
-    final isIncrease = !isFlat && (isNew || change.percent! > 0);
-    // "New" has no baseline to be worse than, so it stays neutral.
-    final color = trendColor(
-      theme,
-      isFlat: isFlat || isNew,
-      isIncrease: isIncrease,
+    final lineColor = theme.colorScheme.onSurfaceVariant.withValues(
+      alpha: 0.28,
     );
-    final (String label, String semanticLabel) = isNew
-        ? ('$period ${l10n.usageTrendNew}', l10n.usageTrendNewLabel(period))
-        : isFlat
-        ? ('$period 0%', l10n.usageTrendUnchanged(period))
-        : !isIncrease
-        ? ('$period -$magnitude%', l10n.usageTrendDecrease(period, magnitude))
-        : change.exceedsDisplayCap
-        ? (
-            '$period +$magnitude%+',
-            l10n.usageTrendIncreaseAboveCap(period, magnitude),
+    final entries = [
+      (
+        isToday
+            ? l10n.usageComparePreviousDayToday
+            : l10n.usageComparePreviousDay,
+        trend.day,
+      ),
+      (l10n.usageCompareWeek, trend.week),
+      (l10n.usageCompareMonth, trend.month),
+    ];
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: surfaceOf(theme),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // ponytail: 84dp of scaled text is "Last 30 days" plus margin in
+          // English; a longer translation ellipsizes before it stacks.
+          final stacked =
+              constraints.maxWidth / 3 <
+              MediaQuery.textScalerOf(context).scale(84);
+          final cells = [
+            for (final (period, change) in entries)
+              _ComparisonCell(
+                period: period,
+                change: change,
+                isGood: isGood,
+                stacked: stacked,
+              ),
+          ];
+          if (stacked) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                children: [
+                  for (var i = 0; i < cells.length; i++) ...[
+                    if (i > 0) Divider(height: 1, color: lineColor),
+                    cells[i],
+                  ],
+                ],
+              ),
+            );
+          }
+          final divider = VerticalDivider(
+            width: 1,
+            thickness: 1,
+            indent: 6,
+            endIndent: 6,
+            color: lineColor,
+          );
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < cells.length; i++) ...[
+                    if (i > 0) divider,
+                    Expanded(child: cells[i]),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ComparisonCell extends StatelessWidget {
+  const _ComparisonCell({
+    required this.period,
+    required this.change,
+    required this.isGood,
+    required this.stacked,
+  });
+
+  final String period;
+  final UsageTrendChange change;
+  final bool isGood;
+  final bool stacked;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final magnitude = change.displayMagnitude;
+    final percent = change.percent ?? 0;
+    final isChange = change.state == UsageTrendState.change && magnitude != 0;
+    final isIncrease = isChange && percent > 0;
+    final color = isChange
+        ? trendColor(
+            theme,
+            isFlat: false,
+            isIncrease: isGood ? !isIncrease : isIncrease,
           )
-        : ('$period +$magnitude%', l10n.usageTrendIncrease(period, magnitude));
+        : muted;
+    // The screen reader hears the exact change even when the label is capped.
+    final exact = percent.abs().round();
+    final (String value, String semanticLabel) = switch (change.state) {
+      UsageTrendState.unavailable => ('—', l10n.usageTrendUnavailable(period)),
+      UsageTrendState.newUsage => ('—', l10n.usageTrendNewLabel(period)),
+      _ when !isChange => ('0%', l10n.usageTrendUnchanged(period)),
+      _ when isIncrease => (
+        change.exceedsDisplayCap
+            ? '>${UsageTrendChange.maxDisplayPercent}%'
+            : '$magnitude%',
+        l10n.usageTrendIncrease(period, exact),
+      ),
+      _ => ('$magnitude%', l10n.usageTrendDecrease(period, exact)),
+    };
+    // No baseline: a neutral dash with a caption, never a percentage.
+    final caption = switch (change.state) {
+      UsageTrendState.unavailable => l10n.usageTrendNoData,
+      UsageTrendState.newUsage => l10n.usageTrendNoUsage,
+      _ => null,
+    };
+    final scaler = MediaQuery.textScalerOf(context);
+    final valueStyle = theme.textTheme.titleSmall?.copyWith(
+      color: color,
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    final align = stacked ? TextAlign.end : TextAlign.center;
+
+    final label = Text(
+      period,
+      maxLines: stacked ? null : 1,
+      overflow: stacked ? null : TextOverflow.ellipsis,
+      textAlign: stacked ? TextAlign.start : TextAlign.center,
+      style: theme.textTheme.labelSmall?.copyWith(color: muted, fontSize: 11.5),
+    );
+    final captionStyle = theme.textTheme.labelSmall?.copyWith(
+      color: muted,
+      fontSize: 10.5,
+      fontWeight: FontWeight.w400,
+      height: 1.15,
+    );
+    // Columns put the caption under the dash; stacked rows keep it inline.
+    final Widget valueWidget = caption != null && stacked
+        ? Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: '$value  ', style: valueStyle),
+                TextSpan(text: caption, style: captionStyle),
+              ],
+            ),
+          )
+        : caption != null
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(value, style: valueStyle?.copyWith(height: 1)),
+              Text(caption, textAlign: align, style: captionStyle),
+            ],
+          )
+        : Row(
+            mainAxisSize: stacked ? MainAxisSize.min : MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (isChange) ...[
+                CustomPaint(
+                  size: Size.square(scaler.scale(10)),
+                  painter: _TrianglePainter(color: color, pointsUp: isIncrease),
+                ),
+                const SizedBox(width: 5),
+              ],
+              Flexible(
+                child: Text(
+                  value,
+                  maxLines: stacked ? null : 1,
+                  textAlign: align,
+                  style: valueStyle,
+                ),
+              ),
+            ],
+          );
 
     return Semantics(
       label: semanticLabel,
       excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: color.withValues(alpha: 0.28)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                isFlat || isNew
-                    ? Icons.remove
-                    : isIncrease
-                    ? Icons.trending_up
-                    : Icons.trending_down,
-                size: 14,
-                color: color,
+      child: stacked
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Expanded(child: label),
+                  const SizedBox(width: 12),
+                  Flexible(child: valueWidget),
+                ],
               ),
-              const SizedBox(width: 3),
-              Text(
-                label,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.w800,
-                ),
+            )
+          : Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  label,
+                  const SizedBox(height: 3),
+                  // Same slot height for every state, so a dash with a
+                  // caption never makes one panel taller than another.
+                  SizedBox(
+                    height: scaler.scale(30),
+                    child: Center(child: valueWidget),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
+}
+
+/// Filled trend triangle, pointing up for increases and down for decreases.
+class _TrianglePainter extends CustomPainter {
+  const _TrianglePainter({required this.color, required this.pointsUp});
+
+  final Color color;
+  final bool pointsUp;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height * 0.85, top = (size.height - h) / 2;
+    final path = pointsUp
+        ? (Path()
+            ..moveTo(w / 2, top)
+            ..lineTo(w, top + h)
+            ..lineTo(0, top + h))
+        : (Path()
+            ..moveTo(0, top)
+            ..lineTo(w, top)
+            ..lineTo(w / 2, top + h));
+    canvas.drawPath(
+      path..close(),
+      Paint()
+        ..color = color
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_TrianglePainter old) =>
+      old.color != color || old.pointsUp != pointsUp;
 }
 
 enum _SummaryAction { unblockNow, restrict, removeFromToday, exclude }

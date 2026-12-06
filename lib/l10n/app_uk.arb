@@ -349,7 +349,7 @@
       }
     }
   },
-  "summaryLaunchCount": "Запуски: {count}",
+  "summaryLaunchCount": "{count, plural, one{{count} запуск} few{{count} запуски} many{{count} запусків} other{{count} запуску}}",
   "@summaryLaunchCount": {
     "placeholders": {
       "count": {
@@ -357,9 +357,6 @@
       }
     }
   },
-  "usageTrendDayShort": "Д",
-  "usageTrendWeekShort": "Т",
-  "usageTrendMonthShort": "М",
   "usageTrendIncrease": "{period}: використання зросло на {percentage}%",
   "@usageTrendIncrease": {
     "placeholders": {
@@ -392,21 +389,32 @@
   },
   "usageTrendNew": "Нове",
   "usageTrendNewLabel": "{period}: нове використання, немає попередніх даних для порівняння",
-  "@usageTrendNewLabel": {
+  "usageTrendNoUsage": "Без використання",
+  "usageTrendNoData": "Немає даних",
+  "usageTrendUnavailable": "{period}: недостатньо історії для порівняння",
+  "@usageTrendUnavailable": {
     "placeholders": {
       "period": {
         "type": "String"
       }
     }
   },
-  "usageTrendIncreaseAboveCap": "{period}: використання зросло більш ніж на {percentage}%",
-  "@usageTrendIncreaseAboveCap": {
+  "usageComparePreviousDayToday": "Учора",
+  "usageComparePreviousDay": "Попередній день",
+  "usageCompareWeek": "Останні 7 днів",
+  "usageCompareMonth": "Останні 30 днів",
+  "summaryShareOfTotal": "{percentage}% від загального",
+  "@summaryShareOfTotal": {
+    "placeholders": {
+      "percentage": {
+        "type": "String"
+      }
+    }
+  },
+  "@usageTrendNewLabel": {
     "placeholders": {
       "period": {
         "type": "String"
-      },
-      "percentage": {
-        "type": "int"
       }
     }
   },
