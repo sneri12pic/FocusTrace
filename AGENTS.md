@@ -157,6 +157,11 @@ No large opportunistic refactors during focused feature work.
 
 ### UI changes across themes
 
+Read `docs/design/DESIGN_SYSTEM.md` before any UI change, especially a small
+one requested without a mockup. It records the themes and colour roles,
+typography, spacing, radii, component specs and accessibility rules the app
+already uses. Update it in the same change when a design rule changes.
+
 Treat a screen change as applying to every supported appearance. Locate the
 theme registry on the target branch and identify its selectable themes before
 editing. Reuse shared widgets, typography, and semantic color pairs from the
