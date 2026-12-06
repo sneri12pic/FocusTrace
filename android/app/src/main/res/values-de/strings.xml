@@ -38,4 +38,14 @@
         <item quantity="one">%1$d Min. drüber</item>
         <item quantity="other">%1$d Min. drüber</item>
     </plurals>
+    <string name="awareness_left">Noch %1$s</string>
+    <string name="awareness_over">%1$s drüber</string>
+    <string name="awareness_under_a_minute_left">Weniger als 1 Min. übrig</string>
+    <string name="awareness_reached">Wunschzeit erreicht</string>
+    <string name="awareness_under_a_minute_over">Weniger als 1 Min. drüber</string>
+    <string name="awareness_minutes">%1$d Min.</string>
+    <string name="awareness_hours">%1$d Std.</string>
+    <string name="awareness_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="awareness_used">%1$d von %2$d Min. genutzt</string>
+    <string name="awareness_leave_now">Jetzt verlassen</string>
 </resources>

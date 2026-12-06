@@ -44,4 +44,14 @@
         <item quantity="many">Понад час на %1$d хв</item>
         <item quantity="other">Понад час на %1$d хв</item>
     </plurals>
+    <string name="awareness_left">Залишилося %1$s</string>
+    <string name="awareness_over">%1$s понад</string>
+    <string name="awareness_under_a_minute_left">Залишилося менше 1 хв</string>
+    <string name="awareness_reached">Бажаний час досягнуто</string>
+    <string name="awareness_under_a_minute_over">Менше 1 хв понад</string>
+    <string name="awareness_minutes">%1$d хв</string>
+    <string name="awareness_hours">%1$d год</string>
+    <string name="awareness_hours_minutes">%1$d год %2$d хв</string>
+    <string name="awareness_used">Використано %1$d з %2$d хв</string>
+    <string name="awareness_leave_now">Вийти зараз</string>
 </resources>

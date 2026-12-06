@@ -118,6 +118,74 @@ class RestrictionRulesTest {
     }
 
     @Test
+    fun awarenessShowsOnlyOnOpeningAppInZoneWithPerAppCooldown() {
+        val schedule = NudgeSchedule()
+        val cooldown = RestrictionRules.AWARENESS_COOLDOWN_MS
+        // Opened in amber: border and awareness.
+        assertTrue(schedule.isDue("a", PreferredNudge("a", 4), 0L))
+        assertTrue(schedule.awareness)
+        // Activity changes inside the app keep it in front: nothing new.
+        assertFalse(schedule.isDue("a", PreferredNudge("a", 4), 1_000L))
+        assertFalse(schedule.awareness)
+        // Crossing into red while staying: border only.
+        assertTrue(schedule.isDue("a", PreferredNudge("a", 1), 2_000L))
+        assertFalse(schedule.awareness)
+        // Back within the cooldown: border only.
+        schedule.isDue("launcher", null, 3_000L)
+        assertTrue(schedule.isDue("a", PreferredNudge("a", 1), 4_000L))
+        assertFalse(schedule.awareness)
+        // Another app has its own cooldown.
+        assertTrue(schedule.isDue("b", PreferredNudge("b", -3), 5_000L))
+        assertTrue(schedule.awareness)
+        // Back after the cooldown: awareness again.
+        schedule.isDue("launcher", null, cooldown - 1)
+        assertTrue(schedule.isDue("a", PreferredNudge("a", 0), cooldown))
+        assertTrue(schedule.awareness)
+    }
+
+    @Test
+    fun awarenessNeverShowsForBelowZoneOpeningOrLaterCrossing() {
+        val schedule = NudgeSchedule()
+        // Opened below amber, then crosses into it while open.
+        assertFalse(schedule.isDue("a", null, 0L))
+        assertTrue(schedule.isDue("a", PreferredNudge("a", 5), 60_000L))
+        assertFalse(schedule.awareness)
+        // Screen off (null foreground) and back on is not an entry.
+        assertFalse(schedule.isDue(null, null, 61_000L))
+        assertFalse(schedule.isDue("a", PreferredNudge("a", 5), 62_000L))
+        assertFalse(schedule.awareness)
+    }
+
+    @Test
+    fun awarenessTimeRoundsHonestlyAtEveryBoundary() {
+        val limit = PreferredLimit(30, setOf("a", "b"))
+        fun at(seconds: Long) = AwarenessTime.of(limit, mapOf("a" to seconds))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Left, 4, 26, 30), at(26 * 60L))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Left, 4, 26, 30), at(26 * 60L + 30))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Left, 1, 29, 30), at(29 * 60L))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.UnderAMinuteLeft, 0, 29, 30), at(29 * 60L + 1))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.UnderAMinuteLeft, 0, 29, 30), at(30 * 60L - 1))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Reached, 0, 30, 30), at(30 * 60L))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.UnderAMinuteOver, 0, 30, 30), at(30 * 60L + 1))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.UnderAMinuteOver, 0, 30, 30), at(31 * 60L - 1))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Over, 1, 31, 30), at(31 * 60L))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Over, 4, 34, 30), at(34 * 60L + 59))
+        assertEquals(AwarenessTime(AwarenessTime.Kind.Over, 75, 105, 30), at(105 * 60L))
+        // A category limit counts every app in it.
+        assertEquals(26, AwarenessTime.of(limit, mapOf("a" to 600L, "b" to 960L)).usedMinutes)
+    }
+
+    @Test
+    fun awarenessUsesTheTightestPreferredLimit() {
+        val configuration = RestrictionConfiguration(
+            preferredLimits = listOf(PreferredLimit(60, setOf("a", "b")), PreferredLimit(30, setOf("a"))),
+        )
+        assertEquals(30, configuration.tightestPreferredLimit("a", mapOf("a" to 600L))!!.limitMinutes)
+        assertEquals(60, configuration.tightestPreferredLimit("a", mapOf("a" to 600L, "b" to 2700L))!!.limitMinutes)
+        assertNull(configuration.tightestPreferredLimit("c", emptyMap()))
+    }
+
+    @Test
     fun crossingMidnightScheduleBlocksInsideWindow() {
         val rule = RestrictionRule(
             appKey = "app",

@@ -99,14 +99,31 @@ internal class NudgeSchedule {
     private var frontApp: String? = null
     private var frontZoneRed: Boolean? = null
     private var shownAtMs = 0L
+    private var entered = false
+    private val awarenessShownAtMs = mutableMapOf<String, Long>()
+
+    /**
+     * Set by [isDue]: the due nudge comes from opening the app, not from a
+     * live crossing or the red repeat, and the app's
+     * [RestrictionRules.AWARENESS_COOLDOWN_MS] has passed. Such a nudge also
+     * shows the central awareness content.
+     */
+    var awareness = false
+        private set
 
     fun isDue(foregroundApp: String?, nudge: PreferredNudge?, nowMs: Long): Boolean {
+        awareness = false
         val app = foregroundApp?.takeUnless { it in RestrictionRules.NUDGE_IGNORED_FOREGROUND }
         if (app != null && app != frontApp) {
             // A return: forgetting the zone makes it show again.
             frontApp = app
             frontZoneRed = null
+            entered = true
         }
+        // Only the first decision after an entry is the entry; an app that
+        // crosses into a zone later while staying open gets the border only.
+        val entry = entered && app != null
+        if (app != null) entered = false
         if (nudge == null || nudge.appKey != frontApp) {
             if (nudge == null && app != null) frontZoneRed = null
             return false
@@ -116,7 +133,38 @@ internal class NudgeSchedule {
         frontZoneRed = nudge.red
         if (!crossed && !repeat) return false
         shownAtMs = nowMs
+        val lastAwarenessMs = awarenessShownAtMs[nudge.appKey]
+        if (entry && (lastAwarenessMs == null ||
+                nowMs - lastAwarenessMs >= RestrictionRules.AWARENESS_COOLDOWN_MS)
+        ) {
+            awarenessShownAtMs[nudge.appKey] = nowMs
+            awareness = true
+        }
         return true
+    }
+}
+
+/**
+ * The awareness overlay's time line. Minutes left round up and minutes over
+ * round down, with used minutes rounded down, so "4 min left" always pairs
+ * with "26 of 30" and nothing ever reads "0 min" or a negative time.
+ */
+data class AwarenessTime(val kind: Kind, val minutes: Long, val usedMinutes: Long, val limitMinutes: Int) {
+    enum class Kind { Left, UnderAMinuteLeft, Reached, UnderAMinuteOver, Over }
+
+    companion object {
+        fun of(limit: PreferredLimit, usageByAppKey: Map<String, Long>): AwarenessTime {
+            val used = limit.usedSeconds(usageByAppKey)
+            val left = limit.limitMinutes * 60L - used
+            val (kind, minutes) = when {
+                left >= 60 -> Kind.Left to (left + 59) / 60
+                left > 0 -> Kind.UnderAMinuteLeft to 0L
+                left == 0L -> Kind.Reached to 0L
+                left > -60 -> Kind.UnderAMinuteOver to 0L
+                else -> Kind.Over to -left / 60
+            }
+            return AwarenessTime(kind, minutes, used / 60, limit.limitMinutes)
+        }
     }
 }
 
@@ -160,13 +208,17 @@ data class RestrictionConfiguration(
      * time left; null while more than [RestrictionRules.NUDGE_AMBER_MINUTES] remain.
      */
     fun preferredNudge(appKey: String, usageByAppKey: Map<String, Long>): PreferredNudge? {
-        val secondsLeft = preferredLimits
-            .filter { appKey in it.appKeys }
-            .minOfOrNull { it.secondsLeft(usageByAppKey) } ?: return null
+        val secondsLeft = tightestPreferredLimit(appKey, usageByAppKey)
+            ?.secondsLeft(usageByAppKey) ?: return null
         if (secondsLeft > RestrictionRules.NUDGE_AMBER_MINUTES * 60L) return null
         val minutesLeft = if (secondsLeft > 0) (secondsLeft + 59) / 60 else secondsLeft / 60
         return PreferredNudge(appKey, minutesLeft.toInt())
     }
+
+    fun tightestPreferredLimit(appKey: String, usageByAppKey: Map<String, Long>): PreferredLimit? =
+        preferredLimits
+            .filter { appKey in it.appKeys }
+            .minByOrNull { it.secondsLeft(usageByAppKey) }
 
     fun blockingRoutine(
         appKey: String,
@@ -245,6 +297,9 @@ object RestrictionRules {
     /** Red from this many minutes left, and once over the limit. */
     const val NUDGE_RED_MINUTES = 1
     const val NUDGE_RED_REPEAT_MS = 10 * 60 * 1000L
+
+    /** The central awareness content shows at most once per app in this time. */
+    const val AWARENESS_COOLDOWN_MS = 30_000L
 
     /** Never counted as a different app in front, so they cannot fake a return. */
     val NUDGE_IGNORED_FOREGROUND = setOf("com.android.systemui")
