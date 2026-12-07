@@ -1974,4 +1974,125 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Solo totales';
+
+  @override
+  String get breakTitle => 'Tómate un respiro';
+
+  @override
+  String breakContinuousUse(String duration) {
+    return 'Llevas $duration con el móvil sin parar.';
+  }
+
+  @override
+  String breakMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String breakHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get breakLengthLabel => 'Duración del descanso';
+
+  @override
+  String get breakStart => 'Empezar mi descanso';
+
+  @override
+  String get breakLater => 'Quizás más tarde';
+
+  @override
+  String get breakRunningTitle => 'Disfruta de tu respiro';
+
+  @override
+  String get breakRunningBody =>
+      'Puedes bloquear el móvil. El temporizador sigue.';
+
+  @override
+  String breakTimeLeft(String time) {
+    return 'Quedan $time';
+  }
+
+  @override
+  String get breakEndEarly => 'Terminar descanso';
+
+  @override
+  String get breakDoneTitle => 'Bienvenido de nuevo';
+
+  @override
+  String breakDoneAway(int minutes) {
+    return 'Tu pantalla estuvo apagada $minutes min de tu descanso.';
+  }
+
+  @override
+  String breakDoneTimer(int minutes) {
+    return 'Tu temporizador de $minutes minutos ha terminado.';
+  }
+
+  @override
+  String get breakDone => 'Hecho';
+
+  @override
+  String get breakSkipNote =>
+      'Mantén pulsado un botón 3 segundos para saltar o terminar un descanso.';
+
+  @override
+  String get settingsBreakSection => 'Tómate un descanso';
+
+  @override
+  String get settingsBreakEnable => 'Activar recordatorios de descanso';
+
+  @override
+  String get settingsBreakEnableSubtitle =>
+      'Una sugerencia amable tras un largo rato de uso continuo del móvil.';
+
+  @override
+  String get settingsBreakRemindAfter => 'Recordarme después de';
+
+  @override
+  String get settingsBreakDuration => 'Duración preferida del descanso';
+
+  @override
+  String get settingsBreakNotify => 'Avisos al terminar el descanso';
+
+  @override
+  String get settingsBreakNotifySubtitle =>
+      'Una notificación discreta cuando termina el temporizador.';
+
+  @override
+  String get settingsBreakNote =>
+      'Los descansos son solo sugerencias. Siempre puedes saltarlos o terminarlos antes, y un descanso nunca bloquea ninguna app.';
+
+  @override
+  String get settingsBreakNeedsAccess =>
+      'Requiere acceso al uso y permiso para mostrarse sobre otras apps.';
+
+  @override
+  String get breakHoldHint => 'Mantén pulsado 3 segundos';
+
+  @override
+  String get breakLaterUsed =>
+      'Ya has aplazado un descanso. Incluso 2 minutos ayudan.';
+
+  @override
+  String get settingsBreakOffTitle => '¿Desactivar los descansos?';
+
+  @override
+  String get settingsBreakOffBody =>
+      'Dejarás de recibir sugerencias, y el descanso en curso termina ahora.';
+
+  @override
+  String get settingsBreakOffConfirm => 'Desactivar';
+
+  @override
+  String get breakTimeRemaining => 'Tiempo restante';
+
+  @override
+  String breakOfMinutes(int minutes) {
+    return 'de $minutes min';
+  }
+
+  @override
+  String get breakComplete => 'Descanso completado';
 }

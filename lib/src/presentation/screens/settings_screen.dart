@@ -12,6 +12,7 @@ import '../view_models/settings_view_model.dart';
 import '../widgets/interactions_card.dart';
 import '../widgets/preferred_limits_editor.dart';
 import '../widgets/sync_account_card.dart';
+import '../widgets/take_a_break_settings.dart';
 import 'health_connect_screen.dart';
 import 'reports_screen.dart';
 
@@ -100,6 +101,11 @@ class SettingsScreen extends ConsumerWidget {
           _sectionHeader(context, l10n.settingsInteractionsSection),
           const InteractionsCard(),
           const SizedBox(height: 24),
+          if (ref.watch(platformCapabilitiesProvider).overlayPermission) ...[
+            _sectionHeader(context, l10n.settingsBreakSection),
+            const TakeABreakSettingsCard(),
+            const SizedBox(height: 24),
+          ],
           _sectionHeader(context, l10n.settingsActivityDataSection),
           Card(
             elevation: 0,

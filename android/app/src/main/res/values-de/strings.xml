@@ -48,4 +48,10 @@
     <string name="awareness_hours_minutes">%1$d Std. %2$d Min.</string>
     <string name="awareness_used">%1$d von %2$d Min. genutzt</string>
     <string name="awareness_leave_now">Jetzt verlassen</string>
+    <string name="break_channel_name">Pause machen</string>
+    <string name="break_running_channel_name">Laufende Pause</string>
+    <string name="break_running_title">Genieß deine Pause</string>
+    <string name="break_running_body">Tippe, um zu deiner Pause zurückzukehren.</string>
+    <string name="break_complete_title">Deine Pause ist vorbei</string>
+    <string name="break_complete_body">Dein Pausen-Timer ist abgelaufen. Willkommen zurück.</string>
 </resources>

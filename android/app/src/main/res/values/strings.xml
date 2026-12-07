@@ -48,4 +48,10 @@
     <string name="awareness_hours_minutes">%1$d h %2$d min</string>
     <string name="awareness_used">%1$d of %2$d min used</string>
     <string name="awareness_leave_now">Leave now</string>
+    <string name="break_channel_name">Take a break</string>
+    <string name="break_running_channel_name">Break in progress</string>
+    <string name="break_running_title">Enjoy your breather</string>
+    <string name="break_running_body">Tap to return to your break.</string>
+    <string name="break_complete_title">Break time is up</string>
+    <string name="break_complete_body">Your break timer has finished. Welcome back.</string>
 </resources>

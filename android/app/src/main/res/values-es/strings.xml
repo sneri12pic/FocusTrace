@@ -48,4 +48,10 @@
     <string name="awareness_hours_minutes">%1$d h %2$d min</string>
     <string name="awareness_used">%1$d de %2$d min usados</string>
     <string name="awareness_leave_now">Salir ahora</string>
+    <string name="break_channel_name">Tómate un descanso</string>
+    <string name="break_running_channel_name">Descanso en curso</string>
+    <string name="break_running_title">Disfruta de tu respiro</string>
+    <string name="break_running_body">Toca para volver a tu descanso.</string>
+    <string name="break_complete_title">Tu descanso ha terminado</string>
+    <string name="break_complete_body">El temporizador de tu descanso ha terminado. Bienvenido de nuevo.</string>
 </resources>

@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -54,6 +55,10 @@ class BlockerService : Service() {
     private var dayKey: String = ""
     private val warnedDailyLimitKeys = mutableSetOf<String>()
     private val usageState = UsageStats.IncrementalState()
+    private var breakSession: ContinuousSession? = null
+    private var breakSessionSavedAtMs = 0L
+    private var breakReturnedAtMs = 0L
+    private var breakProgressPostedAtMs = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -63,7 +68,7 @@ class BlockerService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         configuration = loadConfiguration()
-        if (configuration.isEmpty) {
+        if (!shouldRun(this, configuration)) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -79,6 +84,7 @@ class BlockerService : Service() {
         usageState.invalidate()
         removeOverlay()
         removeNudge()
+        breakSession?.let { TakeABreak.saveSession(this, it) }
         super.onDestroy()
     }
 
@@ -99,6 +105,7 @@ class BlockerService : Service() {
             if (nudgeSchedule.isDue(nudgeForeground, nudge, System.currentTimeMillis())) {
                 showNudge(nudge!!, pendingAwarenessTime.takeIf { nudgeSchedule.awareness })
             }
+            takeABreakTick()
         } finally {
             performance?.finish(queryMetrics)
         }
@@ -109,7 +116,7 @@ class BlockerService : Service() {
         queryMetrics: UsageStats.QueryMetrics?,
     ) {
         val latestConfiguration = loadConfiguration()
-        if (latestConfiguration.isEmpty) {
+        if (!shouldRun(this, latestConfiguration)) {
             usageState.invalidate()
             stopSelf()
             return
@@ -227,6 +234,154 @@ class BlockerService : Service() {
                     queryMetrics?.latestForegroundEventMs,
                 ),
             )
+        }
+    }
+
+    /**
+     * Take a break, after blocking and preferred usage have had their turn
+     * this tick. Lowest priority: anything they show, or are about to show,
+     * defers it, and it is re-checked from scratch on the next tick.
+     */
+    private fun takeABreakTick() {
+        val now = System.currentTimeMillis()
+        val settings = TakeABreak.settings(this)
+        val screenOn = (getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isInteractive &&
+            !(getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager).isKeyguardLocked
+        if (screenOn) TakeABreak.markScreenOn(this, now) else TakeABreak.markScreenOff(this, now)
+        if (TakeABreak.takeCompletion(this, now)) {
+            cancelBreakProgress()
+            playBreakEndHaptic()
+            if (settings.notifyOnComplete && !BreakActivity.isVisible) showBreakCompleteNotification(now)
+        }
+        if (TakeABreak.timerRunning(this, now)) showBreakProgress(now) else cancelBreakProgress()
+        if (!settings.enabled) {
+            breakSession = null
+            return
+        }
+        val session = breakSession ?: TakeABreak.loadSession(this).also { breakSession = it }
+        if (TakeABreak.sessionResetRequested) {
+            TakeABreak.sessionResetRequested = false
+            session.activeMs = 0L
+            session.lastOnMs = now
+        }
+        val activeBefore = session.activeMs
+        session.onTick(now, screenOn)
+        if (session.activeMs < activeBefore) TakeABreak.onSessionReset(this)
+        if (now - breakSessionSavedAtMs >= BREAK_SESSION_SAVE_MS) {
+            breakSessionSavedAtMs = now
+            TakeABreak.saveSession(this, session)
+        }
+        val due = session.activeMs >= settings.thresholdMinutes * 60_000L
+        // 5 minutes away answers an unanswered suggestion too.
+        if (!due && TakeABreak.isPending(this)) TakeABreak.clearPending(this)
+        if (screenOn && (TakeABreak.timerRunning(this, now) || TakeABreak.isPending(this))) {
+            returnToBreak(now)
+            return
+        }
+        if (!screenOn || !due) return
+        if (now < TakeABreak.snoozedUntil(this) || TakeABreak.isBreakRunning(this)) return
+        // An app in its amber or red zone keeps pendingNudge set for as long as
+        // it stays open; only a nudge actually on screen defers the break.
+        if (overlayView != null || lastBlockedAppKey != null || nudgeView != null) return
+        val foreground = nudgeForeground
+        if (foreground == packageName || !FocusTracePermissions.hasOverlayPermission(this)) return
+        val audioMode = (getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager).mode
+        if (TakeABreak.isCriticalMoment(foreground, audioMode)) return
+        TakeABreak.markSuggested(this, session.activeMs, now)
+        BreakActivity.start(this)
+    }
+
+    /**
+     * An app opened while the break timer runs, or while a suggestion waits
+     * for an answer, brings the break screen back on top. Nothing is blocked: End break is one tap away. The home screen
+     * and critical moments are left alone.
+     */
+    private fun returnToBreak(now: Long) {
+        val foreground = nudgeForeground ?: return
+        if (BreakActivity.isVisible || foreground == packageName || foreground == homePackage()) return
+        if (overlayView != null || lastBlockedAppKey != null || nudgeView != null) return
+        if (now - breakReturnedAtMs < BREAK_RETURN_RETRY_MS) return
+        val audioMode = (getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager).mode
+        if (TakeABreak.isCriticalMoment(foreground, audioMode)) return
+        breakReturnedAtMs = now
+        BreakActivity.start(this)
+    }
+
+    private fun homePackage(): String? = packageManager.resolveActivity(
+        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
+        PackageManager.MATCH_DEFAULT_ONLY,
+    )?.activityInfo?.packageName
+
+    /**
+     * The running break in the notification shade: a countdown that ticks by
+     * itself and a progress bar in the theme's main colour, refreshed every
+     * few seconds (Android rate-limits faster updates).
+     */
+    private fun showBreakProgress(now: Long) {
+        if (now - breakProgressPostedAtMs < BREAK_PROGRESS_REFRESH_MS) return
+        val (start, end) = TakeABreak.breakWindow(this) ?: return
+        breakProgressPostedAtMs = now
+        val total = ((end - start) / 1000).toInt()
+        val done = ((now - start) / 1000).toInt().coerceIn(0, total)
+        val builder = notificationBuilder(BREAK_RUNNING_CHANNEL_ID)
+            .setContentTitle(FocusTraceLocale.getString(this, R.string.break_running_title))
+            .setContentText(FocusTraceLocale.getString(this, R.string.break_running_body))
+            .setContentIntent(BreakActivity.notificationIntent(this))
+            .setSmallIcon(R.drawable.ic_launcher)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setWhen(end)
+            .setShowWhen(true)
+            .setUsesChronometer(true)
+            .setCategory(Notification.CATEGORY_PROGRESS)
+            .setGroup(BREAK_RUNNING_CHANNEL_ID) // its own group: never folded with the service one
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) builder.setChronometerCountDown(true)
+        val color = TakeABreak.breakColor(this)
+        color?.let(builder::setColor)
+        if (color != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val views = android.widget.RemoteViews(packageName, R.layout.notification_break_progress).apply {
+                setTextViewText(R.id.break_title, FocusTraceLocale.getString(this@BlockerService, R.string.break_running_title))
+                setTextViewText(R.id.break_body, FocusTraceLocale.getString(this@BlockerService, R.string.break_running_body))
+                setProgressBar(R.id.break_progress, total, done, false)
+                val tint = android.content.res.ColorStateList.valueOf(color)
+                setColorStateList(R.id.break_progress, "setProgressTintList", tint)
+                setColorStateList(
+                    R.id.break_progress,
+                    "setProgressBackgroundTintList",
+                    tint.withAlpha(0x40),
+                )
+            }
+            builder.setStyle(Notification.DecoratedCustomViewStyle())
+                .setCustomContentView(views)
+                .setCustomBigContentView(views)
+        } else {
+            builder.setProgress(total, done, false) // the stock bar, in the system's colour
+        }
+        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+            .notify(BreakActivity.BREAK_RUNNING_NOTIFICATION_ID, builder.build())
+    }
+
+    private fun cancelBreakProgress() {
+        if (breakProgressPostedAtMs == 0L) return
+        breakProgressPostedAtMs = 0L
+        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+            .cancel(BreakActivity.BREAK_RUNNING_NOTIFICATION_ID)
+    }
+
+    private fun showBreakCompleteNotification(now: Long) {
+        val notification = notificationBuilder(BREAK_CHANNEL_ID)
+            .setContentTitle(FocusTraceLocale.getString(this, R.string.break_complete_title))
+            .setContentText(FocusTraceLocale.getString(this, R.string.break_complete_body))
+            .setContentIntent(BreakActivity.notificationIntent(this))
+            .setSmallIcon(R.drawable.ic_launcher)
+            .setWhen(now)
+            .setAutoCancel(true)
+            .build()
+        try {
+            (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+                .notify(BreakActivity.BREAK_NOTIFICATION_ID, notification)
+        } catch (_: SecurityException) {
+            // Notifications denied: the break screen still says it is over.
         }
     }
 
@@ -848,6 +1003,27 @@ class BlockerService : Service() {
                 NotificationManager.IMPORTANCE_DEFAULT,
             )
         )
+        notificationManager.deleteNotificationChannel(OLD_BREAK_CHANNEL_ID)
+        notificationManager.createNotificationChannel(
+            NotificationChannel(
+                BREAK_CHANNEL_ID,
+                FocusTraceLocale.getString(this, R.string.break_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply { enableVibration(false) }
+        )
+        notificationManager.createNotificationChannel(
+            NotificationChannel(
+                BREAK_RUNNING_CHANNEL_ID,
+                FocusTraceLocale.getString(this, R.string.break_running_channel_name),
+                // Default, not low: low folds it into the silent section with
+                // the service notification, where the bar is hidden.
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                setShowBadge(false)
+                setSound(null, null)
+                enableVibration(false)
+            }
+        )
     }
 
     private fun reasonFor(reason: BlockReason): String {
@@ -894,8 +1070,40 @@ class BlockerService : Service() {
         return "${calendar.get(Calendar.YEAR)}-${calendar.get(Calendar.DAY_OF_YEAR)}"
     }
 
-    private companion object {
-        const val POLL_INTERVAL_MS = 1000L
+    companion object {
+        /** Restrictions, preferred limits or Take a break need the service. */
+        fun shouldRun(context: Context, configuration: RestrictionConfiguration): Boolean =
+            !configuration.isEmpty || TakeABreak.settings(context).enabled
+
+        /** Starts or stops the service to match what is configured now. */
+        fun sync(context: Context) {
+            val json = context.getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(RestrictionRules.PREFS_RULES_KEY, null)
+            val intent = Intent(context, BlockerService::class.java)
+            if (shouldRun(context, RestrictionRules.parseConfiguration(json)) &&
+                FocusTracePermissions.hasOverlayPermission(context) &&
+                FocusTracePermissions.hasUsageAccess(context)
+            ) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
+            } else {
+                context.stopService(intent)
+            }
+        }
+
+        private const val POLL_INTERVAL_MS = 1000L
+        private const val BREAK_SESSION_SAVE_MS = 60_000L
+        private const val BREAK_RETURN_RETRY_MS = 3_000L
+        private const val BREAK_PROGRESS_REFRESH_MS = 5_000L
+        private const val BREAK_RUNNING_CHANNEL_ID = "focustrace_break_progress"
+        private const val OLD_BREAK_CHANNEL_ID = "focustrace_take_a_break"
+        // The end buzz is played directly (respecting Vibration in Settings),
+        // so this channel stays silent of vibration; renamed from the first
+        // dev builds' channel, which vibrated on its own.
+        private const val BREAK_CHANNEL_ID = "focustrace_break_done"
         const val WARNING_LEAD_SECONDS = 5 * 60L
         const val SERVICE_CHANNEL_ID = "focustrace_restriction_service"
         const val WARNING_CHANNEL_ID = "focustrace_restriction_warnings"

@@ -1146,5 +1146,90 @@
   "stpUpcoming": "これから",
   "stpSelectDay": "日をタップするとタイムラインを表示します。",
   "stpApps": "このブロックのアプリ",
-  "stpTotalsOnlyShort": "合計のみ"
+  "stpTotalsOnlyShort": "合計のみ",
+  "breakTitle": "ひと息つこう",
+  "breakContinuousUse": "休みなく{duration}スマホを使っています。",
+  "@breakContinuousUse": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "{minutes}分",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHoursMinutes": "{hours}時間{minutes}分",
+  "@breakHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakLengthLabel": "休憩の長さ",
+  "breakStart": "休憩を始める",
+  "breakLater": "あとで",
+  "breakRunningTitle": "ゆっくり休んでね",
+  "breakRunningBody": "画面をロックしても大丈夫。タイマーは続きます。",
+  "breakTimeLeft": "残り{time}",
+  "@breakTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakEndEarly": "休憩を終える",
+  "breakDoneTitle": "おかえりなさい",
+  "breakDoneAway": "休憩中、画面は{minutes}分オフでした。",
+  "@breakDoneAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDoneTimer": "{minutes}分のタイマーが終わりました。",
+  "@breakDoneTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDone": "完了",
+  "breakSkipNote": "ボタンを3秒長押しすると、休憩をスキップまたは終了できます。",
+  "settingsBreakSection": "ひと休み",
+  "settingsBreakEnable": "休憩リマインダーを有効にする",
+  "settingsBreakEnableSubtitle": "スマホを長く連続して使ったときに、そっと提案します。",
+  "settingsBreakRemindAfter": "通知までの時間",
+  "settingsBreakDuration": "休憩の長さの設定",
+  "settingsBreakNotify": "休憩終了の通知",
+  "settingsBreakNotifySubtitle": "休憩タイマーが終わったときに静かに通知します。",
+  "settingsBreakNote": "休憩はただの提案です。いつでもスキップや早めの終了ができ、アプリをブロックすることはありません。",
+  "settingsBreakNeedsAccess": "使用状況へのアクセスと、他のアプリの上に表示する権限が必要です。",
+  "breakHoldHint": "3秒間長押し",
+  "breakLaterUsed": "休憩はすでに一度先延ばししました。2分だけでも効果があります。",
+  "settingsBreakOffTitle": "休憩をオフにしますか？",
+  "settingsBreakOffBody": "休憩の提案が止まり、進行中の休憩はすぐに終了します。",
+  "settingsBreakOffConfirm": "オフにする",
+  "breakTimeRemaining": "残り時間",
+  "breakOfMinutes": "{minutes}分中",
+  "@breakOfMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakComplete": "休憩完了"
 }

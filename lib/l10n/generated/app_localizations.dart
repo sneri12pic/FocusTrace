@@ -3356,6 +3356,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Totals only'**
   String get stpTotalsOnlyShort;
+
+  /// No description provided for @breakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a breather'**
+  String get breakTitle;
+
+  /// No description provided for @breakContinuousUse.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve been on your phone for {duration} without a pause.'**
+  String breakContinuousUse(String duration);
+
+  /// No description provided for @breakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String breakMinutes(int minutes);
+
+  /// No description provided for @breakHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String breakHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @breakLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Break length'**
+  String get breakLengthLabel;
+
+  /// No description provided for @breakStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my break'**
+  String get breakStart;
+
+  /// No description provided for @breakLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get breakLater;
+
+  /// No description provided for @breakRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your breather'**
+  String get breakRunningTitle;
+
+  /// No description provided for @breakRunningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock your phone if you like. The timer keeps going.'**
+  String get breakRunningBody;
+
+  /// No description provided for @breakTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String breakTimeLeft(String time);
+
+  /// No description provided for @breakEndEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'End break'**
+  String get breakEndEarly;
+
+  /// No description provided for @breakDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get breakDoneTitle;
+
+  /// No description provided for @breakDoneAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Your screen was off for {minutes} min of your break.'**
+  String breakDoneAway(int minutes);
+
+  /// No description provided for @breakDoneTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {minutes}-minute timer has finished.'**
+  String breakDoneTimer(int minutes);
+
+  /// No description provided for @breakDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get breakDone;
+
+  /// No description provided for @breakSkipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a button for 3 seconds to skip or end a break.'**
+  String get breakSkipNote;
+
+  /// No description provided for @settingsBreakSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break'**
+  String get settingsBreakSection;
+
+  /// No description provided for @settingsBreakEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable break reminders'**
+  String get settingsBreakEnable;
+
+  /// No description provided for @settingsBreakEnableSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle suggestion after a long stretch of continuous phone use.'**
+  String get settingsBreakEnableSubtitle;
+
+  /// No description provided for @settingsBreakRemindAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me after'**
+  String get settingsBreakRemindAfter;
+
+  /// No description provided for @settingsBreakDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred break duration'**
+  String get settingsBreakDuration;
+
+  /// No description provided for @settingsBreakNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Break completion notifications'**
+  String get settingsBreakNotify;
+
+  /// No description provided for @settingsBreakNotifySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet notification when your break timer ends.'**
+  String get settingsBreakNotifySubtitle;
+
+  /// No description provided for @settingsBreakNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaks are only suggestions. You can always skip a break or end it early, and a break never blocks any app.'**
+  String get settingsBreakNote;
+
+  /// No description provided for @settingsBreakNeedsAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs usage access and permission to display over other apps.'**
+  String get settingsBreakNeedsAccess;
+
+  /// No description provided for @breakHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold for 3 seconds'**
+  String get breakHoldHint;
+
+  /// No description provided for @breakLaterUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve put off one break already. Even 2 minutes helps.'**
+  String get breakLaterUsed;
+
+  /// No description provided for @settingsBreakOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off breaks?'**
+  String get settingsBreakOffTitle;
+
+  /// No description provided for @settingsBreakOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Break suggestions stop, and a break that\'s running ends now.'**
+  String get settingsBreakOffBody;
+
+  /// No description provided for @settingsBreakOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get settingsBreakOffConfirm;
+
+  /// No description provided for @breakTimeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Time remaining'**
+  String get breakTimeRemaining;
+
+  /// No description provided for @breakOfMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'of {minutes} min'**
+  String breakOfMinutes(int minutes);
+
+  /// No description provided for @breakComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Break complete'**
+  String get breakComplete;
 }
 
 class _AppLocalizationsDelegate

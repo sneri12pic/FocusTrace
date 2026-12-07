@@ -54,4 +54,10 @@
     <string name="awareness_hours_minutes">%1$d год %2$d хв</string>
     <string name="awareness_used">Використано %1$d з %2$d хв</string>
     <string name="awareness_leave_now">Вийти зараз</string>
+    <string name="break_channel_name">Зробіть перерву</string>
+    <string name="break_running_channel_name">Перерва триває</string>
+    <string name="break_running_title">Гарного відпочинку</string>
+    <string name="break_running_body">Торкніться, щоб повернутися до перерви.</string>
+    <string name="break_complete_title">Перерва завершилася</string>
+    <string name="break_complete_body">Таймер перерви завершився. З поверненням.</string>
 </resources>

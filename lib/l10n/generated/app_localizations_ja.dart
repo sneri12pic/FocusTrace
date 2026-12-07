@@ -1879,4 +1879,118 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => '合計のみ';
+
+  @override
+  String get breakTitle => 'ひと息つこう';
+
+  @override
+  String breakContinuousUse(String duration) {
+    return '休みなく$durationスマホを使っています。';
+  }
+
+  @override
+  String breakMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String breakHoursMinutes(int hours, int minutes) {
+    return '$hours時間$minutes分';
+  }
+
+  @override
+  String get breakLengthLabel => '休憩の長さ';
+
+  @override
+  String get breakStart => '休憩を始める';
+
+  @override
+  String get breakLater => 'あとで';
+
+  @override
+  String get breakRunningTitle => 'ゆっくり休んでね';
+
+  @override
+  String get breakRunningBody => '画面をロックしても大丈夫。タイマーは続きます。';
+
+  @override
+  String breakTimeLeft(String time) {
+    return '残り$time';
+  }
+
+  @override
+  String get breakEndEarly => '休憩を終える';
+
+  @override
+  String get breakDoneTitle => 'おかえりなさい';
+
+  @override
+  String breakDoneAway(int minutes) {
+    return '休憩中、画面は$minutes分オフでした。';
+  }
+
+  @override
+  String breakDoneTimer(int minutes) {
+    return '$minutes分のタイマーが終わりました。';
+  }
+
+  @override
+  String get breakDone => '完了';
+
+  @override
+  String get breakSkipNote => 'ボタンを3秒長押しすると、休憩をスキップまたは終了できます。';
+
+  @override
+  String get settingsBreakSection => 'ひと休み';
+
+  @override
+  String get settingsBreakEnable => '休憩リマインダーを有効にする';
+
+  @override
+  String get settingsBreakEnableSubtitle => 'スマホを長く連続して使ったときに、そっと提案します。';
+
+  @override
+  String get settingsBreakRemindAfter => '通知までの時間';
+
+  @override
+  String get settingsBreakDuration => '休憩の長さの設定';
+
+  @override
+  String get settingsBreakNotify => '休憩終了の通知';
+
+  @override
+  String get settingsBreakNotifySubtitle => '休憩タイマーが終わったときに静かに通知します。';
+
+  @override
+  String get settingsBreakNote =>
+      '休憩はただの提案です。いつでもスキップや早めの終了ができ、アプリをブロックすることはありません。';
+
+  @override
+  String get settingsBreakNeedsAccess => '使用状況へのアクセスと、他のアプリの上に表示する権限が必要です。';
+
+  @override
+  String get breakHoldHint => '3秒間長押し';
+
+  @override
+  String get breakLaterUsed => '休憩はすでに一度先延ばししました。2分だけでも効果があります。';
+
+  @override
+  String get settingsBreakOffTitle => '休憩をオフにしますか？';
+
+  @override
+  String get settingsBreakOffBody => '休憩の提案が止まり、進行中の休憩はすぐに終了します。';
+
+  @override
+  String get settingsBreakOffConfirm => 'オフにする';
+
+  @override
+  String get breakTimeRemaining => '残り時間';
+
+  @override
+  String breakOfMinutes(int minutes) {
+    return '$minutes分中';
+  }
+
+  @override
+  String get breakComplete => '休憩完了';
 }

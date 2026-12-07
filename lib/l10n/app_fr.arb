@@ -1146,5 +1146,90 @@
   "stpUpcoming": "À venir",
   "stpSelectDay": "Touchez un jour pour voir sa chronologie.",
   "stpApps": "Apps dans ce bloc",
-  "stpTotalsOnlyShort": "Totaux seulement"
+  "stpTotalsOnlyShort": "Totaux seulement",
+  "breakTitle": "Respire un peu",
+  "breakContinuousUse": "Tu es sur ton téléphone depuis {duration} sans pause.",
+  "@breakContinuousUse": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "{minutes} min",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHoursMinutes": "{hours} h {minutes} min",
+  "@breakHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakLengthLabel": "Durée de la pause",
+  "breakStart": "Commencer ma pause",
+  "breakLater": "Plus tard",
+  "breakRunningTitle": "Profite de ta pause",
+  "breakRunningBody": "Tu peux verrouiller ton téléphone. Le minuteur continue.",
+  "breakTimeLeft": "Encore {time}",
+  "@breakTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakEndEarly": "Terminer la pause",
+  "breakDoneTitle": "Bon retour",
+  "breakDoneAway": "Ton écran était éteint {minutes} min pendant ta pause.",
+  "@breakDoneAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDoneTimer": "Ton minuteur de {minutes} minutes est terminé.",
+  "@breakDoneTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDone": "Terminé",
+  "breakSkipNote": "Maintiens un bouton 3 secondes pour passer ou arrêter une pause.",
+  "settingsBreakSection": "Faire une pause",
+  "settingsBreakEnable": "Activer les rappels de pause",
+  "settingsBreakEnableSubtitle": "Une suggestion douce après une longue utilisation continue du téléphone.",
+  "settingsBreakRemindAfter": "Me le rappeler après",
+  "settingsBreakDuration": "Durée de pause préférée",
+  "settingsBreakNotify": "Notifications de fin de pause",
+  "settingsBreakNotifySubtitle": "Une notification discrète à la fin du minuteur.",
+  "settingsBreakNote": "Les pauses ne sont que des suggestions. Tu peux toujours les passer ou les arrêter plus tôt, et une pause ne bloque jamais d'app.",
+  "settingsBreakNeedsAccess": "Nécessite l'accès aux données d'utilisation et l'affichage par-dessus les autres apps.",
+  "breakHoldHint": "Maintenir 3 secondes",
+  "breakLaterUsed": "Tu as déjà reporté une pause. Même 2 minutes, ça aide.",
+  "settingsBreakOffTitle": "Désactiver les pauses ?",
+  "settingsBreakOffBody": "Les suggestions de pause s'arrêtent, et la pause en cours se termine maintenant.",
+  "settingsBreakOffConfirm": "Désactiver",
+  "breakTimeRemaining": "Temps restant",
+  "breakOfMinutes": "sur {minutes} min",
+  "@breakOfMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakComplete": "Pause terminée"
 }

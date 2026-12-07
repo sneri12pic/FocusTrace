@@ -1146,5 +1146,90 @@
   "stpUpcoming": "Demnächst",
   "stpSelectDay": "Tippe auf einen Tag, um seine Zeitleiste zu sehen.",
   "stpApps": "Apps in diesem Block",
-  "stpTotalsOnlyShort": "Nur Summen"
+  "stpTotalsOnlyShort": "Nur Summen",
+  "breakTitle": "Durchatmen",
+  "breakContinuousUse": "Du bist seit {duration} ohne Pause am Handy.",
+  "@breakContinuousUse": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "{minutes} Min.",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHoursMinutes": "{hours} Std. {minutes} Min.",
+  "@breakHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakLengthLabel": "Pausenlänge",
+  "breakStart": "Pause starten",
+  "breakLater": "Vielleicht später",
+  "breakRunningTitle": "Genieß deine Pause",
+  "breakRunningBody": "Sperr dein Handy ruhig. Der Timer läuft weiter.",
+  "breakTimeLeft": "Noch {time}",
+  "@breakTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakEndEarly": "Pause beenden",
+  "breakDoneTitle": "Willkommen zurück",
+  "breakDoneAway": "Dein Bildschirm war {minutes} Min. deiner Pause aus.",
+  "@breakDoneAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDoneTimer": "Dein {minutes}-Minuten-Timer ist abgelaufen.",
+  "@breakDoneTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDone": "Fertig",
+  "breakSkipNote": "Halte eine Taste 3 Sekunden lang, um eine Pause zu überspringen oder zu beenden.",
+  "settingsBreakSection": "Pause machen",
+  "settingsBreakEnable": "Pausen-Erinnerungen aktivieren",
+  "settingsBreakEnableSubtitle": "Ein sanfter Vorschlag nach längerer ununterbrochener Handynutzung.",
+  "settingsBreakRemindAfter": "Erinnern nach",
+  "settingsBreakDuration": "Bevorzugte Pausenlänge",
+  "settingsBreakNotify": "Benachrichtigung am Pausenende",
+  "settingsBreakNotifySubtitle": "Eine leise Benachrichtigung, wenn dein Pausen-Timer abläuft.",
+  "settingsBreakNote": "Pausen sind nur Vorschläge. Du kannst sie jederzeit überspringen oder früher beenden, und eine Pause sperrt nie eine App.",
+  "settingsBreakNeedsAccess": "Benötigt Nutzungszugriff und die Berechtigung, über anderen Apps einzublenden.",
+  "breakHoldHint": "3 Sekunden gedrückt halten",
+  "breakLaterUsed": "Du hast schon eine Pause verschoben. Schon 2 Minuten helfen.",
+  "settingsBreakOffTitle": "Pausen ausschalten?",
+  "settingsBreakOffBody": "Es gibt keine Pausenvorschläge mehr, und eine laufende Pause endet sofort.",
+  "settingsBreakOffConfirm": "Ausschalten",
+  "breakTimeRemaining": "Verbleibende Zeit",
+  "breakOfMinutes": "von {minutes} Min.",
+  "@breakOfMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakComplete": "Pause geschafft"
 }

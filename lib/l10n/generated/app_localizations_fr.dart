@@ -1980,4 +1980,125 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Totaux seulement';
+
+  @override
+  String get breakTitle => 'Respire un peu';
+
+  @override
+  String breakContinuousUse(String duration) {
+    return 'Tu es sur ton téléphone depuis $duration sans pause.';
+  }
+
+  @override
+  String breakMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String breakHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get breakLengthLabel => 'Durée de la pause';
+
+  @override
+  String get breakStart => 'Commencer ma pause';
+
+  @override
+  String get breakLater => 'Plus tard';
+
+  @override
+  String get breakRunningTitle => 'Profite de ta pause';
+
+  @override
+  String get breakRunningBody =>
+      'Tu peux verrouiller ton téléphone. Le minuteur continue.';
+
+  @override
+  String breakTimeLeft(String time) {
+    return 'Encore $time';
+  }
+
+  @override
+  String get breakEndEarly => 'Terminer la pause';
+
+  @override
+  String get breakDoneTitle => 'Bon retour';
+
+  @override
+  String breakDoneAway(int minutes) {
+    return 'Ton écran était éteint $minutes min pendant ta pause.';
+  }
+
+  @override
+  String breakDoneTimer(int minutes) {
+    return 'Ton minuteur de $minutes minutes est terminé.';
+  }
+
+  @override
+  String get breakDone => 'Terminé';
+
+  @override
+  String get breakSkipNote =>
+      'Maintiens un bouton 3 secondes pour passer ou arrêter une pause.';
+
+  @override
+  String get settingsBreakSection => 'Faire une pause';
+
+  @override
+  String get settingsBreakEnable => 'Activer les rappels de pause';
+
+  @override
+  String get settingsBreakEnableSubtitle =>
+      'Une suggestion douce après une longue utilisation continue du téléphone.';
+
+  @override
+  String get settingsBreakRemindAfter => 'Me le rappeler après';
+
+  @override
+  String get settingsBreakDuration => 'Durée de pause préférée';
+
+  @override
+  String get settingsBreakNotify => 'Notifications de fin de pause';
+
+  @override
+  String get settingsBreakNotifySubtitle =>
+      'Une notification discrète à la fin du minuteur.';
+
+  @override
+  String get settingsBreakNote =>
+      'Les pauses ne sont que des suggestions. Tu peux toujours les passer ou les arrêter plus tôt, et une pause ne bloque jamais d\'app.';
+
+  @override
+  String get settingsBreakNeedsAccess =>
+      'Nécessite l\'accès aux données d\'utilisation et l\'affichage par-dessus les autres apps.';
+
+  @override
+  String get breakHoldHint => 'Maintenir 3 secondes';
+
+  @override
+  String get breakLaterUsed =>
+      'Tu as déjà reporté une pause. Même 2 minutes, ça aide.';
+
+  @override
+  String get settingsBreakOffTitle => 'Désactiver les pauses ?';
+
+  @override
+  String get settingsBreakOffBody =>
+      'Les suggestions de pause s\'arrêtent, et la pause en cours se termine maintenant.';
+
+  @override
+  String get settingsBreakOffConfirm => 'Désactiver';
+
+  @override
+  String get breakTimeRemaining => 'Temps restant';
+
+  @override
+  String breakOfMinutes(int minutes) {
+    return 'sur $minutes min';
+  }
+
+  @override
+  String get breakComplete => 'Pause terminée';
 }

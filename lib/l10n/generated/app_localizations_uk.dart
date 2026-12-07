@@ -1975,4 +1975,125 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Лише підсумки';
+
+  @override
+  String get breakTitle => 'Перепочиньте';
+
+  @override
+  String breakContinuousUse(String duration) {
+    return 'Ви користуєтеся телефоном уже $duration без перерви.';
+  }
+
+  @override
+  String breakMinutes(int minutes) {
+    return '$minutes хв';
+  }
+
+  @override
+  String breakHoursMinutes(int hours, int minutes) {
+    return '$hours год $minutes хв';
+  }
+
+  @override
+  String get breakLengthLabel => 'Тривалість перерви';
+
+  @override
+  String get breakStart => 'Почати перерву';
+
+  @override
+  String get breakLater => 'Можливо, пізніше';
+
+  @override
+  String get breakRunningTitle => 'Гарного відпочинку';
+
+  @override
+  String get breakRunningBody =>
+      'Можна заблокувати телефон. Таймер продовжить відлік.';
+
+  @override
+  String breakTimeLeft(String time) {
+    return 'Залишилось $time';
+  }
+
+  @override
+  String get breakEndEarly => 'Завершити перерву';
+
+  @override
+  String get breakDoneTitle => 'З поверненням';
+
+  @override
+  String breakDoneAway(int minutes) {
+    return 'Під час перерви екран був вимкнений $minutes хв.';
+  }
+
+  @override
+  String breakDoneTimer(int minutes) {
+    return 'Ваш таймер на $minutes хв завершився.';
+  }
+
+  @override
+  String get breakDone => 'Готово';
+
+  @override
+  String get breakSkipNote =>
+      'Утримуйте кнопку 3 секунди, щоб пропустити або завершити перерву.';
+
+  @override
+  String get settingsBreakSection => 'Зробіть перерву';
+
+  @override
+  String get settingsBreakEnable => 'Увімкнути нагадування про перерви';
+
+  @override
+  String get settingsBreakEnableSubtitle =>
+      'М\'яка пропозиція після тривалого безперервного користування телефоном.';
+
+  @override
+  String get settingsBreakRemindAfter => 'Нагадати через';
+
+  @override
+  String get settingsBreakDuration => 'Бажана тривалість перерви';
+
+  @override
+  String get settingsBreakNotify => 'Сповіщення про кінець перерви';
+
+  @override
+  String get settingsBreakNotifySubtitle =>
+      'Тихе сповіщення, коли таймер перерви завершиться.';
+
+  @override
+  String get settingsBreakNote =>
+      'Перерви — лише пропозиції. Їх завжди можна пропустити або завершити раніше, і перерва ніколи не блокує застосунки.';
+
+  @override
+  String get settingsBreakNeedsAccess =>
+      'Потрібен доступ до даних про використання і дозвіл на показ поверх інших застосунків.';
+
+  @override
+  String get breakHoldHint => 'Утримуйте 3 секунди';
+
+  @override
+  String get breakLaterUsed =>
+      'Ви вже відклали одну перерву. Навіть 2 хвилини допоможуть.';
+
+  @override
+  String get settingsBreakOffTitle => 'Вимкнути перерви?';
+
+  @override
+  String get settingsBreakOffBody =>
+      'Пропозиції перерв припиняться, а поточна перерва завершиться зараз.';
+
+  @override
+  String get settingsBreakOffConfirm => 'Вимкнути';
+
+  @override
+  String get breakTimeRemaining => 'Залишилося часу';
+
+  @override
+  String breakOfMinutes(int minutes) {
+    return 'з $minutes хв';
+  }
+
+  @override
+  String get breakComplete => 'Перерву завершено';
 }

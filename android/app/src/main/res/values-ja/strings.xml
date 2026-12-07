@@ -45,4 +45,10 @@
     <string name="awareness_hours_minutes">%1$d時間%2$d分</string>
     <string name="awareness_used">%2$d分中%1$d分使用</string>
     <string name="awareness_leave_now">今すぐ離れる</string>
+    <string name="break_channel_name">ひと休み</string>
+    <string name="break_running_channel_name">休憩中</string>
+    <string name="break_running_title">ゆっくり休んでね</string>
+    <string name="break_running_body">タップして休憩画面に戻ります。</string>
+    <string name="break_complete_title">休憩時間が終わりました</string>
+    <string name="break_complete_body">休憩タイマーが終了しました。おかえりなさい。</string>
 </resources>

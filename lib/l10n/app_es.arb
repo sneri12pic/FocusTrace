@@ -1146,5 +1146,90 @@
   "stpUpcoming": "Próximo",
   "stpSelectDay": "Toca un día para ver su cronología.",
   "stpApps": "Apps en este bloque",
-  "stpTotalsOnlyShort": "Solo totales"
+  "stpTotalsOnlyShort": "Solo totales",
+  "breakTitle": "Tómate un respiro",
+  "breakContinuousUse": "Llevas {duration} con el móvil sin parar.",
+  "@breakContinuousUse": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "{minutes} min",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHoursMinutes": "{hours} h {minutes} min",
+  "@breakHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakLengthLabel": "Duración del descanso",
+  "breakStart": "Empezar mi descanso",
+  "breakLater": "Quizás más tarde",
+  "breakRunningTitle": "Disfruta de tu respiro",
+  "breakRunningBody": "Puedes bloquear el móvil. El temporizador sigue.",
+  "breakTimeLeft": "Quedan {time}",
+  "@breakTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakEndEarly": "Terminar descanso",
+  "breakDoneTitle": "Bienvenido de nuevo",
+  "breakDoneAway": "Tu pantalla estuvo apagada {minutes} min de tu descanso.",
+  "@breakDoneAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDoneTimer": "Tu temporizador de {minutes} minutos ha terminado.",
+  "@breakDoneTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDone": "Hecho",
+  "breakSkipNote": "Mantén pulsado un botón 3 segundos para saltar o terminar un descanso.",
+  "settingsBreakSection": "Tómate un descanso",
+  "settingsBreakEnable": "Activar recordatorios de descanso",
+  "settingsBreakEnableSubtitle": "Una sugerencia amable tras un largo rato de uso continuo del móvil.",
+  "settingsBreakRemindAfter": "Recordarme después de",
+  "settingsBreakDuration": "Duración preferida del descanso",
+  "settingsBreakNotify": "Avisos al terminar el descanso",
+  "settingsBreakNotifySubtitle": "Una notificación discreta cuando termina el temporizador.",
+  "settingsBreakNote": "Los descansos son solo sugerencias. Siempre puedes saltarlos o terminarlos antes, y un descanso nunca bloquea ninguna app.",
+  "settingsBreakNeedsAccess": "Requiere acceso al uso y permiso para mostrarse sobre otras apps.",
+  "breakHoldHint": "Mantén pulsado 3 segundos",
+  "breakLaterUsed": "Ya has aplazado un descanso. Incluso 2 minutos ayudan.",
+  "settingsBreakOffTitle": "¿Desactivar los descansos?",
+  "settingsBreakOffBody": "Dejarás de recibir sugerencias, y el descanso en curso termina ahora.",
+  "settingsBreakOffConfirm": "Desactivar",
+  "breakTimeRemaining": "Tiempo restante",
+  "breakOfMinutes": "de {minutes} min",
+  "@breakOfMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakComplete": "Descanso completado"
 }

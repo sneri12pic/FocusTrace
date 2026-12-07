@@ -226,6 +226,31 @@ internal fun Context.playRedNudgeHaptic() {
     }
 }
 
+/** "Bz bz" when a break's timer runs out: two short, even buzzes. */
+@Suppress("DEPRECATION")
+internal fun Context.playBreakEndHaptic() {
+    val enabled = getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+        .getBoolean(HAPTICS_ENABLED_KEY, true)
+    if (!enabled) return
+    val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator
+    } else {
+        getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator
+    }
+    if (vibrator?.hasVibrator() != true) return
+    try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(android.os.VibrationEffect.createWaveform(BREAK_END_PATTERN, -1))
+        } else {
+            vibrator.vibrate(BREAK_END_PATTERN, -1)
+        }
+    } catch (_: SecurityException) {
+    }
+}
+
+// Buzz 120 ms, pause 110 ms, buzz 120 ms. Tune here.
+private val BREAK_END_PATTERN = longArrayOf(0, 120, 110, 120)
+
 // Each buzz swells over 450 ms, then a 200 ms gap. Tune here.
 private val RED_NUDGE_TIMINGS = longArrayOf(0, 90, 90, 90, 90, 90, 200, 90, 90, 90, 90, 90)
 private val RED_NUDGE_AMPLITUDES = intArrayOf(0, 50, 100, 150, 210, 255, 0, 50, 100, 150, 210, 255)

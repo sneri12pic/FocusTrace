@@ -63,6 +63,13 @@ class MainActivity : FlutterActivity() {
                             .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
                         result.success(null)
                     }
+                    "getBreakSettings" -> result.success(TakeABreak.settings(this).toMap())
+                    "setBreakSettings" -> {
+                        TakeABreak.saveSettings(this, call.arguments as? Map<*, *> ?: emptyMap<String, Any>())
+                        if (!TakeABreak.settings(this).enabled) BreakActivity.cancelBreakExtras(this)
+                        BlockerService.sync(this)
+                        result.success(TakeABreak.settings(this).toMap())
+                    }
                     "setAppLocale" -> {
                         setAppLocale(call.arguments as? String)
                         result.success(null)
@@ -371,21 +378,7 @@ class MainActivity : FlutterActivity() {
             .putString(RestrictionRules.PREFS_RULES_KEY, json)
             .commit().also { check(it) }
         changed.forEach(guard::clear)
-
-        val serviceIntent = Intent(this, BlockerService::class.java)
-        if (
-            RestrictionRules.hasRules(json) &&
-            FocusTracePermissions.hasOverlayPermission(this) &&
-            hasUsageAccess()
-        ) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                startForegroundService(serviceIntent)
-            } else {
-                startService(serviceIntent)
-            }
-        } else {
-            stopService(serviceIntent)
-        }
+        BlockerService.sync(this)
     }
 
     private fun measuredTodayUsageStats(

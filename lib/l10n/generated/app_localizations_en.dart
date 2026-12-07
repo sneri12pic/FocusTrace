@@ -1948,4 +1948,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Totals only';
+
+  @override
+  String get breakTitle => 'Take a breather';
+
+  @override
+  String breakContinuousUse(String duration) {
+    return 'You\'ve been on your phone for $duration without a pause.';
+  }
+
+  @override
+  String breakMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String breakHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get breakLengthLabel => 'Break length';
+
+  @override
+  String get breakStart => 'Start my break';
+
+  @override
+  String get breakLater => 'Maybe later';
+
+  @override
+  String get breakRunningTitle => 'Enjoy your breather';
+
+  @override
+  String get breakRunningBody =>
+      'Lock your phone if you like. The timer keeps going.';
+
+  @override
+  String breakTimeLeft(String time) {
+    return '$time left';
+  }
+
+  @override
+  String get breakEndEarly => 'End break';
+
+  @override
+  String get breakDoneTitle => 'Welcome back';
+
+  @override
+  String breakDoneAway(int minutes) {
+    return 'Your screen was off for $minutes min of your break.';
+  }
+
+  @override
+  String breakDoneTimer(int minutes) {
+    return 'Your $minutes-minute timer has finished.';
+  }
+
+  @override
+  String get breakDone => 'Done';
+
+  @override
+  String get breakSkipNote =>
+      'Hold a button for 3 seconds to skip or end a break.';
+
+  @override
+  String get settingsBreakSection => 'Take a break';
+
+  @override
+  String get settingsBreakEnable => 'Enable break reminders';
+
+  @override
+  String get settingsBreakEnableSubtitle =>
+      'A gentle suggestion after a long stretch of continuous phone use.';
+
+  @override
+  String get settingsBreakRemindAfter => 'Remind me after';
+
+  @override
+  String get settingsBreakDuration => 'Preferred break duration';
+
+  @override
+  String get settingsBreakNotify => 'Break completion notifications';
+
+  @override
+  String get settingsBreakNotifySubtitle =>
+      'A quiet notification when your break timer ends.';
+
+  @override
+  String get settingsBreakNote =>
+      'Breaks are only suggestions. You can always skip a break or end it early, and a break never blocks any app.';
+
+  @override
+  String get settingsBreakNeedsAccess =>
+      'Needs usage access and permission to display over other apps.';
+
+  @override
+  String get breakHoldHint => 'Press and hold for 3 seconds';
+
+  @override
+  String get breakLaterUsed =>
+      'You\'ve put off one break already. Even 2 minutes helps.';
+
+  @override
+  String get settingsBreakOffTitle => 'Turn off breaks?';
+
+  @override
+  String get settingsBreakOffBody =>
+      'Break suggestions stop, and a break that\'s running ends now.';
+
+  @override
+  String get settingsBreakOffConfirm => 'Turn off';
+
+  @override
+  String get breakTimeRemaining => 'Time remaining';
+
+  @override
+  String breakOfMinutes(int minutes) {
+    return 'of $minutes min';
+  }
+
+  @override
+  String get breakComplete => 'Break complete';
 }

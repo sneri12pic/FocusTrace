@@ -1146,5 +1146,90 @@
   "stpUpcoming": "Попереду",
   "stpSelectDay": "Торкніться дня, щоб побачити його хронологію.",
   "stpApps": "Застосунки в цьому блоці",
-  "stpTotalsOnlyShort": "Лише підсумки"
+  "stpTotalsOnlyShort": "Лише підсумки",
+  "breakTitle": "Перепочиньте",
+  "breakContinuousUse": "Ви користуєтеся телефоном уже {duration} без перерви.",
+  "@breakContinuousUse": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "{minutes} хв",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHoursMinutes": "{hours} год {minutes} хв",
+  "@breakHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakLengthLabel": "Тривалість перерви",
+  "breakStart": "Почати перерву",
+  "breakLater": "Можливо, пізніше",
+  "breakRunningTitle": "Гарного відпочинку",
+  "breakRunningBody": "Можна заблокувати телефон. Таймер продовжить відлік.",
+  "breakTimeLeft": "Залишилось {time}",
+  "@breakTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakEndEarly": "Завершити перерву",
+  "breakDoneTitle": "З поверненням",
+  "breakDoneAway": "Під час перерви екран був вимкнений {minutes} хв.",
+  "@breakDoneAway": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDoneTimer": "Ваш таймер на {minutes} хв завершився.",
+  "@breakDoneTimer": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakDone": "Готово",
+  "breakSkipNote": "Утримуйте кнопку 3 секунди, щоб пропустити або завершити перерву.",
+  "settingsBreakSection": "Зробіть перерву",
+  "settingsBreakEnable": "Увімкнути нагадування про перерви",
+  "settingsBreakEnableSubtitle": "М'яка пропозиція після тривалого безперервного користування телефоном.",
+  "settingsBreakRemindAfter": "Нагадати через",
+  "settingsBreakDuration": "Бажана тривалість перерви",
+  "settingsBreakNotify": "Сповіщення про кінець перерви",
+  "settingsBreakNotifySubtitle": "Тихе сповіщення, коли таймер перерви завершиться.",
+  "settingsBreakNote": "Перерви — лише пропозиції. Їх завжди можна пропустити або завершити раніше, і перерва ніколи не блокує застосунки.",
+  "settingsBreakNeedsAccess": "Потрібен доступ до даних про використання і дозвіл на показ поверх інших застосунків.",
+  "breakHoldHint": "Утримуйте 3 секунди",
+  "breakLaterUsed": "Ви вже відклали одну перерву. Навіть 2 хвилини допоможуть.",
+  "settingsBreakOffTitle": "Вимкнути перерви?",
+  "settingsBreakOffBody": "Пропозиції перерв припиняться, а поточна перерва завершиться зараз.",
+  "settingsBreakOffConfirm": "Вимкнути",
+  "breakTimeRemaining": "Залишилося часу",
+  "breakOfMinutes": "з {minutes} хв",
+  "@breakOfMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakComplete": "Перерву завершено"
 }
