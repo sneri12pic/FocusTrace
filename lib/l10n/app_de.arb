@@ -1259,5 +1259,28 @@
     }
   },
   "settingsBreakAppsNone": "Wähle Apps aus oder setze ein Limit, damit Pausen wissen, wo sie achten sollen.",
-  "settingsBreakAppsSheet": "Apps mit Limit oder bevorzugter Nutzung werden immer beobachtet. Füge hier weitere hinzu."
+  "settingsBreakAppsSheet": "Apps mit Limit oder bevorzugter Nutzung werden immer beobachtet. Füge hier weitere hinzu.",
+  "usageTrendDayShort": "T",
+  "usageTrendWeekShort": "W",
+  "usageTrendMonthShort": "M",
+  "usageTrendIncreaseAboveCap": "{period}: Nutzung um mehr als {percentage} % gestiegen",
+  "@usageTrendIncreaseAboveCap": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionTitle": "Wochenreflexion",
+  "reflectionSubtitle": "Ein Moment, um zurückzublicken, wahrzunehmen und freundlich zu dir selbst zu sein.",
+  "reflectionRecordedUsage": "Erfasste Bildschirmzeit",
+  "reflectionQuestion": "Wie fühlst du dich mit deiner Bildschirmzeit in dieser Woche?",
+  "reflectionCalm": "Ruhig",
+  "reflectionBalanced": "Ausgeglichen",
+  "reflectionOverwhelmed": "Überfordert",
+  "reflectionSave": "Reflexion speichern",
+  "reflectionSaved": "Reflexion gespeichert"
 }

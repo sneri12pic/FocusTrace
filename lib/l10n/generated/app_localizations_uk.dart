@@ -2145,4 +2145,47 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsBreakAppsSheet =>
       'Застосунки з лімітом або бажаним часом завжди під наглядом. Додайте інші тут.';
+
+  @override
+  String get usageTrendDayShort => 'Д';
+
+  @override
+  String get usageTrendWeekShort => 'Т';
+
+  @override
+  String get usageTrendMonthShort => 'М';
+
+  @override
+  String usageTrendIncreaseAboveCap(String period, int percentage) {
+    return '$period: використання зросло більш ніж на $percentage%';
+  }
+
+  @override
+  String get reflectionTitle => 'Щотижнева рефлексія';
+
+  @override
+  String get reflectionSubtitle =>
+      'Мить, щоб озирнутися, помітити свої відчуття й поставитися до себе з добротою.';
+
+  @override
+  String get reflectionRecordedUsage => 'Зафіксований екранний час';
+
+  @override
+  String get reflectionQuestion =>
+      'Як ти почуваєшся щодо свого екранного часу цього тижня?';
+
+  @override
+  String get reflectionCalm => 'Спокій';
+
+  @override
+  String get reflectionBalanced => 'Рівновага';
+
+  @override
+  String get reflectionOverwhelmed => 'Перевантаження';
+
+  @override
+  String get reflectionSave => 'Зберегти рефлексію';
+
+  @override
+  String get reflectionSaved => 'Рефлексію збережено';
 }

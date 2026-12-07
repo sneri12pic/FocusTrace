@@ -2038,4 +2038,45 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsBreakAppsSheet =>
       '制限や希望の利用時間があるアプリは常に見守られます。ほかのアプリはここで追加できます。';
+
+  @override
+  String get usageTrendDayShort => '日';
+
+  @override
+  String get usageTrendWeekShort => '週';
+
+  @override
+  String get usageTrendMonthShort => '月';
+
+  @override
+  String usageTrendIncreaseAboveCap(String period, int percentage) {
+    return '$period: 使用時間が$percentage%以上増加';
+  }
+
+  @override
+  String get reflectionTitle => '今週の振り返り';
+
+  @override
+  String get reflectionSubtitle => '少し立ち止まり、振り返り、自分に優しくする時間。';
+
+  @override
+  String get reflectionRecordedUsage => '記録されたスクリーンタイム';
+
+  @override
+  String get reflectionQuestion => '今週のスクリーンタイムについて、どう感じていますか？';
+
+  @override
+  String get reflectionCalm => '穏やか';
+
+  @override
+  String get reflectionBalanced => 'バランスが取れている';
+
+  @override
+  String get reflectionOverwhelmed => '圧倒されている';
+
+  @override
+  String get reflectionSave => '振り返りを保存';
+
+  @override
+  String get reflectionSaved => '振り返りを保存しました';
 }

@@ -23,3 +23,25 @@ The hourly chart keeps the 04:00 to 23:59 window that peakUsageHour also
 uses. Four gridlines use a round step chosen from the maximum hour. Each bar
 reveals its hour and duration on long press. Without hourly data the chart
 and the peak row are replaced by a one-line empty state.
+
+## Weekly reflection
+
+The weekly report route passes its immutable report snapshot into
+WeeklyReflectionScreen. This preserves the selected range and existing
+metric definitions, including average usage across recorded active days.
+The route remains available for an empty report; the absence of usage data
+is explicit and does not prevent a voluntary reflection.
+
+WeeklyReflectionRepository stores the explicit mood enum name in SQLite
+settings under a Monday-date key (weekly_reflection_YYYY-MM-DD), so
+editing replaces that week's entry without affecting other weeks. Unknown
+values restore as unselected. Reflections are not part of usage sync;
+the existing local data reset clears settings and the portable backup
+includes settings. No schema migration, new dependency or inference engine.
+
+The three bundled WebP illustrations share the mascot and landscape. An
+active-theme surface gradient blends the artwork into Midnight, Peach Rose,
+Paper and Sage; the interface uses the existing ColorScheme and
+UsageCardTheme. Balanced artwork is a neutral initial illustration until a
+mood is chosen; no mood is preselected or persisted. Reduced-motion
+preferences disable the crossfade.

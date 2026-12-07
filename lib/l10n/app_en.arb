@@ -1259,5 +1259,28 @@
     }
   },
   "settingsBreakAppsNone": "Pick apps, or set a limit, so breaks know where to watch.",
-  "settingsBreakAppsSheet": "Apps with a limit or preferred usage are always watched. Add any others here."
+  "settingsBreakAppsSheet": "Apps with a limit or preferred usage are always watched. Add any others here.",
+  "usageTrendDayShort": "D",
+  "usageTrendWeekShort": "W",
+  "usageTrendMonthShort": "M",
+  "usageTrendIncreaseAboveCap": "{period}: usage increased by more than {percentage}%",
+  "@usageTrendIncreaseAboveCap": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionTitle": "Weekly reflection",
+  "reflectionSubtitle": "A moment to look back, notice, and be kind to yourself.",
+  "reflectionRecordedUsage": "Recorded screen time",
+  "reflectionQuestion": "How are you feeling about your screen time this week?",
+  "reflectionCalm": "Calm",
+  "reflectionBalanced": "Balanced",
+  "reflectionOverwhelmed": "Overwhelmed",
+  "reflectionSave": "Save reflection",
+  "reflectionSaved": "Reflection saved"
 }

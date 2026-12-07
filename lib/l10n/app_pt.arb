@@ -1259,5 +1259,28 @@
     }
   },
   "settingsBreakAppsNone": "Escolha apps ou defina um limite para que as pausas saibam onde observar.",
-  "settingsBreakAppsSheet": "Apps com limite ou uso preferido são sempre acompanhados. Adicione outros aqui."
+  "settingsBreakAppsSheet": "Apps com limite ou uso preferido são sempre acompanhados. Adicione outros aqui.",
+  "usageTrendDayShort": "D",
+  "usageTrendWeekShort": "S",
+  "usageTrendMonthShort": "M",
+  "usageTrendIncreaseAboveCap": "{period}: uso aumentou mais de {percentage}%",
+  "@usageTrendIncreaseAboveCap": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionTitle": "Reflexão semanal",
+  "reflectionSubtitle": "Um momento para olhar para trás, perceber e tratar-se com gentileza.",
+  "reflectionRecordedUsage": "Tempo de tela registrado",
+  "reflectionQuestion": "Como você se sente em relação ao seu tempo de tela nesta semana?",
+  "reflectionCalm": "Em calma",
+  "reflectionBalanced": "Em equilíbrio",
+  "reflectionOverwhelmed": "Sobrecarregado",
+  "reflectionSave": "Salvar reflexão",
+  "reflectionSaved": "Reflexão salva"
 }

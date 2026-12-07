@@ -18,3 +18,16 @@ narrow phone at large text; check the populated report in every registered
 theme (Midnight, Paper, Peach Rose).
 
 Remaining verification is recorded in the progress document.
+
+## Weekly reflection (MVP)
+
+From any selected weekly report, including a week without usage data, open a
+local mood reflection. Show recorded total usage, daily average and active
+days unchanged from the report; do not infer intentional or unplanned
+sessions. One explicit, editable mood per calendar week. Calm, balanced and
+overwhelmed each get a locally bundled hippo scene, adapted to the four
+production themes. No automatic mood, background reminder or cloud sync.
+
+Acceptance: restore the saved mood for its week; never save until the user
+chooses; handle absent data and storage errors; all three illustrations
+transition on selection in every theme; stack controls at large text.

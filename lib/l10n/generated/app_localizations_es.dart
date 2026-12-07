@@ -2141,4 +2141,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsBreakAppsSheet =>
       'Las apps con límite o uso preferido siempre se vigilan. Añade otras aquí.';
+
+  @override
+  String get usageTrendDayShort => 'D';
+
+  @override
+  String get usageTrendWeekShort => 'S';
+
+  @override
+  String get usageTrendMonthShort => 'M';
+
+  @override
+  String usageTrendIncreaseAboveCap(String period, int percentage) {
+    return '$period: el uso aumentó más de un $percentage%';
+  }
+
+  @override
+  String get reflectionTitle => 'Reflexión semanal';
+
+  @override
+  String get reflectionSubtitle =>
+      'Un momento para mirar atrás, observar y tratarte con amabilidad.';
+
+  @override
+  String get reflectionRecordedUsage => 'Tiempo de pantalla registrado';
+
+  @override
+  String get reflectionQuestion =>
+      '¿Cómo te sientes con tu tiempo de pantalla esta semana?';
+
+  @override
+  String get reflectionCalm => 'En calma';
+
+  @override
+  String get reflectionBalanced => 'En equilibrio';
+
+  @override
+  String get reflectionOverwhelmed => 'Abrumado';
+
+  @override
+  String get reflectionSave => 'Guardar reflexión';
+
+  @override
+  String get reflectionSaved => 'Reflexión guardada';
 }

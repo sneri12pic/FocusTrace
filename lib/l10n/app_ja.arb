@@ -1259,5 +1259,28 @@
     }
   },
   "settingsBreakAppsNone": "アプリを選ぶか制限を設定すると、休憩がどこを見守るかわかります。",
-  "settingsBreakAppsSheet": "制限や希望の利用時間があるアプリは常に見守られます。ほかのアプリはここで追加できます。"
+  "settingsBreakAppsSheet": "制限や希望の利用時間があるアプリは常に見守られます。ほかのアプリはここで追加できます。",
+  "usageTrendDayShort": "日",
+  "usageTrendWeekShort": "週",
+  "usageTrendMonthShort": "月",
+  "usageTrendIncreaseAboveCap": "{period}: 使用時間が{percentage}%以上増加",
+  "@usageTrendIncreaseAboveCap": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionTitle": "今週の振り返り",
+  "reflectionSubtitle": "少し立ち止まり、振り返り、自分に優しくする時間。",
+  "reflectionRecordedUsage": "記録されたスクリーンタイム",
+  "reflectionQuestion": "今週のスクリーンタイムについて、どう感じていますか？",
+  "reflectionCalm": "穏やか",
+  "reflectionBalanced": "バランスが取れている",
+  "reflectionOverwhelmed": "圧倒されている",
+  "reflectionSave": "振り返りを保存",
+  "reflectionSaved": "振り返りを保存しました"
 }

@@ -140,6 +140,18 @@ void main() {
     });
   }
 
+  testWidgets('reflection is offered only for weekly reports', (tester) async {
+    await _pumpReports(tester, theme: buildAppTheme(AppThemeChoice.sage));
+    final reflection = find.byKey(const ValueKey('reports-weekly-reflection'));
+    expect(reflection, findsOneWidget);
+    await tester.tap(find.text('Monthly'));
+    await tester.pumpAndSettle();
+    expect(reflection, findsNothing);
+    await tester.tap(find.text('Weekly'));
+    await tester.pumpAndSettle();
+    expect(reflection, findsOneWidget);
+  });
+
   testWidgets('no hourly data shows a compact state and no peak claim', (
     tester,
   ) async {

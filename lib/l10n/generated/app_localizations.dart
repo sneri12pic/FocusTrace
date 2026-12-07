@@ -3620,6 +3620,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apps with a limit or preferred usage are always watched. Add any others here.'**
   String get settingsBreakAppsSheet;
+
+  /// No description provided for @usageTrendDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get usageTrendDayShort;
+
+  /// No description provided for @usageTrendWeekShort.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get usageTrendWeekShort;
+
+  /// No description provided for @usageTrendMonthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get usageTrendMonthShort;
+
+  /// No description provided for @usageTrendIncreaseAboveCap.
+  ///
+  /// In en, this message translates to:
+  /// **'{period}: usage increased by more than {percentage}%'**
+  String usageTrendIncreaseAboveCap(String period, int percentage);
+
+  /// No description provided for @reflectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection'**
+  String get reflectionTitle;
+
+  /// No description provided for @reflectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment to look back, notice, and be kind to yourself.'**
+  String get reflectionSubtitle;
+
+  /// No description provided for @reflectionRecordedUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded screen time'**
+  String get reflectionRecordedUsage;
+
+  /// No description provided for @reflectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling about your screen time this week?'**
+  String get reflectionQuestion;
+
+  /// No description provided for @reflectionCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get reflectionCalm;
+
+  /// No description provided for @reflectionBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get reflectionBalanced;
+
+  /// No description provided for @reflectionOverwhelmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwhelmed'**
+  String get reflectionOverwhelmed;
+
+  /// No description provided for @reflectionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reflection'**
+  String get reflectionSave;
+
+  /// No description provided for @reflectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection saved'**
+  String get reflectionSaved;
 }
 
 class _AppLocalizationsDelegate

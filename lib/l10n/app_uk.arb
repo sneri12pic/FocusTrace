@@ -1259,5 +1259,28 @@
     }
   },
   "settingsBreakAppsNone": "Виберіть застосунки або встановіть ліміт, щоб перерви знали, де стежити.",
-  "settingsBreakAppsSheet": "Застосунки з лімітом або бажаним часом завжди під наглядом. Додайте інші тут."
+  "settingsBreakAppsSheet": "Застосунки з лімітом або бажаним часом завжди під наглядом. Додайте інші тут.",
+  "usageTrendDayShort": "Д",
+  "usageTrendWeekShort": "Т",
+  "usageTrendMonthShort": "М",
+  "usageTrendIncreaseAboveCap": "{period}: використання зросло більш ніж на {percentage}%",
+  "@usageTrendIncreaseAboveCap": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionTitle": "Щотижнева рефлексія",
+  "reflectionSubtitle": "Мить, щоб озирнутися, помітити свої відчуття й поставитися до себе з добротою.",
+  "reflectionRecordedUsage": "Зафіксований екранний час",
+  "reflectionQuestion": "Як ти почуваєшся щодо свого екранного часу цього тижня?",
+  "reflectionCalm": "Спокій",
+  "reflectionBalanced": "Рівновага",
+  "reflectionOverwhelmed": "Перевантаження",
+  "reflectionSave": "Зберегти рефлексію",
+  "reflectionSaved": "Рефлексію збережено"
 }
