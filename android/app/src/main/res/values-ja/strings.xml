@@ -35,4 +35,14 @@
     <plurals name="preferred_nudge_minutes_over">
         <item quantity="other">%1$d分オーバー</item>
     </plurals>
+    <string name="awareness_left">残り%1$s</string>
+    <string name="awareness_over">%1$s超過</string>
+    <string name="awareness_under_a_minute_left">残り1分未満</string>
+    <string name="awareness_reached">設定した時間に達しました</string>
+    <string name="awareness_under_a_minute_over">超過1分未満</string>
+    <string name="awareness_minutes">%1$d分</string>
+    <string name="awareness_hours">%1$d時間</string>
+    <string name="awareness_hours_minutes">%1$d時間%2$d分</string>
+    <string name="awareness_used">%2$d分中%1$d分使用</string>
+    <string name="awareness_leave_now">今すぐ離れる</string>
 </resources>

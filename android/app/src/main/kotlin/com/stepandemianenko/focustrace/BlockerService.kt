@@ -43,9 +43,13 @@ class BlockerService : Service() {
     private var overlayAppKey: String? = null
     private var nudgeView: View? = null
     private var pendingNudge: PreferredNudge? = null
+    private var pendingAwarenessTime: AwarenessTime? = null
+    private var nudgeAppKey: String? = null
+    private var leaveButtonView: View? = null
     private var nudgeForeground: String? = null
     private val nudgeSchedule = NudgeSchedule()
     private val hideNudge = Runnable { removeNudge() }
+    private val hideLeaveButton = Runnable { removeLeaveButton() }
     private var lastBlockedAppKey: String? = null
     private var dayKey: String = ""
     private val warnedDailyLimitKeys = mutableSetOf<String>()
@@ -86,11 +90,15 @@ class BlockerService : Service() {
         try {
             // Only an open, unblocked app near its preferred limit sets pendingNudge.
             pendingNudge = null
+            pendingAwarenessTime = null
             nudgeForeground = null
             tick(performance, queryMetrics)
             val nudge = pendingNudge
-            if (nudge == null) removeNudge()
-            if (nudgeSchedule.isDue(nudgeForeground, nudge, System.currentTimeMillis())) showNudge(nudge!!)
+            // Leaving the app (or a hard block taking over) takes it down at once.
+            if (nudge == null || nudge.appKey != nudgeAppKey) removeNudge()
+            if (nudgeSchedule.isDue(nudgeForeground, nudge, System.currentTimeMillis())) {
+                showNudge(nudge!!, pendingAwarenessTime.takeIf { nudgeSchedule.awareness })
+            }
         } finally {
             performance?.finish(queryMetrics)
         }
@@ -166,6 +174,10 @@ class BlockerService : Service() {
             lastBlockedAppKey = null
             removeOverlay()
             pendingNudge = configuration.preferredNudge(foregroundPackage, usageSeconds)
+            if (pendingNudge != null) {
+                pendingAwarenessTime = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
+                    ?.let { AwarenessTime.of(it, usageSeconds) }
+            }
             return
         }
 
@@ -445,8 +457,12 @@ class BlockerService : Service() {
             WindowManager.LayoutParams.TYPE_PHONE
         }
 
-    /** A soft edge glow and a time label that fade away; touches pass through. */
-    private fun showNudge(nudge: PreferredNudge) {
+    /**
+     * A soft edge glow and a time label that fade away; touches pass through.
+     * On opening the app, [awareness] swaps the label for the central icon and
+     * usage lines, and in red adds a Leave now button in its own small window.
+     */
+    private fun showNudge(nudge: PreferredNudge, awareness: AwarenessTime?) {
         removeNudge()
         val density = resources.displayMetrics.density
         val color = if (nudge.red) NUDGE_RED_COLOR else NUDGE_AMBER_COLOR
@@ -456,6 +472,7 @@ class BlockerService : Service() {
         // never progressed and the nudge stayed invisible. The system fades
         // the window in and out instead (see nudgeParams).
         val root = FrameLayout(this)
+        val edges = mutableListOf<View>()
         for ((gravity, orientation) in listOf(
             Gravity.TOP to GradientDrawable.Orientation.TOP_BOTTOM,
             Gravity.BOTTOM to GradientDrawable.Orientation.BOTTOM_TOP,
@@ -466,6 +483,7 @@ class BlockerService : Service() {
             root.addView(
                 View(this).apply {
                     background = GradientDrawable(orientation, intArrayOf(color, Color.TRANSPARENT))
+                    edges += this
                 },
                 FrameLayout.LayoutParams(
                     if (isHorizontal) FrameLayout.LayoutParams.MATCH_PARENT else glowSize,
@@ -474,7 +492,15 @@ class BlockerService : Service() {
                 ),
             )
         }
-        root.addView(
+        val palette = awareness?.let { AwarenessPalette.of(nudge.red, isAppThemeDark()) }
+        val content = awareness?.let { awarenessCard(it, nudge.red, palette!!) }
+        if (content != null) {
+            root.addView(content, FrameLayout.LayoutParams(
+                awarenessCardWidth(),
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER,
+            ))
+        } else root.addView(
             TextView(this).apply {
                 val minutes = nudge.minutesLeft
                 text = if (minutes == 0) {
@@ -513,15 +539,221 @@ class BlockerService : Service() {
             return
         }
         nudgeView = root
+        nudgeAppKey = nudge.appKey
         if (nudge.red) playRedNudgeHaptic()
+        var windowHoldMs = NUDGE_HOLD_MS
+        if (content != null) {
+            val contentHoldMs = if (nudge.red) AWARENESS_RED_HOLD_MS else AWARENESS_AMBER_HOLD_MS
+            content.alpha = 0f
+            content.animate().alpha(1f).setDuration(AWARENESS_FADE_IN_MS).withEndAction {
+                content.animate().alpha(0f).setStartDelay(contentHoldMs).setDuration(AWARENESS_FADE_OUT_MS)
+            }
+            if (contentHoldMs + AWARENESS_FADE_OUT_MS > windowHoldMs) {
+                // The border keeps its own time; only the content stays longer.
+                for (edge in edges) {
+                    edge.animate().alpha(0f).setStartDelay(NUDGE_HOLD_MS).setDuration(AWARENESS_FADE_OUT_MS)
+                }
+                windowHoldMs = AWARENESS_FADE_IN_MS + contentHoldMs + AWARENESS_FADE_OUT_MS
+            }
+            if (nudge.red) {
+                showLeaveButton(content, palette!!)
+                handler.postDelayed(hideLeaveButton, AWARENESS_FADE_IN_MS + contentHoldMs)
+            }
+        }
         // On the handler: no frame or animation is needed to take it down.
-        handler.postDelayed(hideNudge, NUDGE_HOLD_MS)
+        handler.postDelayed(hideNudge, windowHoldMs)
+    }
+
+    /**
+     * The awareness card: icon, time line and usage line on a softly tinted
+     * surface; in red, room below for Leave now. It sits in the touch-through
+     * nudge window, so it never takes a tap.
+     */
+    private fun awarenessCard(time: AwarenessTime, red: Boolean, palette: AwarenessPalette): LinearLayout {
+        val density = resources.displayMetrics.density
+        fun text(size: Float, color: Int, medium: Boolean) = TextView(this).apply {
+            textSize = size
+            setTextColor(color)
+            gravity = Gravity.CENTER
+            if (medium) typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+        }
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            val padding = (AWARENESS_CARD_PADDING_DP * density).toInt()
+            setPadding(padding, padding, padding, padding)
+            background = GradientDrawable().apply {
+                setColor(palette.surface)
+                setStroke(density.toInt().coerceAtLeast(1), palette.border)
+                cornerRadius = AWARENESS_CARD_RADIUS_DP * density
+            }
+            elevation = AWARENESS_CARD_ELEVATION_DP * density
+            val iconSize = (AWARENESS_ICON_DP * density).toInt()
+            addView(
+                ImageView(this@BlockerService).apply {
+                    setImageResource(if (red) R.drawable.ic_awareness_lock else R.drawable.ic_awareness_clock)
+                    setColorFilter(palette.accent)
+                },
+                LinearLayout.LayoutParams(iconSize, iconSize).apply { bottomMargin = (12 * density).toInt() },
+            )
+            val fullWidth = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            )
+            addView(text(23f, palette.text, medium = true).apply { text = awarenessPrimary(time) }, fullWidth)
+            addView(
+                text(14f, palette.secondaryText, medium = false).apply {
+                    text = FocusTraceLocale.getString(
+                        this@BlockerService,
+                        R.string.awareness_used,
+                        time.usedMinutes,
+                        time.limitMinutes,
+                    )
+                },
+                LinearLayout.LayoutParams(fullWidth).apply { topMargin = (2 * density).toInt() },
+            )
+            if (red) {
+                // The button itself lives in its own touchable window; this
+                // empty slot holds its place inside the card.
+                addView(View(this@BlockerService), LinearLayout.LayoutParams(
+                    1,
+                    (AWARENESS_BUTTON_HEIGHT_DP * density).toInt(),
+                ).apply { topMargin = (AWARENESS_BUTTON_GAP_DP * density).toInt() })
+            }
+        }
+    }
+
+    private fun awarenessCardWidth(): Int {
+        val metrics = resources.displayMetrics
+        return minOf(
+            (metrics.widthPixels * AWARENESS_CARD_WIDTH_FRACTION).toInt(),
+            (AWARENESS_CARD_MAX_WIDTH_DP * metrics.density).toInt(),
+        )
+    }
+
+    /**
+     * Whether the theme picked in FocusTrace is a dark one. Read from the
+     * Flutter settings table only when a card shows (at most once per app per
+     * cooldown); any failure falls back to Midnight, the default dark theme.
+     */
+    private fun isAppThemeDark(): Boolean = try {
+        android.database.sqlite.SQLiteDatabase.openDatabase(
+            getDatabasePath(FLUTTER_DATABASE).path,
+            null,
+            android.database.sqlite.SQLiteDatabase.OPEN_READONLY,
+        ).use { db ->
+            db.rawQuery("SELECT value FROM settings WHERE key = 'app_theme'", null).use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) !in LIGHT_THEMES else true
+            }
+        }
+    } catch (_: Exception) {
+        true
+    }
+
+    private fun awarenessPrimary(time: AwarenessTime): String {
+        fun duration(): String {
+            val hours = time.minutes / 60
+            val minutes = time.minutes % 60
+            return when {
+                hours == 0L -> FocusTraceLocale.getString(this, R.string.awareness_minutes, minutes)
+                minutes == 0L -> FocusTraceLocale.getString(this, R.string.awareness_hours, hours)
+                else -> FocusTraceLocale.getString(this, R.string.awareness_hours_minutes, hours, minutes)
+            }
+        }
+        return when (time.kind) {
+            AwarenessTime.Kind.Left -> FocusTraceLocale.getString(this, R.string.awareness_left, duration())
+            AwarenessTime.Kind.UnderAMinuteLeft ->
+                FocusTraceLocale.getString(this, R.string.awareness_under_a_minute_left)
+            AwarenessTime.Kind.Reached -> FocusTraceLocale.getString(this, R.string.awareness_reached)
+            AwarenessTime.Kind.UnderAMinuteOver ->
+                FocusTraceLocale.getString(this, R.string.awareness_under_a_minute_over)
+            AwarenessTime.Kind.Over -> FocusTraceLocale.getString(this, R.string.awareness_over, duration())
+        }
+    }
+
+    /**
+     * Leave now in a window just the button's size, so it is the only place
+     * the overlay takes touches; everywhere else reaches the app underneath.
+     */
+    private fun showLeaveButton(content: View, palette: AwarenessPalette) {
+        val density = resources.displayMetrics.density
+        content.measure(
+            View.MeasureSpec.makeMeasureSpec(awarenessCardWidth(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        val buttonHeight = (AWARENESS_BUTTON_HEIGHT_DP * density).toInt()
+        val button = TextView(this).apply {
+            text = FocusTraceLocale.getString(this@BlockerService, R.string.awareness_leave_now)
+            setTextColor(palette.text)
+            textSize = 15f
+            typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+            gravity = Gravity.CENTER
+            minWidth = (AWARENESS_BUTTON_MIN_WIDTH_DP * density).toInt()
+            val padding = (24 * density).toInt()
+            setPadding(padding, 0, padding, 0)
+            // Outline only: the card surface shows through, as in the mockup.
+            background = GradientDrawable().apply {
+                setColor(Color.TRANSPARENT)
+                setStroke((1.2f * density).toInt().coerceAtLeast(1), palette.accent)
+                cornerRadius = buttonHeight / 2f
+            }
+            setOnClickListener {
+                // The home screen, as the block overlay's Leave does. The app
+                // keeps running; the cooldown already started when this showed.
+                removeNudge()
+                startActivity(
+                    Intent(Intent.ACTION_MAIN)
+                        .addCategory(Intent.CATEGORY_HOME)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }
+        }
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            buttonHeight,
+            overlayType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).apply {
+            gravity = Gravity.CENTER
+            // Drawn at the card's opacity so the two read as one piece.
+            alpha = NUDGE_WINDOW_ALPHA
+            // Same spot as the empty slot at the bottom of the centred card.
+            y = content.measuredHeight / 2 - content.paddingBottom - buttonHeight / 2
+            windowAnimations = android.R.style.Animation_Toast
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        try {
+            windowManager.addView(button, params)
+            leaveButtonView = button
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun removeLeaveButton() {
+        handler.removeCallbacks(hideLeaveButton)
+        val view = leaveButtonView ?: return
+        leaveButtonView = null
+        try {
+            windowManager.removeView(view)
+        } catch (_: Exception) {
+        }
     }
 
     private fun removeNudge() {
         handler.removeCallbacks(hideNudge)
+        removeLeaveButton()
+        nudgeAppKey = null
         val view = nudgeView ?: return
         nudgeView = null
+        // Pending fades would otherwise hold the detached views until they end.
+        (view as FrameLayout).run { for (i in 0 until childCount) getChildAt(i).animate().cancel() }
         try {
             windowManager.removeView(view)
         } catch (_: Exception) {
@@ -675,9 +907,50 @@ class BlockerService : Service() {
         const val NUDGE_HOLD_MS = 3000L
         const val NUDGE_AMBER_COLOR = 0xFFFFB74D.toInt()
         const val NUDGE_RED_COLOR = 0xFFE53935.toInt()
+        // Awareness content on opening an app; the cooldown is in RestrictionRules.
+        const val AWARENESS_FADE_IN_MS = 200L
+        const val AWARENESS_FADE_OUT_MS = 300L
+        const val AWARENESS_AMBER_HOLD_MS = 2000L
+        const val AWARENESS_RED_HOLD_MS = 5000L
+        const val AWARENESS_ICON_DP = 44
+        const val AWARENESS_BUTTON_HEIGHT_DP = 48
+        const val AWARENESS_BUTTON_MIN_WIDTH_DP = 160
+        const val AWARENESS_BUTTON_GAP_DP = 18
+        const val AWARENESS_CARD_PADDING_DP = 22
+        const val AWARENESS_CARD_RADIUS_DP = 24
+        const val AWARENESS_CARD_ELEVATION_DP = 6
+        const val AWARENESS_CARD_WIDTH_FRACTION = 0.76f
+        const val AWARENESS_CARD_MAX_WIDTH_DP = 360
+        const val FLUTTER_DATABASE = "focus_trace.db"
+        /** AppThemeChoice names with a light surface; every other theme is dark. */
+        val LIGHT_THEMES = setOf("paper", "sage")
         val TIKTOK_PACKAGES = setOf(
             "com.zhiliaoapp.musically",
             "com.ss.android.ugc.trill",
         )
+    }
+}
+
+/**
+ * Semantic colours for the awareness card, one light and one dark treatment
+ * per state, following the FocusTrace theme rather than the app underneath.
+ */
+internal data class AwarenessPalette(
+    val surface: Int,
+    val accent: Int,
+    val text: Int,
+    val secondaryText: Int,
+) {
+    /** A softer line than the icon, in the same colour. */
+    val border: Int
+        get() = (accent and 0x00FFFFFF) or (0xA0 shl 24)
+
+    companion object {
+        fun of(red: Boolean, dark: Boolean): AwarenessPalette = when {
+            !red && !dark -> AwarenessPalette(0xFFFFF5E1.toInt(), 0xFFA86400.toInt(), 0xFF3B2810.toInt(), 0xFF664A28.toInt())
+            !red && dark -> AwarenessPalette(0xFF2A2417.toInt(), 0xFFFFC94D.toInt(), 0xFFFFF5E8.toInt(), 0xFFE6D6BE.toInt())
+            red && !dark -> AwarenessPalette(0xFFFFECE8.toInt(), 0xFFD0433A.toInt(), 0xFF4A1A20.toInt(), 0xFF76363C.toInt())
+            else -> AwarenessPalette(0xFF2C1D20.toInt(), 0xFFFF7366.toInt(), 0xFFFFF0EE.toInt(), 0xFFEDCDC9.toInt())
+        }
     }
 }

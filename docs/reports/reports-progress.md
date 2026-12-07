@@ -34,7 +34,9 @@
   com.stepandemianenko.focustrace.dev, signed with the same certificate as the
   prior local dev APK. No cloud-sync URL supplied.
 - Relevant commit: the weekly-reflection commit containing this entry, based
-  on 6cb2d60. Existing Android awareness edits remain separate local work.
+  on 6cb2d60. Remote overlay commit 55cf715 was then merged after verifying
+  its incoming files exactly matched the existing local awareness work; the
+  combined tree preserves the code used for the tests and dev APK above.
 
 ## 2026-11-28 - Claude
 
