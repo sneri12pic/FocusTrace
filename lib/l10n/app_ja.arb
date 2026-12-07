@@ -319,6 +319,7 @@
   "trackingAndroidUsageAccess": "Androidの使用状況は「使用状況へのアクセス」から読み取られます。",
   "trackingUnsupportedPlatform": "このプラットフォームでは使用状況の追跡にまだ対応していません。",
   "trackingError": "追跡中に問題が発生しました。自動的に再試行します。",
+  "bubbleOpenDetails": "詳細",
   "bubblePercentageOfToday": "今日の{percentage}%",
   "@bubblePercentageOfToday": {
     "placeholders": {

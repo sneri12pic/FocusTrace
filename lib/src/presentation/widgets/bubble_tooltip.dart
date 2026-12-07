@@ -5,9 +5,12 @@ import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
 
 class BubbleTooltip extends StatelessWidget {
-  const BubbleTooltip({required this.item, super.key});
+  const BubbleTooltip({required this.item, this.onOpenDetails, super.key});
 
   final UsageItem item;
+
+  /// Opens the app's usage details; the button is hidden when null.
+  final VoidCallback? onOpenDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +72,20 @@ class BubbleTooltip extends StatelessWidget {
                   color: AppPalette.of(context).ink.withValues(alpha: 0.76),
                 ),
               ),
+              if (onOpenDetails != null) ...[
+                const SizedBox(height: 4),
+                TextButton.icon(
+                  key: const ValueKey('bubble-tooltip-details'),
+                  onPressed: onOpenDetails,
+                  iconAlignment: IconAlignment.end,
+                  icon: const Icon(Icons.chevron_right_rounded, size: 18),
+                  label: Text(context.l10n.bubbleOpenDetails),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    alignment: Alignment.centerLeft,
+                  ),
+                ),
+              ],
             ],
           ),
         ),

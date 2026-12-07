@@ -118,6 +118,14 @@ class UsageBubbleScreen extends ConsumerWidget {
                           isBlocked: blockedItemIds.contains(item.id),
                         )
                       : null,
+                  onItemDetailsRequested: (item) {
+                    viewModel.clearSelection();
+                    openUsageDetails(
+                      context,
+                      ref,
+                      summaries.firstWhere((s) => s.appKey == item.id),
+                    );
+                  },
                   onSelectionDismissed: viewModel.clearSelection,
                 ),
               ],

@@ -319,6 +319,7 @@
   "trackingAndroidUsageAccess": "Android usage is read from Usage Access.",
   "trackingUnsupportedPlatform": "Usage tracking is not supported on this platform yet.",
   "trackingError": "Tracking ran into a problem. It will retry automatically.",
+  "bubbleOpenDetails": "Details",
   "bubblePercentageOfToday": "{percentage}% of today",
   "@bubblePercentageOfToday": {
     "placeholders": {
