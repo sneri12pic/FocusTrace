@@ -319,6 +319,7 @@
   "trackingAndroidUsageAccess": "L’utilisation sur Android est lue via l’accès aux données d’utilisation.",
   "trackingUnsupportedPlatform": "Le suivi de l’utilisation n’est pas encore pris en charge sur cette plateforme.",
   "trackingError": "Un problème est survenu pendant le suivi. Une nouvelle tentative aura lieu automatiquement.",
+  "bubbleOpenDetails": "Détails",
   "bubblePercentageOfToday": "{percentage}% du total d’aujourd’hui",
   "@bubblePercentageOfToday": {
     "placeholders": {

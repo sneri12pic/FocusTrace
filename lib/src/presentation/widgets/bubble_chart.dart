@@ -17,6 +17,7 @@ class BubbleChart extends StatefulWidget {
     required this.nearLimitItemIds,
     required this.onItemSelected,
     this.onItemLongPressed,
+    this.onItemDetailsRequested,
     required this.onSelectionDismissed,
     this.onLayoutComputed,
     super.key,
@@ -28,6 +29,9 @@ class BubbleChart extends StatefulWidget {
   final Set<String> nearLimitItemIds;
   final ValueChanged<UsageItem> onItemSelected;
   final ValueChanged<UsageItem>? onItemLongPressed;
+
+  /// Shows a Details button in the tooltip when set.
+  final ValueChanged<UsageItem>? onItemDetailsRequested;
   final VoidCallback onSelectionDismissed;
   final VoidCallback? onLayoutComputed;
 
@@ -40,7 +44,7 @@ class BubbleChart extends StatefulWidget {
 
 class _BubbleChartState extends State<BubbleChart>
     with TickerProviderStateMixin {
-  static const _tooltipLifetime = Duration(seconds: 4);
+  static const _tooltipLifetime = Duration(seconds: 6);
   static const _tooltipFadeDuration = Duration(milliseconds: 400);
 
   late final AnimationController _layoutController;
@@ -209,10 +213,21 @@ class _BubbleChartState extends State<BubbleChart>
               left: _clamp(selectedLayout.center.dx - 82, 8, size.width - 172),
               top: _tooltipTop(selectedLayout, size.height),
               width: 164,
-              child: AnimatedOpacity(
-                opacity: _tooltipVisible ? 1 : 0,
-                duration: _tooltipFadeDuration,
-                child: BubbleTooltip(item: selectedLayout.item),
+              child: IgnorePointer(
+                // A fading tooltip must not catch taps meant for bubbles.
+                ignoring: !_tooltipVisible,
+                child: AnimatedOpacity(
+                  opacity: _tooltipVisible ? 1 : 0,
+                  duration: _tooltipFadeDuration,
+                  child: BubbleTooltip(
+                    item: selectedLayout.item,
+                    onOpenDetails: widget.onItemDetailsRequested == null
+                        ? null
+                        : () => widget.onItemDetailsRequested!(
+                            selectedLayout.item,
+                          ),
+                  ),
+                ),
               ),
             ),
         ],
@@ -382,10 +397,11 @@ class _BubbleChartState extends State<BubbleChart>
 
   double _tooltipTop(_BubbleLayout layout, double height) {
     final below = layout.center.dy + layout.radius + 10;
-    if (below + 120 <= height) {
+    // Tooltip is ~160dp tall with the Details button.
+    if (below + 160 <= height) {
       return below;
     }
-    return math.max(8, layout.center.dy - layout.radius - 124);
+    return math.max(8, layout.center.dy - layout.radius - 164);
   }
 }
 

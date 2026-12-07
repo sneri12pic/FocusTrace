@@ -1017,6 +1017,12 @@ abstract class AppLocalizations {
   /// **'Tracking ran into a problem. It will retry automatically.'**
   String get trackingError;
 
+  /// No description provided for @bubbleOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get bubbleOpenDetails;
+
   /// No description provided for @bubblePercentageOfToday.
   ///
   /// In en, this message translates to:

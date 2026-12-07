@@ -437,7 +437,7 @@ void main() {
     );
 
     // Let the tooltip auto-dismiss so no timers are pending at test end.
-    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(seconds: 6));
     await tester.pump(const Duration(seconds: 1));
     expect(
       find.descendant(

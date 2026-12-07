@@ -557,6 +557,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un problème est survenu pendant le suivi. Une nouvelle tentative aura lieu automatiquement.';
 
   @override
+  String get bubbleOpenDetails => 'Détails';
+
+  @override
   String bubblePercentageOfToday(String percentage) {
     return '$percentage% du total d’aujourd’hui';
   }

@@ -555,6 +555,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Під час відстеження сталася помилка. Спробу буде повторено автоматично.';
 
   @override
+  String get bubbleOpenDetails => 'Деталі';
+
+  @override
   String bubblePercentageOfToday(String percentage) {
     return '$percentage% від сьогодні';
   }

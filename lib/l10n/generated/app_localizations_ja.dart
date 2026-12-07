@@ -521,6 +521,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get trackingError => '追跡中に問題が発生しました。自動的に再試行します。';
 
   @override
+  String get bubbleOpenDetails => '詳細';
+
+  @override
   String bubblePercentageOfToday(String percentage) {
     return '今日の$percentage%';
   }

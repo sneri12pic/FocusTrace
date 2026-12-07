@@ -542,6 +542,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tracking ran into a problem. It will retry automatically.';
 
   @override
+  String get bubbleOpenDetails => 'Details';
+
+  @override
   String bubblePercentageOfToday(String percentage) {
     return '$percentage% of today';
   }
