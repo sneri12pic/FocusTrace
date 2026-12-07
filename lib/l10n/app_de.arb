@@ -1138,5 +1138,14 @@
   "stpUpcoming": "Demnächst",
   "stpSelectDay": "Tippe auf einen Tag, um seine Zeitleiste zu sehen.",
   "stpApps": "Apps in diesem Block",
-  "stpTotalsOnlyShort": "Nur Summen"
+  "stpTotalsOnlyShort": "Nur Summen",
+  "reflectionTitle": "Wochenreflexion",
+  "reflectionSubtitle": "Ein Moment, um zurückzublicken, wahrzunehmen und freundlich zu dir selbst zu sein.",
+  "reflectionRecordedUsage": "Erfasste Bildschirmzeit",
+  "reflectionQuestion": "Wie fühlst du dich mit deiner Bildschirmzeit in dieser Woche?",
+  "reflectionCalm": "Ruhig",
+  "reflectionBalanced": "Ausgeglichen",
+  "reflectionOverwhelmed": "Überfordert",
+  "reflectionSave": "Reflexion speichern",
+  "reflectionSaved": "Reflexion gespeichert"
 }

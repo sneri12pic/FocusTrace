@@ -1960,4 +1960,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Totaux seulement';
+
+  @override
+  String get reflectionTitle => 'Bilan de la semaine';
+
+  @override
+  String get reflectionSubtitle =>
+      'Un moment pour prendre du recul, observer et faire preuve de bienveillance envers toi-même.';
+
+  @override
+  String get reflectionRecordedUsage => 'Temps d’écran enregistré';
+
+  @override
+  String get reflectionQuestion =>
+      'Comment te sens-tu par rapport à ton temps d’écran cette semaine ?';
+
+  @override
+  String get reflectionCalm => 'Calme';
+
+  @override
+  String get reflectionBalanced => 'En équilibre';
+
+  @override
+  String get reflectionOverwhelmed => 'Débordé';
+
+  @override
+  String get reflectionSave => 'Enregistrer le bilan';
+
+  @override
+  String get reflectionSaved => 'Bilan enregistré';
 }

@@ -3332,6 +3332,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Totals only'**
   String get stpTotalsOnlyShort;
+
+  /// No description provided for @reflectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection'**
+  String get reflectionTitle;
+
+  /// No description provided for @reflectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment to look back, notice, and be kind to yourself.'**
+  String get reflectionSubtitle;
+
+  /// No description provided for @reflectionRecordedUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded screen time'**
+  String get reflectionRecordedUsage;
+
+  /// No description provided for @reflectionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling about your screen time this week?'**
+  String get reflectionQuestion;
+
+  /// No description provided for @reflectionCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get reflectionCalm;
+
+  /// No description provided for @reflectionBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get reflectionBalanced;
+
+  /// No description provided for @reflectionOverwhelmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Overwhelmed'**
+  String get reflectionOverwhelmed;
+
+  /// No description provided for @reflectionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reflection'**
+  String get reflectionSave;
+
+  /// No description provided for @reflectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection saved'**
+  String get reflectionSaved;
 }
 
 class _AppLocalizationsDelegate

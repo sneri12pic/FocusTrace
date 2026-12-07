@@ -1138,5 +1138,14 @@
   "stpUpcoming": "Upcoming",
   "stpSelectDay": "Tap a day to see its timeline.",
   "stpApps": "Apps in this block",
-  "stpTotalsOnlyShort": "Totals only"
+  "stpTotalsOnlyShort": "Totals only",
+  "reflectionTitle": "Weekly reflection",
+  "reflectionSubtitle": "A moment to look back, notice, and be kind to yourself.",
+  "reflectionRecordedUsage": "Recorded screen time",
+  "reflectionQuestion": "How are you feeling about your screen time this week?",
+  "reflectionCalm": "Calm",
+  "reflectionBalanced": "Balanced",
+  "reflectionOverwhelmed": "Overwhelmed",
+  "reflectionSave": "Save reflection",
+  "reflectionSaved": "Reflection saved"
 }

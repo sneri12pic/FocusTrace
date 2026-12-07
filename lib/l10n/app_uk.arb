@@ -1138,5 +1138,14 @@
   "stpUpcoming": "Попереду",
   "stpSelectDay": "Торкніться дня, щоб побачити його хронологію.",
   "stpApps": "Застосунки в цьому блоці",
-  "stpTotalsOnlyShort": "Лише підсумки"
+  "stpTotalsOnlyShort": "Лише підсумки",
+  "reflectionTitle": "Щотижнева рефлексія",
+  "reflectionSubtitle": "Мить, щоб озирнутися, помітити свої відчуття й поставитися до себе з добротою.",
+  "reflectionRecordedUsage": "Зафіксований екранний час",
+  "reflectionQuestion": "Як ти почуваєшся щодо свого екранного часу цього тижня?",
+  "reflectionCalm": "Спокій",
+  "reflectionBalanced": "Рівновага",
+  "reflectionOverwhelmed": "Перевантаження",
+  "reflectionSave": "Зберегти рефлексію",
+  "reflectionSaved": "Рефлексію збережено"
 }

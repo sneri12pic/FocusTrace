@@ -1138,5 +1138,14 @@
   "stpUpcoming": "Em breve",
   "stpSelectDay": "Toque num dia para ver a linha do tempo.",
   "stpApps": "Apps neste bloco",
-  "stpTotalsOnlyShort": "Só totais"
+  "stpTotalsOnlyShort": "Só totais",
+  "reflectionTitle": "Reflexão semanal",
+  "reflectionSubtitle": "Um momento para olhar para trás, perceber e tratar-se com gentileza.",
+  "reflectionRecordedUsage": "Tempo de tela registrado",
+  "reflectionQuestion": "Como você se sente em relação ao seu tempo de tela nesta semana?",
+  "reflectionCalm": "Em calma",
+  "reflectionBalanced": "Em equilíbrio",
+  "reflectionOverwhelmed": "Sobrecarregado",
+  "reflectionSave": "Salvar reflexão",
+  "reflectionSaved": "Reflexão salva"
 }

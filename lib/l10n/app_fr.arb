@@ -1138,5 +1138,14 @@
   "stpUpcoming": "À venir",
   "stpSelectDay": "Touchez un jour pour voir sa chronologie.",
   "stpApps": "Apps dans ce bloc",
-  "stpTotalsOnlyShort": "Totaux seulement"
+  "stpTotalsOnlyShort": "Totaux seulement",
+  "reflectionTitle": "Bilan de la semaine",
+  "reflectionSubtitle": "Un moment pour prendre du recul, observer et faire preuve de bienveillance envers toi-même.",
+  "reflectionRecordedUsage": "Temps d’écran enregistré",
+  "reflectionQuestion": "Comment te sens-tu par rapport à ton temps d’écran cette semaine ?",
+  "reflectionCalm": "Calme",
+  "reflectionBalanced": "En équilibre",
+  "reflectionOverwhelmed": "Débordé",
+  "reflectionSave": "Enregistrer le bilan",
+  "reflectionSaved": "Bilan enregistré"
 }

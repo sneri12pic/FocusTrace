@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../data/repositories/weekly_reflection_repository.dart';
 import '../../domain/models/restriction_event.dart';
 import '../../domain/models/usage_report.dart';
 import '../localization/app_localizations_x.dart';
@@ -12,6 +13,7 @@ import '../providers.dart';
 import '../widgets/app_icon_avatar.dart';
 import '../widgets/usage_card_theme.dart';
 import 'restrictions_screen.dart' show restrictedAppIconsProvider;
+import 'weekly_reflection_screen.dart';
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
@@ -56,6 +58,28 @@ class ReportsScreen extends ConsumerWidget {
                     onRetry: viewModel.load,
                   )
                 else if (report != null) ...[
+                  if (report.period == UsageReportPeriod.weekly) ...[
+                    Card(
+                      child: ListTile(
+                        key: const ValueKey('reports-weekly-reflection'),
+                        leading: const Icon(Icons.eco_outlined),
+                        title: Text(context.l10n.reflectionTitle),
+                        subtitle: Text(context.l10n.reflectionSubtitle),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => WeeklyReflectionScreen(
+                              report: report,
+                              repository: WeeklyReflectionRepository(
+                                ref.read(localDataSourceProvider),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   if (report.isEmpty)
                     _MessageCard(
                       icon: Icons.insights_outlined,

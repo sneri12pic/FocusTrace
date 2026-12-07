@@ -1953,4 +1953,33 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => 'Лише підсумки';
+
+  @override
+  String get reflectionTitle => 'Щотижнева рефлексія';
+
+  @override
+  String get reflectionSubtitle =>
+      'Мить, щоб озирнутися, помітити свої відчуття й поставитися до себе з добротою.';
+
+  @override
+  String get reflectionRecordedUsage => 'Зафіксований екранний час';
+
+  @override
+  String get reflectionQuestion =>
+      'Як ти почуваєшся щодо свого екранного часу цього тижня?';
+
+  @override
+  String get reflectionCalm => 'Спокій';
+
+  @override
+  String get reflectionBalanced => 'Рівновага';
+
+  @override
+  String get reflectionOverwhelmed => 'Перевантаження';
+
+  @override
+  String get reflectionSave => 'Зберегти рефлексію';
+
+  @override
+  String get reflectionSaved => 'Рефлексію збережено';
 }

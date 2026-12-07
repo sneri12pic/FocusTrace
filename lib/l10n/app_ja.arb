@@ -1138,5 +1138,14 @@
   "stpUpcoming": "これから",
   "stpSelectDay": "日をタップするとタイムラインを表示します。",
   "stpApps": "このブロックのアプリ",
-  "stpTotalsOnlyShort": "合計のみ"
+  "stpTotalsOnlyShort": "合計のみ",
+  "reflectionTitle": "今週の振り返り",
+  "reflectionSubtitle": "少し立ち止まり、振り返り、自分に優しくする時間。",
+  "reflectionRecordedUsage": "記録されたスクリーンタイム",
+  "reflectionQuestion": "今週のスクリーンタイムについて、どう感じていますか？",
+  "reflectionCalm": "穏やか",
+  "reflectionBalanced": "バランスが取れている",
+  "reflectionOverwhelmed": "圧倒されている",
+  "reflectionSave": "振り返りを保存",
+  "reflectionSaved": "振り返りを保存しました"
 }

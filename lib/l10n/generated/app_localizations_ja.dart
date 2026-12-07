@@ -1860,4 +1860,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stpTotalsOnlyShort => '合計のみ';
+
+  @override
+  String get reflectionTitle => '今週の振り返り';
+
+  @override
+  String get reflectionSubtitle => '少し立ち止まり、振り返り、自分に優しくする時間。';
+
+  @override
+  String get reflectionRecordedUsage => '記録されたスクリーンタイム';
+
+  @override
+  String get reflectionQuestion => '今週のスクリーンタイムについて、どう感じていますか？';
+
+  @override
+  String get reflectionCalm => '穏やか';
+
+  @override
+  String get reflectionBalanced => 'バランスが取れている';
+
+  @override
+  String get reflectionOverwhelmed => '圧倒されている';
+
+  @override
+  String get reflectionSave => '振り返りを保存';
+
+  @override
+  String get reflectionSaved => '振り返りを保存しました';
 }
