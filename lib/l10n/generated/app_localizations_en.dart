@@ -2009,7 +2009,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get breakSkipNote =>
-      'Hold a button for 3 seconds to skip or end a break.';
+      'Hold a button for 2 seconds to skip or end a break.';
+
+  @override
+  String get settingsDigitalWellbeingSection => 'Digital wellbeing';
+
+  @override
+  String get settingsPreferredUsageSubtitle => 'Awareness reminders';
+
+  @override
+  String settingsBreakSummary(String interval, String duration) {
+    return 'Every $interval · $duration break';
+  }
+
+  @override
+  String get settingsBreakDisabled => 'Off';
+
+  @override
+  String get settingsBreakHeroTitle => 'A moment for yourself';
+
+  @override
+  String get settingsBreakPreview => 'Preview break screen';
 
   @override
   String get settingsBreakSection => 'Take a break';
@@ -2043,7 +2063,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Needs usage access and permission to display over other apps.';
 
   @override
-  String get breakHoldHint => 'Press and hold for 3 seconds';
+  String get breakHoldHint => 'Press and hold for 2 seconds';
 
   @override
   String get breakLaterUsed =>

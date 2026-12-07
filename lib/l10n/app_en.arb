@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Done",
-  "breakSkipNote": "Hold a button for 3 seconds to skip or end a break.",
+  "breakSkipNote": "Hold a button for 2 seconds to skip or end a break.",
+  "settingsDigitalWellbeingSection": "Digital wellbeing",
+  "settingsPreferredUsageSubtitle": "Awareness reminders",
+  "settingsBreakSummary": "Every {interval} · {duration} break",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Off",
+  "settingsBreakHeroTitle": "A moment for yourself",
+  "settingsBreakPreview": "Preview break screen",
   "settingsBreakSection": "Take a break",
   "settingsBreakEnable": "Enable break reminders",
   "settingsBreakEnableSubtitle": "A gentle suggestion after a long stretch of continuous phone use.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "A quiet notification when your break timer ends.",
   "settingsBreakNote": "Breaks are only suggestions. You can always skip a break or end it early, and a break never blocks any app.",
   "settingsBreakNeedsAccess": "Needs usage access and permission to display over other apps.",
-  "breakHoldHint": "Press and hold for 3 seconds",
+  "breakHoldHint": "Press and hold for 2 seconds",
   "breakLaterUsed": "You've put off one break already. Even 2 minutes helps.",
   "settingsBreakOffTitle": "Turn off breaks?",
   "settingsBreakOffBody": "Break suggestions stop, and a break that's running ends now.",

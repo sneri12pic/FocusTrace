@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Concluir",
-  "breakSkipNote": "Segure um botão por 3 segundos para pular ou encerrar uma pausa.",
+  "breakSkipNote": "Segure um botão por 2 segundos para pular ou encerrar uma pausa.",
+  "settingsDigitalWellbeingSection": "Bem-estar digital",
+  "settingsPreferredUsageSubtitle": "Lembretes de uso",
+  "settingsBreakSummary": "A cada {interval} · pausa de {duration}",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Desativado",
+  "settingsBreakHeroTitle": "Um momento para você",
+  "settingsBreakPreview": "Prévia da tela de pausa",
   "settingsBreakSection": "Faça uma pausa",
   "settingsBreakEnable": "Ativar lembretes de pausa",
   "settingsBreakEnableSubtitle": "Uma sugestão gentil depois de muito tempo de uso contínuo do celular.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "Uma notificação discreta quando o timer da pausa terminar.",
   "settingsBreakNote": "Pausas são apenas sugestões. Você sempre pode pular ou encerrar antes, e uma pausa nunca bloqueia nenhum app.",
   "settingsBreakNeedsAccess": "Requer acesso ao uso e permissão para sobrepor outros apps.",
-  "breakHoldHint": "Segure por 3 segundos",
+  "breakHoldHint": "Segure por 2 segundos",
   "breakLaterUsed": "Você já adiou uma pausa. Até 2 minutos ajudam.",
   "settingsBreakOffTitle": "Desativar as pausas?",
   "settingsBreakOffBody": "As sugestões de pausa param, e a pausa em andamento termina agora.",

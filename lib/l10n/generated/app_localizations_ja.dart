@@ -1938,7 +1938,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get breakDone => '完了';
 
   @override
-  String get breakSkipNote => 'ボタンを3秒長押しすると、休憩をスキップまたは終了できます。';
+  String get breakSkipNote => 'ボタンを2秒長押しすると、休憩をスキップまたは終了できます。';
+
+  @override
+  String get settingsDigitalWellbeingSection => 'デジタルウェルビーイング';
+
+  @override
+  String get settingsPreferredUsageSubtitle => '利用時間のお知らせ';
+
+  @override
+  String settingsBreakSummary(String interval, String duration) {
+    return '$intervalごと · $durationの休憩';
+  }
+
+  @override
+  String get settingsBreakDisabled => 'オフ';
+
+  @override
+  String get settingsBreakHeroTitle => '自分のためのひととき';
+
+  @override
+  String get settingsBreakPreview => '休憩画面のプレビュー';
 
   @override
   String get settingsBreakSection => 'ひと休み';
@@ -1969,7 +1989,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBreakNeedsAccess => '使用状況へのアクセスと、他のアプリの上に表示する権限が必要です。';
 
   @override
-  String get breakHoldHint => '3秒間長押し';
+  String get breakHoldHint => '2秒間長押し';
 
   @override
   String get breakLaterUsed => '休憩はすでに一度先延ばししました。2分だけでも効果があります。';

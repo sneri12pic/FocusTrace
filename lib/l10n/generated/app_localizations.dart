@@ -3450,8 +3450,44 @@ abstract class AppLocalizations {
   /// No description provided for @breakSkipNote.
   ///
   /// In en, this message translates to:
-  /// **'Hold a button for 3 seconds to skip or end a break.'**
+  /// **'Hold a button for 2 seconds to skip or end a break.'**
   String get breakSkipNote;
+
+  /// No description provided for @settingsDigitalWellbeingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital wellbeing'**
+  String get settingsDigitalWellbeingSection;
+
+  /// No description provided for @settingsPreferredUsageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Awareness reminders'**
+  String get settingsPreferredUsageSubtitle;
+
+  /// No description provided for @settingsBreakSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {interval} · {duration} break'**
+  String settingsBreakSummary(String interval, String duration);
+
+  /// No description provided for @settingsBreakDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsBreakDisabled;
+
+  /// No description provided for @settingsBreakHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment for yourself'**
+  String get settingsBreakHeroTitle;
+
+  /// No description provided for @settingsBreakPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview break screen'**
+  String get settingsBreakPreview;
 
   /// No description provided for @settingsBreakSection.
   ///
@@ -3510,7 +3546,7 @@ abstract class AppLocalizations {
   /// No description provided for @breakHoldHint.
   ///
   /// In en, this message translates to:
-  /// **'Press and hold for 3 seconds'**
+  /// **'Press and hold for 2 seconds'**
   String get breakHoldHint;
 
   /// No description provided for @breakLaterUsed.

@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Terminé",
-  "breakSkipNote": "Maintiens un bouton 3 secondes pour passer ou arrêter une pause.",
+  "breakSkipNote": "Maintiens un bouton 2 secondes pour passer ou arrêter une pause.",
+  "settingsDigitalWellbeingSection": "Bien-être numérique",
+  "settingsPreferredUsageSubtitle": "Rappels de temps d’écran",
+  "settingsBreakSummary": "Toutes les {interval} · pause de {duration}",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Désactivé",
+  "settingsBreakHeroTitle": "Un moment pour vous",
+  "settingsBreakPreview": "Aperçu de la pause",
   "settingsBreakSection": "Faire une pause",
   "settingsBreakEnable": "Activer les rappels de pause",
   "settingsBreakEnableSubtitle": "Une suggestion douce après une longue utilisation continue du téléphone.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "Une notification discrète à la fin du minuteur.",
   "settingsBreakNote": "Les pauses ne sont que des suggestions. Tu peux toujours les passer ou les arrêter plus tôt, et une pause ne bloque jamais d'app.",
   "settingsBreakNeedsAccess": "Nécessite l'accès aux données d'utilisation et l'affichage par-dessus les autres apps.",
-  "breakHoldHint": "Maintenir 3 secondes",
+  "breakHoldHint": "Maintenir 2 secondes",
   "breakLaterUsed": "Tu as déjà reporté une pause. Même 2 minutes, ça aide.",
   "settingsBreakOffTitle": "Désactiver les pauses ?",
   "settingsBreakOffBody": "Les suggestions de pause s'arrêtent, et la pause en cours se termine maintenant.",

@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Hecho",
-  "breakSkipNote": "Mantén pulsado un botón 3 segundos para saltar o terminar un descanso.",
+  "breakSkipNote": "Mantén pulsado un botón 2 segundos para saltar o terminar un descanso.",
+  "settingsDigitalWellbeingSection": "Bienestar digital",
+  "settingsPreferredUsageSubtitle": "Recordatorios de uso",
+  "settingsBreakSummary": "Cada {interval} · pausa de {duration}",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Desactivado",
+  "settingsBreakHeroTitle": "Un momento para ti",
+  "settingsBreakPreview": "Vista previa del descanso",
   "settingsBreakSection": "Tómate un descanso",
   "settingsBreakEnable": "Activar recordatorios de descanso",
   "settingsBreakEnableSubtitle": "Una sugerencia amable tras un largo rato de uso continuo del móvil.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "Una notificación discreta cuando termina el temporizador.",
   "settingsBreakNote": "Los descansos son solo sugerencias. Siempre puedes saltarlos o terminarlos antes, y un descanso nunca bloquea ninguna app.",
   "settingsBreakNeedsAccess": "Requiere acceso al uso y permiso para mostrarse sobre otras apps.",
-  "breakHoldHint": "Mantén pulsado 3 segundos",
+  "breakHoldHint": "Mantén pulsado 2 segundos",
   "breakLaterUsed": "Ya has aplazado un descanso. Incluso 2 minutos ayudan.",
   "settingsBreakOffTitle": "¿Desactivar los descansos?",
   "settingsBreakOffBody": "Dejarás de recibir sugerencias, y el descanso en curso termina ahora.",

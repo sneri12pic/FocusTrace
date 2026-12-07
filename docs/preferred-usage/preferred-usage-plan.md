@@ -1,7 +1,7 @@
 # Preferred usage time — plan
 
 Scope: a daily soft limit per category or per app, set in onboarding and in
-Settings > Activity & data. Near and at the limit a brief nudge appears over
+Settings > Digital wellbeing. Near and at the limit a brief nudge appears over
 a counted app: a soft edge glow and a time label that fade away. Nothing is
 blocked.
 

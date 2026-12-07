@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,14 +95,14 @@ void main() {
     final finder = find.byKey(ValueKey(key));
     await tester.ensureVisible(finder);
     final gesture = await tester.startGesture(tester.getCenter(finder));
-    await tester.pump(kPressTimeout); // tap down lands after the press timeout
+    await tester.pump();
     await tester.pump(time);
     await tester.pump();
     await gesture.up();
     await tester.pump();
   }
 
-  testWidgets('Maybe later needs a 3-second hold; a tap or Back does nothing', (
+  testWidgets('Maybe later needs a 2-second hold; a tap or Back does nothing', (
     tester,
   ) async {
     stub(suggestion);
@@ -112,7 +111,28 @@ void main() {
     await tester.pump();
     await hold(tester, 'break-later', const Duration(seconds: 1));
     expect(calls.map((c) => c.method), isNot(contains('later')));
-    await hold(tester, 'break-later', const Duration(milliseconds: 3100));
+    await hold(tester, 'break-later', const Duration(milliseconds: 2200));
+    expect(calls.last.method, 'later');
+  });
+
+  testWidgets('sliding keeps a hold; letting go drains it slowly', (
+    tester,
+  ) async {
+    stub(suggestion);
+    await pump(tester, AppThemeChoice.paper);
+    final finder = find.byKey(const ValueKey('break-later'));
+    await tester.ensureVisible(finder);
+    final gesture = await tester.startGesture(tester.getCenter(finder));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    await gesture.moveBy(const Offset(80, 0)); // past the tap slop
+    await tester.pump(const Duration(milliseconds: 800));
+    await gesture.up();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(calls.map((c) => c.method), isNot(contains('later')));
+    // 1.5 s held, 0.3 s drained: 0.9 s more finishes it, a fresh hold would not.
+    await hold(tester, 'break-later', const Duration(milliseconds: 900));
     expect(calls.last.method, 'later');
   });
 
@@ -138,9 +158,9 @@ void main() {
     await pump(tester, AppThemeChoice.sage);
     expect(find.text('02:05'), findsOneWidget);
     await tester.binding.handlePopRoute();
-    await hold(tester, 'break-end', const Duration(seconds: 2));
+    await hold(tester, 'break-end', const Duration(seconds: 1));
     expect(calls.map((c) => c.method), isNot(contains('finish')));
-    await hold(tester, 'break-end', const Duration(milliseconds: 3100));
+    await hold(tester, 'break-end', const Duration(milliseconds: 2200));
     expect(calls.last.method, 'finish');
   });
 

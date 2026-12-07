@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "完了",
-  "breakSkipNote": "ボタンを3秒長押しすると、休憩をスキップまたは終了できます。",
+  "breakSkipNote": "ボタンを2秒長押しすると、休憩をスキップまたは終了できます。",
+  "settingsDigitalWellbeingSection": "デジタルウェルビーイング",
+  "settingsPreferredUsageSubtitle": "利用時間のお知らせ",
+  "settingsBreakSummary": "{interval}ごと · {duration}の休憩",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "オフ",
+  "settingsBreakHeroTitle": "自分のためのひととき",
+  "settingsBreakPreview": "休憩画面のプレビュー",
   "settingsBreakSection": "ひと休み",
   "settingsBreakEnable": "休憩リマインダーを有効にする",
   "settingsBreakEnableSubtitle": "スマホを長く連続して使ったときに、そっと提案します。",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "休憩タイマーが終わったときに静かに通知します。",
   "settingsBreakNote": "休憩はただの提案です。いつでもスキップや早めの終了ができ、アプリをブロックすることはありません。",
   "settingsBreakNeedsAccess": "使用状況へのアクセスと、他のアプリの上に表示する権限が必要です。",
-  "breakHoldHint": "3秒間長押し",
+  "breakHoldHint": "2秒間長押し",
   "breakLaterUsed": "休憩はすでに一度先延ばししました。2分だけでも効果があります。",
   "settingsBreakOffTitle": "休憩をオフにしますか？",
   "settingsBreakOffBody": "休憩の提案が止まり、進行中の休憩はすぐに終了します。",

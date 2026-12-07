@@ -2036,7 +2036,28 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get breakSkipNote =>
-      'Утримуйте кнопку 3 секунди, щоб пропустити або завершити перерву.';
+      'Утримуйте кнопку 2 секунди, щоб пропустити або завершити перерву.';
+
+  @override
+  String get settingsDigitalWellbeingSection => 'Цифрове благополуччя';
+
+  @override
+  String get settingsPreferredUsageSubtitle =>
+      'Нагадування про час використання';
+
+  @override
+  String settingsBreakSummary(String interval, String duration) {
+    return 'Кожні $interval · перерва $duration';
+  }
+
+  @override
+  String get settingsBreakDisabled => 'Вимкнено';
+
+  @override
+  String get settingsBreakHeroTitle => 'Мить для себе';
+
+  @override
+  String get settingsBreakPreview => 'Попередній перегляд перерви';
 
   @override
   String get settingsBreakSection => 'Зробіть перерву';
@@ -2070,7 +2091,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Потрібен доступ до даних про використання і дозвіл на показ поверх інших застосунків.';
 
   @override
-  String get breakHoldHint => 'Утримуйте 3 секунди';
+  String get breakHoldHint => 'Утримуйте 2 секунди';
 
   @override
   String get breakLaterUsed =>

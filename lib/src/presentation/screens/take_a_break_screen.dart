@@ -418,8 +418,9 @@ class _TakeABreakScreenState extends State<TakeABreakScreen> {
 /// gradient, so a blur would cost a layer and show nothing.
 ///
 /// With [onHeld] it is a hold button: skipping and ending early take a
-/// 3-second press, the fill shows the hold, and letting go early rolls it
-/// back. Screen readers get that as a long press (double-tap and hold).
+/// 2.1-second press, the fill shows the hold, and letting go early drains it
+/// slowly, so pressing again picks up where the fill has drained to. Raw
+/// pointer events, so sliding a finger while holding never resets it. Screen readers get that as a long press (double-tap and hold).
 class _GlassButton extends StatefulWidget {
   const _GlassButton({
     super.key,
@@ -430,7 +431,10 @@ class _GlassButton extends StatefulWidget {
     this.primary = false,
   }) : assert((onTap == null) != (onHeld == null));
 
-  static const holdDuration = Duration(seconds: 3);
+  static const holdDuration = Duration(milliseconds: 2100);
+
+  /// A full fill drains in this long once the finger lifts.
+  static const drainDuration = Duration(milliseconds: 3000);
 
   final String label;
   final String? hint;
@@ -452,14 +456,17 @@ class _GlassButtonState extends State<_GlassButton>
   void initState() {
     super.initState();
     _hold =
-        AnimationController(vsync: this, duration: _GlassButton.holdDuration)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed) {
-              HapticFeedback.mediumImpact();
-              widget.onHeld?.call();
-              _hold.value = 0;
-            }
-          });
+        AnimationController(
+          vsync: this,
+          duration: _GlassButton.holdDuration,
+          reverseDuration: _GlassButton.drainDuration,
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) {
+            HapticFeedback.mediumImpact();
+            widget.onHeld?.call();
+            _hold.value = 0;
+          }
+        });
   }
 
   @override
@@ -470,7 +477,7 @@ class _GlassButtonState extends State<_GlassButton>
 
   void _release() {
     if (_hold.status != AnimationStatus.completed) {
-      _hold.animateBack(0, duration: const Duration(milliseconds: 250));
+      _hold.reverse();
     }
   }
 
@@ -498,86 +505,90 @@ class _GlassButtonState extends State<_GlassButton>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
-          onTapDown: held ? (_) => _hold.forward() : null,
-          onTapUp: held ? (_) => _release() : null,
-          onTapCancel: held ? _release : null,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: 54,
-              minWidth: double.infinity,
-            ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: fill,
-                borderRadius: radius,
-                border: Border.all(color: border),
-                boxShadow: dark
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: scheme.primary.withValues(alpha: 0.08),
-                          blurRadius: 14,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+          child: Listener(
+            onPointerDown: held ? (_) => _hold.forward() : null,
+            onPointerUp: held ? (_) => _release() : null,
+            onPointerCancel: held ? (_) => _release() : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: 54,
+                minWidth: double.infinity,
               ),
-              child: ClipRRect(
-                borderRadius: radius,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // The soft highlight along the top edge.
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.center,
-                            colors: [
-                              Colors.white.withValues(alpha: dark ? 0.10 : 0.5),
-                              Colors.white.withValues(alpha: 0),
-                            ],
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: fill,
+                  borderRadius: radius,
+                  border: Border.all(color: border),
+                  boxShadow: dark
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: scheme.primary.withValues(alpha: 0.08),
+                            blurRadius: 14,
+                            offset: const Offset(0, 4),
                           ),
-                        ),
-                      ),
-                    ),
-                    if (held)
+                        ],
+                ),
+                child: ClipRRect(
+                  borderRadius: radius,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // The soft highlight along the top edge.
                       Positioned.fill(
-                        child: AnimatedBuilder(
-                          animation: _hold,
-                          builder: (context, _) => FractionallySizedBox(
-                            alignment: AlignmentDirectional.centerStart,
-                            widthFactor: _hold.value,
-                            child: ColoredBox(
-                              color: scheme.primary.withValues(
-                                alpha: dark ? 0.30 : 0.20,
-                              ),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.center,
+                              colors: [
+                                Colors.white.withValues(
+                                  alpha: dark ? 0.10 : 0.5,
+                                ),
+                                Colors.white.withValues(alpha: 0),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
-                      ),
-                      child: Text(
-                        widget.label,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: dark
-                              ? Color.lerp(
-                                  scheme.onSurface,
-                                  scheme.primary,
-                                  0.6,
-                                )
-                              : scheme.primary,
+                      if (held)
+                        Positioned.fill(
+                          child: AnimatedBuilder(
+                            animation: _hold,
+                            builder: (context, _) => FractionallySizedBox(
+                              alignment: AlignmentDirectional.centerStart,
+                              widthFactor: _hold.value,
+                              child: ColoredBox(
+                                color: scheme.primary.withValues(
+                                  alpha: dark ? 0.30 : 0.20,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 12,
+                        ),
+                        child: Text(
+                          widget.label,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: dark
+                                ? Color.lerp(
+                                    scheme.onSurface,
+                                    scheme.primary,
+                                    0.6,
+                                  )
+                                : scheme.primary,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -827,7 +838,7 @@ class _OrbitPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = Rect.fromCenter(
       center: Offset(size.width / 2, size.height * 0.42),
-      width: size.width - 56,
+      width: size.width - 24,
       height: size.height * 0.95,
     );
     canvas.drawArc(

@@ -1,5 +1,24 @@
 # Preferred usage time — progress
 
+Date: 2026-12-07
+Agent: Codex
+Goal: regroup preferred usage with Take a break, and provide a dedicated break
+settings screen without changing either reminder engine.
+
+Completed: Digital wellbeing section, compact break summary, themed break
+settings page, existing duration/notification preferences, and an in-memory
+preview of the actual break overlay. Preferred usage keeps its existing route.
+Files materially changed: `settings_screen.dart`, `take_a_break_settings.dart`,
+localizations and `test/take_a_break_settings_test.dart`.
+Verification: ARB key/placeholder parity and git diff --check passed.
+Flutter analysis/format/widget tests unavailable (SDK initialization blocked).
+Decisions made: preview uses a separate in-memory channel; native break
+settings and engine remain unchanged.
+Remaining: run Flutter checks and compare all four themes on device.
+Risks / unresolved questions: parallel overlay edits may require merging
+shared localization files.
+Relevant commit: none yet.
+
 Date: 2026-11-01
 Agent: Claude
 Goal: finer time options than 15 minute steps, and a better editor.

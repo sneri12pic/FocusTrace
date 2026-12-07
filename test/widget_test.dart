@@ -384,14 +384,20 @@ void main() {
     await tester.tap(find.byIcon(Icons.settings));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byKey(const ValueKey('settings-reports')), findsOneWidget);
-    // The Interactions section pushes exclusions below the first screen.
+    // The Interactions and Digital wellbeing sections push the rest below
+    // the first screen.
     final settingsScroll = find
         .descendant(
           of: find.byType(SettingsScreen),
           matching: find.byType(Scrollable),
         )
         .first;
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('settings-reports')),
+      300,
+      scrollable: settingsScroll,
+    );
+    expect(find.byKey(const ValueKey('settings-reports')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Excluded App'),
       200,

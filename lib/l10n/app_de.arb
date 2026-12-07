@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Fertig",
-  "breakSkipNote": "Halte eine Taste 3 Sekunden lang, um eine Pause zu überspringen oder zu beenden.",
+  "breakSkipNote": "Halte eine Taste 2 Sekunden lang, um eine Pause zu überspringen oder zu beenden.",
+  "settingsDigitalWellbeingSection": "Digitales Wohlbefinden",
+  "settingsPreferredUsageSubtitle": "Hinweise zur Nutzungszeit",
+  "settingsBreakSummary": "Alle {interval} · {duration} Pause",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Aus",
+  "settingsBreakHeroTitle": "Ein Moment für dich",
+  "settingsBreakPreview": "Pausenbildschirm ansehen",
   "settingsBreakSection": "Pause machen",
   "settingsBreakEnable": "Pausen-Erinnerungen aktivieren",
   "settingsBreakEnableSubtitle": "Ein sanfter Vorschlag nach längerer ununterbrochener Handynutzung.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "Eine leise Benachrichtigung, wenn dein Pausen-Timer abläuft.",
   "settingsBreakNote": "Pausen sind nur Vorschläge. Du kannst sie jederzeit überspringen oder früher beenden, und eine Pause sperrt nie eine App.",
   "settingsBreakNeedsAccess": "Benötigt Nutzungszugriff und die Berechtigung, über anderen Apps einzublenden.",
-  "breakHoldHint": "3 Sekunden gedrückt halten",
+  "breakHoldHint": "2 Sekunden gedrückt halten",
   "breakLaterUsed": "Du hast schon eine Pause verschoben. Schon 2 Minuten helfen.",
   "settingsBreakOffTitle": "Pausen ausschalten?",
   "settingsBreakOffBody": "Es gibt keine Pausenvorschläge mehr, und eine laufende Pause endet sofort.",

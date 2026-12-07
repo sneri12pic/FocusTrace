@@ -2024,7 +2024,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get breakSkipNote =>
-      'Segure um botão por 3 segundos para pular ou encerrar uma pausa.';
+      'Segure um botão por 2 segundos para pular ou encerrar uma pausa.';
+
+  @override
+  String get settingsDigitalWellbeingSection => 'Bem-estar digital';
+
+  @override
+  String get settingsPreferredUsageSubtitle => 'Lembretes de uso';
+
+  @override
+  String settingsBreakSummary(String interval, String duration) {
+    return 'A cada $interval · pausa de $duration';
+  }
+
+  @override
+  String get settingsBreakDisabled => 'Desativado';
+
+  @override
+  String get settingsBreakHeroTitle => 'Um momento para você';
+
+  @override
+  String get settingsBreakPreview => 'Prévia da tela de pausa';
 
   @override
   String get settingsBreakSection => 'Faça uma pausa';
@@ -2058,7 +2078,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Requer acesso ao uso e permissão para sobrepor outros apps.';
 
   @override
-  String get breakHoldHint => 'Segure por 3 segundos';
+  String get breakHoldHint => 'Segure por 2 segundos';
 
   @override
   String get breakLaterUsed => 'Você já adiou uma pausa. Até 2 minutos ajudam.';

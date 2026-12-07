@@ -101,11 +101,33 @@ class SettingsScreen extends ConsumerWidget {
           _sectionHeader(context, l10n.settingsInteractionsSection),
           const InteractionsCard(),
           const SizedBox(height: 24),
-          if (ref.watch(platformCapabilitiesProvider).overlayPermission) ...[
-            _sectionHeader(context, l10n.settingsBreakSection),
-            const TakeABreakSettingsCard(),
-            const SizedBox(height: 24),
-          ],
+          _sectionHeader(context, l10n.settingsDigitalWellbeingSection),
+          Card(
+            elevation: 0,
+            child: Column(
+              children: [
+                ListTile(
+                  key: const ValueKey('settings-preferred-usage'),
+                  leading: const Icon(Icons.schedule_outlined),
+                  title: Text(l10n.preferredUsageTitle),
+                  subtitle: Text(l10n.settingsPreferredUsageSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (context) => const _PreferredUsageScreen(),
+                    ),
+                  ),
+                ),
+                if (ref
+                    .watch(platformCapabilitiesProvider)
+                    .overlayPermission) ...[
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  const TakeABreakSettingsTile(),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
           _sectionHeader(context, l10n.settingsActivityDataSection),
           Card(
             elevation: 0,
@@ -123,21 +145,6 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             const _HealthConnectTile(),
           ],
-          const SizedBox(height: 12),
-          Card(
-            elevation: 0,
-            child: ListTile(
-              key: const ValueKey('settings-preferred-usage'),
-              leading: const Icon(Icons.timelapse),
-              title: Text(l10n.preferredUsageTitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (context) => const _PreferredUsageScreen(),
-                ),
-              ),
-            ),
-          ),
           const SizedBox(height: 12),
           Card(
             elevation: 0,

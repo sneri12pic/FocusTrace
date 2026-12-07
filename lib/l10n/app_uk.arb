@@ -1207,7 +1207,23 @@
     }
   },
   "breakDone": "Готово",
-  "breakSkipNote": "Утримуйте кнопку 3 секунди, щоб пропустити або завершити перерву.",
+  "breakSkipNote": "Утримуйте кнопку 2 секунди, щоб пропустити або завершити перерву.",
+  "settingsDigitalWellbeingSection": "Цифрове благополуччя",
+  "settingsPreferredUsageSubtitle": "Нагадування про час використання",
+  "settingsBreakSummary": "Кожні {interval} · перерва {duration}",
+  "@settingsBreakSummary": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBreakDisabled": "Вимкнено",
+  "settingsBreakHeroTitle": "Мить для себе",
+  "settingsBreakPreview": "Попередній перегляд перерви",
   "settingsBreakSection": "Зробіть перерву",
   "settingsBreakEnable": "Увімкнути нагадування про перерви",
   "settingsBreakEnableSubtitle": "М'яка пропозиція після тривалого безперервного користування телефоном.",
@@ -1217,7 +1233,7 @@
   "settingsBreakNotifySubtitle": "Тихе сповіщення, коли таймер перерви завершиться.",
   "settingsBreakNote": "Перерви — лише пропозиції. Їх завжди можна пропустити або завершити раніше, і перерва ніколи не блокує застосунки.",
   "settingsBreakNeedsAccess": "Потрібен доступ до даних про використання і дозвіл на показ поверх інших застосунків.",
-  "breakHoldHint": "Утримуйте 3 секунди",
+  "breakHoldHint": "Утримуйте 2 секунди",
   "breakLaterUsed": "Ви вже відклали одну перерву. Навіть 2 хвилини допоможуть.",
   "settingsBreakOffTitle": "Вимкнути перерви?",
   "settingsBreakOffBody": "Пропозиції перерв припиняться, а поточна перерва завершиться зараз.",

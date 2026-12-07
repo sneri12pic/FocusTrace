@@ -2030,7 +2030,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get breakSkipNote =>
-      'Halte eine Taste 3 Sekunden lang, um eine Pause zu überspringen oder zu beenden.';
+      'Halte eine Taste 2 Sekunden lang, um eine Pause zu überspringen oder zu beenden.';
+
+  @override
+  String get settingsDigitalWellbeingSection => 'Digitales Wohlbefinden';
+
+  @override
+  String get settingsPreferredUsageSubtitle => 'Hinweise zur Nutzungszeit';
+
+  @override
+  String settingsBreakSummary(String interval, String duration) {
+    return 'Alle $interval · $duration Pause';
+  }
+
+  @override
+  String get settingsBreakDisabled => 'Aus';
+
+  @override
+  String get settingsBreakHeroTitle => 'Ein Moment für dich';
+
+  @override
+  String get settingsBreakPreview => 'Pausenbildschirm ansehen';
 
   @override
   String get settingsBreakSection => 'Pause machen';
@@ -2064,7 +2084,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benötigt Nutzungszugriff und die Berechtigung, über anderen Apps einzublenden.';
 
   @override
-  String get breakHoldHint => '3 Sekunden gedrückt halten';
+  String get breakHoldHint => '2 Sekunden gedrückt halten';
 
   @override
   String get breakLaterUsed =>
