@@ -1226,7 +1226,7 @@
   "settingsBreakPreview": "Попередній перегляд перерви",
   "settingsBreakSection": "Зробіть перерву",
   "settingsBreakEnable": "Увімкнути нагадування про перерви",
-  "settingsBreakEnableSubtitle": "М'яка пропозиція після тривалого безперервного користування телефоном.",
+  "settingsBreakEnableSubtitle": "М'яка пропозиція після тривалого часу в застосунках, за якими ви стежите. Вона з'являється вдвічі раніше, коли застосунок перевищує бажаний час.",
   "settingsBreakRemindAfter": "Нагадати через",
   "settingsBreakDuration": "Бажана тривалість перерви",
   "settingsBreakNotify": "Сповіщення про кінець перерви",
@@ -1247,5 +1247,16 @@
       }
     }
   },
-  "breakComplete": "Перерву завершено"
+  "breakComplete": "Перерву завершено",
+  "settingsBreakApps": "Застосунки під наглядом",
+  "settingsBreakAppsCount": "{count, plural, =0{Поки жодного} =1{1 застосунок} few{{count} застосунки} many{{count} застосунків} other{{count} застосунку}}",
+  "@settingsBreakAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBreakAppsNone": "Виберіть застосунки або встановіть ліміт, щоб перерви знали, де стежити.",
+  "settingsBreakAppsSheet": "Застосунки з лімітом або бажаним часом завжди під наглядом. Додайте інші тут."
 }

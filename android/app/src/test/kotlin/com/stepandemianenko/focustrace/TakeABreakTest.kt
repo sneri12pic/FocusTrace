@@ -23,6 +23,16 @@ class TakeABreakTest {
     }
 
     @Test
+    fun watchesManagedAppsPlusExtrasAndHalvesWhenOverPreferred() {
+        TakeABreak.saveSettings(context, mapOf("thresholdMinutes" to 30, "extraApps" to listOf("reddit")))
+        val settings = TakeABreak.settings(context)
+        val configuration = RestrictionConfiguration(preferredLimits = listOf(PreferredLimit(30, setOf("tiktok"))))
+        assertEquals(setOf("tiktok", "reddit"), TakeABreak.watchedApps(configuration, settings))
+        assertEquals(30 * 60_000L, TakeABreak.thresholdMs(settings, overPreferred = false))
+        assertEquals(15 * 60_000L, TakeABreak.thresholdMs(settings, overPreferred = true))
+    }
+
+    @Test
     fun appSwitchesAndTickJitterKeepCounting() {
         val session = ContinuousSession()
         var now = 0L

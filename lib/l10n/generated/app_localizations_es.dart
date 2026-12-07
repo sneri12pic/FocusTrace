@@ -2065,7 +2065,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsBreakEnableSubtitle =>
-      'Una sugerencia amable tras un largo rato de uso continuo del móvil.';
+      'Una sugerencia amable tras un largo rato en las apps que vigilas. Llega el doble de pronto cuando una app supera su uso preferido.';
 
   @override
   String get settingsBreakRemindAfter => 'Recordarme después de';
@@ -2115,4 +2115,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get breakComplete => 'Descanso completado';
+
+  @override
+  String get settingsBreakApps => 'Apps a vigilar';
+
+  @override
+  String settingsBreakAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps',
+      one: '1 app',
+      zero: 'Ninguna aún',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBreakAppsNone =>
+      'Elige apps o pon un límite para que los descansos sepan dónde fijarse.';
+
+  @override
+  String get settingsBreakAppsSheet =>
+      'Las apps con límite o uso preferido siempre se vigilan. Añade otras aquí.';
 }

@@ -7,6 +7,8 @@ class BreakSettings {
     this.thresholdMinutes = 30,
     this.breakMinutes = 5,
     this.notifyOnComplete = false,
+    this.extraApps = const {},
+    this.managedApps = const {},
   });
 
   factory BreakSettings.fromMap(Map<Object?, Object?> map) => BreakSettings(
@@ -14,6 +16,8 @@ class BreakSettings {
     thresholdMinutes: map['thresholdMinutes'] as int? ?? 30,
     breakMinutes: map['breakMinutes'] as int? ?? 5,
     notifyOnComplete: map['notifyOnComplete'] as bool? ?? false,
+    extraApps: {...?(map['extraApps'] as List?)?.whereType<String>()},
+    managedApps: {...?(map['managedApps'] as List?)?.whereType<String>()},
   );
 
   static const thresholdOptions = [15, 30, 45, 60];
@@ -24,11 +28,20 @@ class BreakSettings {
   final int breakMinutes;
   final bool notifyOnComplete;
 
+  /// Apps the user added just for breaks.
+  final Set<String> extraApps;
+
+  /// Apps with a restriction or a preferred limit: always watched, read-only.
+  final Set<String> managedApps;
+
+  Set<String> get watchedApps => {...managedApps, ...extraApps};
+
   Map<String, Object> toMap() => {
     'enabled': enabled,
     'thresholdMinutes': thresholdMinutes,
     'breakMinutes': breakMinutes,
     'notifyOnComplete': notifyOnComplete,
+    'extraApps': extraApps.toList(),
   };
 
   BreakSettings copyWith({
@@ -36,11 +49,14 @@ class BreakSettings {
     int? thresholdMinutes,
     int? breakMinutes,
     bool? notifyOnComplete,
+    Set<String>? extraApps,
   }) => BreakSettings(
     enabled: enabled ?? this.enabled,
     thresholdMinutes: thresholdMinutes ?? this.thresholdMinutes,
     breakMinutes: breakMinutes ?? this.breakMinutes,
     notifyOnComplete: notifyOnComplete ?? this.notifyOnComplete,
+    extraApps: extraApps ?? this.extraApps,
+    managedApps: managedApps,
   );
 }
 

@@ -5,6 +5,7 @@ import 'package:focustrace/l10n/generated/app_localizations.dart';
 import 'package:focustrace/src/data/datasources/focus_trace_local_data_source.dart';
 import 'package:focustrace/src/data/datasources/platform_usage_data_source.dart';
 import 'package:focustrace/src/data/datasources/take_a_break_channel.dart';
+import 'package:focustrace/src/domain/models/app_usage_summary.dart';
 import 'package:focustrace/src/presentation/app_theme.dart';
 import 'package:focustrace/src/presentation/providers.dart';
 import 'package:focustrace/src/presentation/widgets/take_a_break_settings.dart';
@@ -14,9 +15,10 @@ void main() {
     WidgetTester tester,
     AppThemeChoice choice,
     _SettingsChannel channel, {
-    Size size = const Size(360, 780),
+    Size size = const Size(360, 960),
     double textScale = 1,
     _Platform? platform,
+    List<AppUsageSummary> installed = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -29,6 +31,7 @@ void main() {
           ),
           takeABreakChannelProvider.overrideWithValue(channel),
           platformDataSourceProvider.overrideWithValue(platform ?? _Platform()),
+          installedAppsProvider.overrideWith((ref) async => installed),
         ],
         child: MaterialApp(
           theme: buildAppTheme(choice),
@@ -98,6 +101,37 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Every 15 min · 2 min break'), findsOneWidget);
+  });
+
+  testWidgets('extra apps exclude the ones limits already watch', (
+    tester,
+  ) async {
+    AppUsageSummary app(String name, String key) => AppUsageSummary(
+      appName: name,
+      packageName: key,
+      totalDurationSeconds: 0,
+      percentageOfTotal: 0,
+    );
+    final channel = _SettingsChannel(
+      const BreakSettings(enabled: true, managedApps: {'tiktok'}),
+    );
+    await pumpPage(
+      tester,
+      AppThemeChoice.sage,
+      channel,
+      installed: [app('TikTok', 'tiktok'), app('Reddit', 'reddit')],
+    );
+    await open(tester);
+    expect(find.text('1 app'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('settings-break-apps')));
+    await tester.pumpAndSettle();
+    expect(find.text('TikTok'), findsNothing);
+    await tester.tap(find.text('Reddit'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10)); // close the sheet
+    await tester.pumpAndSettle();
+    expect(channel.value.extraApps, {'reddit'});
+    expect(find.text('2 apps'), findsOneWidget);
   });
 
   testWidgets('turning reminders off still requires confirmation', (

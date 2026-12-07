@@ -3504,7 +3504,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBreakEnableSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'A gentle suggestion after a long stretch of continuous phone use.'**
+  /// **'A gentle suggestion after a long stretch in the apps you watch. It comes twice as soon once an app is past its preferred usage.'**
   String get settingsBreakEnableSubtitle;
 
   /// No description provided for @settingsBreakRemindAfter.
@@ -3590,6 +3590,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Break complete'**
   String get breakComplete;
+
+  /// No description provided for @settingsBreakApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps to watch'**
+  String get settingsBreakApps;
+
+  /// No description provided for @settingsBreakAppsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None yet} =1{1 app} other{{count} apps}}'**
+  String settingsBreakAppsCount(int count);
+
+  /// No description provided for @settingsBreakAppsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick apps, or set a limit, so breaks know where to watch.'**
+  String get settingsBreakAppsNone;
+
+  /// No description provided for @settingsBreakAppsSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps with a limit or preferred usage are always watched. Add any others here.'**
+  String get settingsBreakAppsSheet;
 }
 
 class _AppLocalizationsDelegate

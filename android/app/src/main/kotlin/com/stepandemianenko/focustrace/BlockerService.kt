@@ -48,6 +48,9 @@ class BlockerService : Service() {
     private var nudgeAppKey: String? = null
     private var leaveButtonView: View? = null
     private var nudgeForeground: String? = null
+
+    /** The app in front is past its preferred limit today (set each tick). */
+    private var breakOverPreferred = false
     private val nudgeSchedule = NudgeSchedule()
     private val hideNudge = Runnable { removeNudge() }
     private val hideLeaveButton = Runnable { removeLeaveButton() }
@@ -97,6 +100,7 @@ class BlockerService : Service() {
             // Only an open, unblocked app near its preferred limit sets pendingNudge.
             pendingNudge = null
             pendingAwarenessTime = null
+            breakOverPreferred = false
             nudgeForeground = null
             tick(performance, queryMetrics)
             val nudge = pendingNudge
@@ -180,6 +184,8 @@ class BlockerService : Service() {
         if (reasons.isEmpty()) {
             lastBlockedAppKey = null
             removeOverlay()
+            breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
+                ?.let { it.secondsLeft(usageSeconds) <= 0 } == true
             pendingNudge = configuration.preferredNudge(foregroundPackage, usageSeconds)
             if (pendingNudge != null) {
                 pendingAwarenessTime = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
@@ -264,21 +270,24 @@ class BlockerService : Service() {
             session.activeMs = 0L
             session.lastOnMs = now
         }
+        // Only watched apps count; anywhere else pauses the session like a
+        // screen-off, and 5 minutes away from them starts a new one.
+        val inWatchedApp = nudgeForeground in TakeABreak.watchedApps(configuration, settings)
         val activeBefore = session.activeMs
-        session.onTick(now, screenOn)
+        session.onTick(now, screenOn && inWatchedApp)
         if (session.activeMs < activeBefore) TakeABreak.onSessionReset(this)
         if (now - breakSessionSavedAtMs >= BREAK_SESSION_SAVE_MS) {
             breakSessionSavedAtMs = now
             TakeABreak.saveSession(this, session)
         }
-        val due = session.activeMs >= settings.thresholdMinutes * 60_000L
+        val due = session.activeMs >= TakeABreak.thresholdMs(settings, breakOverPreferred)
         // 5 minutes away answers an unanswered suggestion too.
         if (!due && TakeABreak.isPending(this)) TakeABreak.clearPending(this)
-        if (screenOn && (TakeABreak.timerRunning(this, now) || TakeABreak.isPending(this))) {
+        if (screenOn && inWatchedApp && (TakeABreak.timerRunning(this, now) || TakeABreak.isPending(this))) {
             returnToBreak(now)
             return
         }
-        if (!screenOn || !due) return
+        if (!screenOn || !inWatchedApp || !due) return
         if (now < TakeABreak.snoozedUntil(this) || TakeABreak.isBreakRunning(this)) return
         // An app in its amber or red zone keeps pendingNudge set for as long as
         // it stays open; only a nudge actually on screen defers the break.

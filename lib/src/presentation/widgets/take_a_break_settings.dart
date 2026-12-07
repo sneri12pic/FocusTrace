@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +7,7 @@ import '../app_theme.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
 import '../screens/take_a_break_screen.dart';
+import 'routine_app_picker.dart';
 
 final takeABreakChannelProvider = Provider<TakeABreakChannel>(
   (ref) => const TakeABreakChannel(),
@@ -149,6 +151,47 @@ class _TakeABreakSettingsScreenState
     if (mounted) await _save(_settings!.copyWith(notifyOnComplete: on));
   }
 
+  /// Apps with a limit are always watched, so the picker offers only the
+  /// rest; whatever is ticked there is saved as the extra apps.
+  Future<void> _chooseApps() async {
+    final settings = _settings!;
+    final installed = await ref.read(installedAppsProvider.future);
+    if (!mounted) return;
+    final apps = installed
+        .where((app) => !settings.managedApps.contains(app.appKey))
+        .toList();
+    var selected = settings.extraApps;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => SizedBox(
+        height: MediaQuery.sizeOf(context).height * .8,
+        child: StatefulBuilder(
+          builder: (context, setSheetState) => Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Text(context.l10n.settingsBreakAppsSheet),
+              ),
+              Expanded(
+                child: RoutineAppPicker(
+                  apps: apps,
+                  selected: selected,
+                  onChanged: (keys) => setSheetState(() => selected = keys),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (mounted && !setEquals(selected, settings.extraApps)) {
+      await _save(_settings!.copyWith(extraApps: selected));
+    }
+  }
+
   Future<void> _chooseMinutes({required bool threshold}) async {
     final settings = _settings!;
     final l = context.l10n;
@@ -259,6 +302,21 @@ class _TakeABreakSettingsScreenState
                             },
                     ),
                     if (settings.enabled) ...[
+                      const _SettingsDivider(),
+                      ListTile(
+                        key: const ValueKey('settings-break-apps'),
+                        leading: const Icon(Icons.apps_outlined),
+                        title: Text(l.settingsBreakApps),
+                        subtitle: Text(
+                          settings.watchedApps.isEmpty
+                              ? l.settingsBreakAppsNone
+                              : l.settingsBreakAppsCount(
+                                  settings.watchedApps.length,
+                                ),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: _saving ? null : _chooseApps,
+                      ),
                       const _SettingsDivider(),
                       _MinutesTile(
                         key: const ValueKey('settings-break-after'),

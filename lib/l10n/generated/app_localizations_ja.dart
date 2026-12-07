@@ -1967,7 +1967,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBreakEnable => '休憩リマインダーを有効にする';
 
   @override
-  String get settingsBreakEnableSubtitle => 'スマホを長く連続して使ったときに、そっと提案します。';
+  String get settingsBreakEnableSubtitle =>
+      '見守るアプリを長く使い続けたときに、そっと提案します。アプリが希望の利用時間を超えると、2倍早く提案します。';
 
   @override
   String get settingsBreakRemindAfter => '通知までの時間';
@@ -2013,4 +2014,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get breakComplete => '休憩完了';
+
+  @override
+  String get settingsBreakApps => '見守るアプリ';
+
+  @override
+  String settingsBreakAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count個のアプリ',
+      zero: 'まだありません',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBreakAppsNone => 'アプリを選ぶか制限を設定すると、休憩がどこを見守るかわかります。';
+
+  @override
+  String get settingsBreakAppsSheet =>
+      '制限や希望の利用時間があるアプリは常に見守られます。ほかのアプリはここで追加できます。';
 }

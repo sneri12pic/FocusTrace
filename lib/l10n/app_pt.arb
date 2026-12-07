@@ -1226,7 +1226,7 @@
   "settingsBreakPreview": "Prévia da tela de pausa",
   "settingsBreakSection": "Faça uma pausa",
   "settingsBreakEnable": "Ativar lembretes de pausa",
-  "settingsBreakEnableSubtitle": "Uma sugestão gentil depois de muito tempo de uso contínuo do celular.",
+  "settingsBreakEnableSubtitle": "Uma sugestão gentil depois de muito tempo nos apps que você acompanha. Ela vem duas vezes mais cedo quando um app passa do uso preferido.",
   "settingsBreakRemindAfter": "Lembrar depois de",
   "settingsBreakDuration": "Duração preferida da pausa",
   "settingsBreakNotify": "Notificações de fim de pausa",
@@ -1247,5 +1247,16 @@
       }
     }
   },
-  "breakComplete": "Pausa concluída"
+  "breakComplete": "Pausa concluída",
+  "settingsBreakApps": "Apps acompanhados",
+  "settingsBreakAppsCount": "{count, plural, =0{Nenhum ainda} =1{1 app} other{{count} apps}}",
+  "@settingsBreakAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBreakAppsNone": "Escolha apps ou defina um limite para que as pausas saibam onde observar.",
+  "settingsBreakAppsSheet": "Apps com limite ou uso preferido são sempre acompanhados. Adicione outros aqui."
 }

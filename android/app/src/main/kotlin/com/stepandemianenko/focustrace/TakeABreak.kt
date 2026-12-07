@@ -8,8 +8,10 @@ import android.os.Build
 /**
  * Take a break: notices long continuous screen use and suggests a pause.
  * Settings and the little state it needs live in one private prefs file; no
- * usage history is stored. Independent of restrictions: a break never blocks
- * anything, and blocking and preferred-usage nudges always win (BlockerService).
+ * usage history is stored. Only time in watched apps counts: every app with a
+ * restriction or a preferred limit, plus [Settings.extraApps]. A break never
+ * blocks anything, and blocking and preferred-usage nudges always win
+ * (BlockerService).
  */
 object TakeABreak {
     const val PREFS_NAME = "focustrace_take_a_break"
@@ -22,6 +24,7 @@ object TakeABreak {
     private const val THRESHOLD = "thresholdMinutes"
     private const val BREAK = "breakMinutes"
     private const val NOTIFY = "notifyOnComplete"
+    private const val EXTRA_APPS = "extraApps"
     private const val SNOOZE_UNTIL = "snoozeUntilMs"
     private const val PENDING = "suggestionPending"
     private const val LATER_USED = "laterUsed"
@@ -40,14 +43,27 @@ object TakeABreak {
         val thresholdMinutes: Int = 30,
         val breakMinutes: Int = 5,
         val notifyOnComplete: Boolean = false,
+        val extraApps: Set<String> = emptySet(),
     ) {
         fun toMap() = mapOf(
             ENABLED to enabled,
             THRESHOLD to thresholdMinutes,
             BREAK to breakMinutes,
             NOTIFY to notifyOnComplete,
+            EXTRA_APPS to extraApps.sorted(),
         )
     }
+
+    /** Apps a break watches: the managed ones plus the user's extra picks. */
+    fun watchedApps(configuration: RestrictionConfiguration, settings: Settings): Set<String> =
+        configuration.appKeys + settings.extraApps
+
+    /**
+     * Over its preferred limit for the day, an app's break comes twice as
+     * soon: the user already said they wanted less of it.
+     */
+    fun thresholdMs(settings: Settings, overPreferred: Boolean): Long =
+        settings.thresholdMinutes * 60_000L / (if (overPreferred) 2 else 1)
 
     fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -58,6 +74,7 @@ object TakeABreak {
             thresholdMinutes = it.getInt(THRESHOLD, 30).takeIf { m -> m in THRESHOLD_MINUTES } ?: 30,
             breakMinutes = it.getInt(BREAK, 5).takeIf { m -> m in BREAK_MINUTES } ?: 5,
             notifyOnComplete = it.getBoolean(NOTIFY, false),
+            extraApps = it.getStringSet(EXTRA_APPS, null).orEmpty().toSet(),
         )
     }
 
@@ -70,12 +87,15 @@ object TakeABreak {
             breakMinutes = (values[BREAK] as? Number)?.toInt()
                 ?.takeIf { it in BREAK_MINUTES } ?: current.breakMinutes,
             notifyOnComplete = values[NOTIFY] as? Boolean ?: current.notifyOnComplete,
+            extraApps = (values[EXTRA_APPS] as? List<*>)?.filterIsInstance<String>()?.toSet()
+                ?: current.extraApps,
         )
         prefs(context).edit().apply {
             putBoolean(ENABLED, next.enabled)
             putInt(THRESHOLD, next.thresholdMinutes)
             putInt(BREAK, next.breakMinutes)
             putBoolean(NOTIFY, next.notifyOnComplete)
+            putStringSet(EXTRA_APPS, next.extraApps)
             // Turning it off forgets the session, any snooze and ends a break.
             if (!next.enabled) {
                 remove(SNOOZE_UNTIL); remove(SESSION_ACTIVE); remove(SESSION_LAST_ON); remove(PENDING)

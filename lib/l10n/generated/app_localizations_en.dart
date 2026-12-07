@@ -2039,7 +2039,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBreakEnableSubtitle =>
-      'A gentle suggestion after a long stretch of continuous phone use.';
+      'A gentle suggestion after a long stretch in the apps you watch. It comes twice as soon once an app is past its preferred usage.';
 
   @override
   String get settingsBreakRemindAfter => 'Remind me after';
@@ -2089,4 +2089,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get breakComplete => 'Break complete';
+
+  @override
+  String get settingsBreakApps => 'Apps to watch';
+
+  @override
+  String settingsBreakAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps',
+      one: '1 app',
+      zero: 'None yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBreakAppsNone =>
+      'Pick apps, or set a limit, so breaks know where to watch.';
+
+  @override
+  String get settingsBreakAppsSheet =>
+      'Apps with a limit or preferred usage are always watched. Add any others here.';
 }

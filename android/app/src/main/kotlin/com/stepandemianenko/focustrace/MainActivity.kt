@@ -63,12 +63,12 @@ class MainActivity : FlutterActivity() {
                             .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
                         result.success(null)
                     }
-                    "getBreakSettings" -> result.success(TakeABreak.settings(this).toMap())
+                    "getBreakSettings" -> result.success(breakSettingsMap())
                     "setBreakSettings" -> {
                         TakeABreak.saveSettings(this, call.arguments as? Map<*, *> ?: emptyMap<String, Any>())
                         if (!TakeABreak.settings(this).enabled) BreakActivity.cancelBreakExtras(this)
                         BlockerService.sync(this)
-                        result.success(TakeABreak.settings(this).toMap())
+                        result.success(breakSettingsMap())
                     }
                     "setAppLocale" -> {
                         setAppLocale(call.arguments as? String)
@@ -735,5 +735,13 @@ class MainActivity : FlutterActivity() {
         const val BENCHMARK_INCLUDE_USAGE_ICONS_EXTRA =
             "benchmarkIncludeUsageIcons"
         const val NOTIFICATION_PERMISSION_REQUEST_CODE = 7104
+    }
+
+    /** Break settings plus the apps restrictions and preferred limits manage. */
+    private fun breakSettingsMap(): Map<String, Any> {
+        val json = getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(RestrictionRules.PREFS_RULES_KEY, null)
+        val managed = RestrictionRules.parseConfiguration(json).appKeys.sorted()
+        return TakeABreak.settings(this).toMap() + ("managedApps" to managed)
     }
 }

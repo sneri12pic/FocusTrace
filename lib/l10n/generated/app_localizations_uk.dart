@@ -2067,7 +2067,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsBreakEnableSubtitle =>
-      'М\'яка пропозиція після тривалого безперервного користування телефоном.';
+      'М\'яка пропозиція після тривалого часу в застосунках, за якими ви стежите. Вона з\'являється вдвічі раніше, коли застосунок перевищує бажаний час.';
 
   @override
   String get settingsBreakRemindAfter => 'Нагадати через';
@@ -2117,4 +2117,29 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get breakComplete => 'Перерву завершено';
+
+  @override
+  String get settingsBreakApps => 'Застосунки під наглядом';
+
+  @override
+  String settingsBreakAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count застосунку',
+      many: '$count застосунків',
+      few: '$count застосунки',
+      one: '1 застосунок',
+      zero: 'Поки жодного',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsBreakAppsNone =>
+      'Виберіть застосунки або встановіть ліміт, щоб перерви знали, де стежити.';
+
+  @override
+  String get settingsBreakAppsSheet =>
+      'Застосунки з лімітом або бажаним часом завжди під наглядом. Додайте інші тут.';
 }

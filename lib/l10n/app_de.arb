@@ -1226,7 +1226,7 @@
   "settingsBreakPreview": "Pausenbildschirm ansehen",
   "settingsBreakSection": "Pause machen",
   "settingsBreakEnable": "Pausen-Erinnerungen aktivieren",
-  "settingsBreakEnableSubtitle": "Ein sanfter Vorschlag nach längerer ununterbrochener Handynutzung.",
+  "settingsBreakEnableSubtitle": "Ein sanfter Vorschlag nach längerer Zeit in den beobachteten Apps. Er kommt doppelt so früh, sobald eine App ihre bevorzugte Nutzung überschreitet.",
   "settingsBreakRemindAfter": "Erinnern nach",
   "settingsBreakDuration": "Bevorzugte Pausenlänge",
   "settingsBreakNotify": "Benachrichtigung am Pausenende",
@@ -1247,5 +1247,16 @@
       }
     }
   },
-  "breakComplete": "Pause geschafft"
+  "breakComplete": "Pause geschafft",
+  "settingsBreakApps": "Beobachtete Apps",
+  "settingsBreakAppsCount": "{count, plural, =0{Noch keine} =1{1 App} other{{count} Apps}}",
+  "@settingsBreakAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBreakAppsNone": "Wähle Apps aus oder setze ein Limit, damit Pausen wissen, wo sie achten sollen.",
+  "settingsBreakAppsSheet": "Apps mit Limit oder bevorzugter Nutzung werden immer beobachtet. Füge hier weitere hinzu."
 }
