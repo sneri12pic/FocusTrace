@@ -136,7 +136,7 @@ class BlockerService : Service() {
         ) {
             usageState.invalidate()
             lastBlockedAppKey = null
-                return
+            return
         }
 
         val packageNames = configuration.appKeys
@@ -152,7 +152,7 @@ class BlockerService : Service() {
         } catch (_: SecurityException) {
             usageState.invalidate()
             lastBlockedAppKey = null
-                return
+            return
         }
         val usageSeconds = snapshot.usageMs.mapValues { it.value / 1000L }
         maybeNotifyDailyLimitWarnings(usageSeconds, now)
@@ -163,7 +163,7 @@ class BlockerService : Service() {
         // Our own block screen is foreground while active.
         if (foregroundPackage == null || foregroundPackage == packageName) {
             lastBlockedAppKey = null
-                return
+            return
         }
 
         var reasons = emptyList<BlockReason>()
@@ -177,7 +177,7 @@ class BlockerService : Service() {
         }
         if (reasons.isEmpty()) {
             lastBlockedAppKey = null
-                breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
+            breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
                 ?.let { it.secondsLeft(usageSeconds) <= 0 } == true
             pendingNudge = configuration.preferredNudge(foregroundPackage, usageSeconds)
             if (pendingNudge != null) {
