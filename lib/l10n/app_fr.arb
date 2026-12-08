@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "En équilibre",
   "reflectionOverwhelmed": "Débordé",
   "reflectionSave": "Enregistrer le bilan",
-  "reflectionSaved": "Bilan enregistré"
+  "reflectionSaved": "Bilan enregistré",
+  "blockPaused": "{app} est en pause",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "Petit changement de programme.",
+  "blockUntil": "Jusqu’à {time}",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "Va voir ailleurs",
+  "blockAlternativesSubtitle": "Tes alternatives choisies",
+  "blockEditAlternatives": "Modifier les alternatives",
+  "blockEmptyAlternatives": "Choisis quelques apps que tu préfères ouvrir, pour les avoir à portée de doigt la prochaine fois.",
+  "blockChooseApps": "Choisir des apps",
+  "blockPickerHint": "Choisis jusqu’à {count} apps à afficher quand quelque chose est en pause.",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "Aller à l’écran d’accueil",
+  "blockOpenFocusTrace": "Ouvrir FocusTrace",
+  "blockTagGame": "Joue un peu",
+  "blockTagAudio": "Écoute un peu",
+  "blockTagVideo": "Regarde autre chose",
+  "blockTagImage": "Jette un œil",
+  "blockTagSocial": "Prends des nouvelles",
+  "blockTagNews": "Lis un peu",
+  "blockTagMaps": "Va te balader",
+  "blockTagProductivity": "Avance sur quelque chose",
+  "blockTagOther": "Ouvrir à la place"
 }

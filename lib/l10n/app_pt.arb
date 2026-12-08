@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "Em equilíbrio",
   "reflectionOverwhelmed": "Sobrecarregado",
   "reflectionSave": "Salvar reflexão",
-  "reflectionSaved": "Reflexão salva"
+  "reflectionSaved": "Reflexão salva",
+  "blockPaused": "{app} está pausado",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "Uma pequena mudança de planos.",
+  "blockUntil": "Até {time}",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "Vá para outro lugar",
+  "blockAlternativesSubtitle": "Suas alternativas escolhidas",
+  "blockEditAlternatives": "Editar alternativas",
+  "blockEmptyAlternatives": "Escolha alguns apps que você prefere abrir, para tê-los a um toque da próxima vez.",
+  "blockChooseApps": "Escolher apps",
+  "blockPickerHint": "Escolha até {count} apps para mostrar quando algo estiver pausado.",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "Ir para a tela inicial",
+  "blockOpenFocusTrace": "Abrir o FocusTrace",
+  "blockTagGame": "Jogue um pouco",
+  "blockTagAudio": "Ouça um pouco",
+  "blockTagVideo": "Assista outra coisa",
+  "blockTagImage": "Dê uma olhada",
+  "blockTagSocial": "Fique por dentro",
+  "blockTagNews": "Leia um pouco",
+  "blockTagMaps": "Saia por aí",
+  "blockTagProductivity": "Faça algo útil",
+  "blockTagOther": "Abrir no lugar"
 }

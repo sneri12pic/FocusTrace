@@ -3698,6 +3698,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reflection saved'**
   String get reflectionSaved;
+
+  /// No description provided for @blockPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} is paused'**
+  String blockPaused(String app);
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little change of plans.'**
+  String get blockTitle;
+
+  /// No description provided for @blockUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String blockUntil(String time);
+
+  /// No description provided for @blockGoElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Go somewhere else'**
+  String get blockGoElsewhere;
+
+  /// No description provided for @blockAlternativesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chosen alternatives'**
+  String get blockAlternativesSubtitle;
+
+  /// No description provided for @blockEditAlternatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit alternatives'**
+  String get blockEditAlternatives;
+
+  /// No description provided for @blockEmptyAlternatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few apps you’d rather open, so they’re one tap away next time.'**
+  String get blockEmptyAlternatives;
+
+  /// No description provided for @blockChooseApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps'**
+  String get blockChooseApps;
+
+  /// No description provided for @blockPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to {count} apps to show when something is paused.'**
+  String blockPickerHint(int count);
+
+  /// No description provided for @blockGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home screen'**
+  String get blockGoHome;
+
+  /// No description provided for @blockOpenFocusTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Open FocusTrace'**
+  String get blockOpenFocusTrace;
+
+  /// No description provided for @blockTagGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a little'**
+  String get blockTagGame;
+
+  /// No description provided for @blockTagAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen a little'**
+  String get blockTagAudio;
+
+  /// No description provided for @blockTagVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch something else'**
+  String get blockTagVideo;
+
+  /// No description provided for @blockTagImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Look around'**
+  String get blockTagImage;
+
+  /// No description provided for @blockTagSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch up'**
+  String get blockTagSocial;
+
+  /// No description provided for @blockTagNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a little'**
+  String get blockTagNews;
+
+  /// No description provided for @blockTagMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Go somewhere'**
+  String get blockTagMaps;
+
+  /// No description provided for @blockTagProductivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Get something done'**
+  String get blockTagProductivity;
+
+  /// No description provided for @blockTagOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Open instead'**
+  String get blockTagOther;
 }
 
 class _AppLocalizationsDelegate

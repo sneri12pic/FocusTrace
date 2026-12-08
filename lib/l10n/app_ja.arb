@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "バランスが取れている",
   "reflectionOverwhelmed": "圧倒されている",
   "reflectionSave": "振り返りを保存",
-  "reflectionSaved": "振り返りを保存しました"
+  "reflectionSaved": "振り返りを保存しました",
+  "blockPaused": "{app}は一時停止中です",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "ちょっと予定変更。",
+  "blockUntil": "{time}まで",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "ほかのことをしよう",
+  "blockAlternativesSubtitle": "選んだ代わりのアプリ",
+  "blockEditAlternatives": "代わりのアプリを編集",
+  "blockEmptyAlternatives": "代わりに開きたいアプリを選んでおくと、次回はワンタップで開けます。",
+  "blockChooseApps": "アプリを選ぶ",
+  "blockPickerHint": "一時停止中に表示するアプリを{count}個まで選べます。",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "ホーム画面へ",
+  "blockOpenFocusTrace": "FocusTraceを開く",
+  "blockTagGame": "少し遊ぶ",
+  "blockTagAudio": "少し聴く",
+  "blockTagVideo": "ほかのものを観る",
+  "blockTagImage": "ながめてみる",
+  "blockTagSocial": "近況をチェック",
+  "blockTagNews": "少し読む",
+  "blockTagMaps": "出かけてみる",
+  "blockTagProductivity": "何か片づける",
+  "blockTagOther": "代わりに開く"
 }

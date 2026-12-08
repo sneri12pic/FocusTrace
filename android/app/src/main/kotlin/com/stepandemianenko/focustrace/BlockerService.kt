@@ -40,8 +40,6 @@ class BlockerService : Service() {
     private lateinit var windowManager: WindowManager
     private var configuration = RestrictionConfiguration()
     private val configurationCache = RestrictionConfigurationCache()
-    private var overlayView: View? = null
-    private var overlayAppKey: String? = null
     private var nudgeView: View? = null
     private var pendingNudge: PreferredNudge? = null
     private var pendingAwarenessTime: AwarenessTime? = null
@@ -85,7 +83,6 @@ class BlockerService : Service() {
     override fun onDestroy() {
         handler.removeCallbacks(tickRunnable)
         usageState.invalidate()
-        removeOverlay()
         removeNudge()
         breakSession?.let { TakeABreak.saveSession(this, it) }
         super.onDestroy()
@@ -139,8 +136,7 @@ class BlockerService : Service() {
         ) {
             usageState.invalidate()
             lastBlockedAppKey = null
-            removeOverlay()
-            return
+                return
         }
 
         val packageNames = configuration.appKeys
@@ -156,8 +152,7 @@ class BlockerService : Service() {
         } catch (_: SecurityException) {
             usageState.invalidate()
             lastBlockedAppKey = null
-            removeOverlay()
-            return
+                return
         }
         val usageSeconds = snapshot.usageMs.mapValues { it.value / 1000L }
         maybeNotifyDailyLimitWarnings(usageSeconds, now)
@@ -165,11 +160,10 @@ class BlockerService : Service() {
         val foregroundPackage = snapshot.currentForegroundPackage
         nudgeForeground = foregroundPackage
 
-        // Our own block screen (TikTok path) is foreground while active.
+        // Our own block screen is foreground while active.
         if (foregroundPackage == null || foregroundPackage == packageName) {
             lastBlockedAppKey = null
-            removeOverlay()
-            return
+                return
         }
 
         var reasons = emptyList<BlockReason>()
@@ -183,8 +177,7 @@ class BlockerService : Service() {
         }
         if (reasons.isEmpty()) {
             lastBlockedAppKey = null
-            removeOverlay()
-            breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
+                breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
                 ?.let { it.secondsLeft(usageSeconds) <= 0 } == true
             pendingNudge = configuration.preferredNudge(foregroundPackage, usageSeconds)
             if (pendingNudge != null) {
@@ -215,32 +208,19 @@ class BlockerService : Service() {
             )
         }
 
-        if (foregroundPackage in TIKTOK_PACKAGES) {
-            // TikTok autoplays video; only a real foreground activity pauses it.
-            removeOverlay()
-            BlockActivity.start(
-                this,
-                appKey = foregroundPackage,
-                appName = blockedAppName,
-                reason = reason,
-                untilMs = untilMs,
-                performance = performance?.presentation(
-                    BlockerPerformance.Action.BlockActivity,
-                    queryMetrics?.latestForegroundEventMs,
-                ),
-            )
-        } else {
-            showOverlay(
-                appKey = foregroundPackage,
-                appName = blockedAppName,
-                reason = reason,
-                untilMs = untilMs,
-                performance = performance?.presentation(
-                    BlockerPerformance.Action.Overlay,
-                    queryMetrics?.latestForegroundEventMs,
-                ),
-            )
-        }
+        // A real activity, not an overlay: it pauses the app beneath, so
+        // autoplaying video stops. Re-sent each tick until it is in front.
+        BlockActivity.start(
+            this,
+            appKey = foregroundPackage,
+            appName = blockedAppName,
+            reason = reason,
+            untilMs = untilMs,
+            performance = performance?.presentation(
+                BlockerPerformance.Action.BlockActivity,
+                queryMetrics?.latestForegroundEventMs,
+            ),
+        )
     }
 
     /**
@@ -291,7 +271,7 @@ class BlockerService : Service() {
         if (now < TakeABreak.snoozedUntil(this) || TakeABreak.isBreakRunning(this)) return
         // An app in its amber or red zone keeps pendingNudge set for as long as
         // it stays open; only a nudge actually on screen defers the break.
-        if (overlayView != null || lastBlockedAppKey != null || nudgeView != null) return
+        if (lastBlockedAppKey != null || nudgeView != null) return
         val foreground = nudgeForeground
         if (foreground == packageName || !FocusTracePermissions.hasOverlayPermission(this)) return
         val audioMode = (getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager).mode
@@ -308,7 +288,7 @@ class BlockerService : Service() {
     private fun returnToBreak(now: Long) {
         val foreground = nudgeForeground ?: return
         if (BreakActivity.isVisible || foreground == packageName || foreground == homePackage()) return
-        if (overlayView != null || lastBlockedAppKey != null || nudgeView != null) return
+        if (lastBlockedAppKey != null || nudgeView != null) return
         if (now - breakReturnedAtMs < BREAK_RETURN_RETRY_MS) return
         val audioMode = (getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager).mode
         if (TakeABreak.isCriticalMoment(foreground, audioMode)) return
@@ -500,116 +480,6 @@ class BlockerService : Service() {
                 )
         } catch (_: SecurityException) {
             // Android 13+ may deny POST_NOTIFICATIONS; blocking still works.
-        }
-    }
-
-    private fun showOverlay(
-        appKey: String,
-        appName: String,
-        reason: String,
-        untilMs: Long?,
-        performance: BlockerPerformance.Presentation?,
-    ) {
-        if (overlayView != null && overlayAppKey == appKey) return
-        removeOverlay()
-        if (!FocusTracePermissions.hasOverlayPermission(this)) return
-
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(48, 48, 48, 48)
-            setBackgroundColor(Color.argb(244, 7, 10, 16))
-        }
-
-        val icon = ImageView(this).apply {
-            try {
-                setImageDrawable(packageManager.getApplicationIcon(appKey))
-            } catch (_: Exception) {
-                setImageResource(R.drawable.ic_launcher)
-            }
-            adjustViewBounds = true
-            maxWidth = 128
-            maxHeight = 128
-        }
-        root.addView(icon)
-
-        root.addView(TextView(this).apply {
-            text = appName
-            setTextColor(Color.WHITE)
-            textSize = 24f
-            gravity = Gravity.CENTER
-            setPadding(0, 24, 0, 8)
-        })
-        root.addView(TextView(this).apply {
-            text = reason
-            setTextColor(Color.rgb(219, 226, 239))
-            textSize = 16f
-            gravity = Gravity.CENTER
-        })
-        if (untilMs != null) {
-            root.addView(TextView(this).apply {
-                text = FocusTraceLocale.getString(
-                    this@BlockerService,
-                    R.string.restriction_until,
-                    clock(untilMs),
-                )
-                setTextColor(Color.rgb(156, 169, 190))
-                textSize = 14f
-                gravity = Gravity.CENTER
-                setPadding(0, 8, 0, 24)
-            })
-        }
-        root.addView(
-            Button(this).apply {
-                text = FocusTraceLocale.getString(
-                    this@BlockerService,
-                    R.string.restriction_leave,
-                )
-                setOnClickListener {
-                    startActivity(
-                        Intent(Intent.ACTION_MAIN)
-                            .addCategory(Intent.CATEGORY_HOME)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                    removeOverlay()
-                }
-            },
-            LinearLayout.LayoutParams(
-                resources.displayMetrics.widthPixels / 2,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-            ).apply { gravity = Gravity.CENTER_HORIZONTAL },
-        )
-        BlockerPerformance.logFirstDraw(root, performance)
-
-        val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT,
-            overlayType(),
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-            PixelFormat.TRANSLUCENT,
-        ).apply {
-            gravity = Gravity.CENTER
-        }
-
-        try {
-            windowManager.addView(root, params)
-            root.playBlockHaptic()
-            overlayView = root
-            overlayAppKey = appKey
-        } catch (_: Exception) {
-            overlayView = null
-            overlayAppKey = null
-        }
-    }
-
-    private fun removeOverlay() {
-        val view = overlayView ?: return
-        try {
-            windowManager.removeView(view)
-        } catch (_: Exception) {
-        } finally {
-            overlayView = null
-            overlayAppKey = null
         }
     }
 
@@ -862,7 +732,7 @@ class BlockerService : Service() {
                 cornerRadius = buttonHeight / 2f
             }
             setOnClickListener {
-                // The home screen, as the block overlay's Leave does. The app
+                // The home screen, as the block screen's does. The app
                 // keeps running; the cooldown already started when this showed.
                 removeNudge()
                 startActivity(
@@ -1044,10 +914,9 @@ class BlockerService : Service() {
                 R.string.restriction_reason_block_now_until,
                 until,
             )
-            BlockReason.Kind.DailyLimit -> FocusTraceLocale.getString(
-                this,
-                R.string.restriction_reason_daily_app_limit,
-            )
+            BlockReason.Kind.DailyLimit -> reason.rule?.limitMinutes?.let {
+                FocusTraceLocale.getString(this, R.string.restriction_reason_daily_limit_minutes, it)
+            } ?: FocusTraceLocale.getString(this, R.string.restriction_reason_daily_app_limit)
             BlockReason.Kind.Schedule -> FocusTraceLocale.getString(
                 this,
                 R.string.restriction_reason_schedule_until,
@@ -1141,10 +1010,6 @@ class BlockerService : Service() {
         const val FLUTTER_DATABASE = "focus_trace.db"
         /** AppThemeChoice names with a light surface; every other theme is dark. */
         val LIGHT_THEMES = setOf("paper", "sage")
-        val TIKTOK_PACKAGES = setOf(
-            "com.zhiliaoapp.musically",
-            "com.ss.android.ugc.trill",
-        )
     }
 }
 

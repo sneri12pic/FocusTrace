@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "Рівновага",
   "reflectionOverwhelmed": "Перевантаження",
   "reflectionSave": "Зберегти рефлексію",
-  "reflectionSaved": "Рефлексію збережено"
+  "reflectionSaved": "Рефлексію збережено",
+  "blockPaused": "{app} на паузі",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "Невелика зміна планів.",
+  "blockUntil": "До {time}",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "Займіться чимось іншим",
+  "blockAlternativesSubtitle": "Ваші вибрані альтернативи",
+  "blockEditAlternatives": "Змінити альтернативи",
+  "blockEmptyAlternatives": "Виберіть кілька застосунків, які ви радше відкрили б, щоб наступного разу вони були на відстані одного дотику.",
+  "blockChooseApps": "Вибрати застосунки",
+  "blockPickerHint": "Виберіть до {count} застосунків, які показуватимуться, коли щось на паузі.",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "На головний екран",
+  "blockOpenFocusTrace": "Відкрити FocusTrace",
+  "blockTagGame": "Трохи пограти",
+  "blockTagAudio": "Трохи послухати",
+  "blockTagVideo": "Подивитися щось інше",
+  "blockTagImage": "Роззирнутися",
+  "blockTagSocial": "Наздогнати новини",
+  "blockTagNews": "Трохи почитати",
+  "blockTagMaps": "Кудись вибратися",
+  "blockTagProductivity": "Щось зробити",
+  "blockTagOther": "Відкрити замість"
 }

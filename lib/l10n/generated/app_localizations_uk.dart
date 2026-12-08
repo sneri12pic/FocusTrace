@@ -2188,4 +2188,71 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reflectionSaved => 'Рефлексію збережено';
+
+  @override
+  String blockPaused(String app) {
+    return '$app на паузі';
+  }
+
+  @override
+  String get blockTitle => 'Невелика зміна планів.';
+
+  @override
+  String blockUntil(String time) {
+    return 'До $time';
+  }
+
+  @override
+  String get blockGoElsewhere => 'Займіться чимось іншим';
+
+  @override
+  String get blockAlternativesSubtitle => 'Ваші вибрані альтернативи';
+
+  @override
+  String get blockEditAlternatives => 'Змінити альтернативи';
+
+  @override
+  String get blockEmptyAlternatives =>
+      'Виберіть кілька застосунків, які ви радше відкрили б, щоб наступного разу вони були на відстані одного дотику.';
+
+  @override
+  String get blockChooseApps => 'Вибрати застосунки';
+
+  @override
+  String blockPickerHint(int count) {
+    return 'Виберіть до $count застосунків, які показуватимуться, коли щось на паузі.';
+  }
+
+  @override
+  String get blockGoHome => 'На головний екран';
+
+  @override
+  String get blockOpenFocusTrace => 'Відкрити FocusTrace';
+
+  @override
+  String get blockTagGame => 'Трохи пограти';
+
+  @override
+  String get blockTagAudio => 'Трохи послухати';
+
+  @override
+  String get blockTagVideo => 'Подивитися щось інше';
+
+  @override
+  String get blockTagImage => 'Роззирнутися';
+
+  @override
+  String get blockTagSocial => 'Наздогнати новини';
+
+  @override
+  String get blockTagNews => 'Трохи почитати';
+
+  @override
+  String get blockTagMaps => 'Кудись вибратися';
+
+  @override
+  String get blockTagProductivity => 'Щось зробити';
+
+  @override
+  String get blockTagOther => 'Відкрити замість';
 }

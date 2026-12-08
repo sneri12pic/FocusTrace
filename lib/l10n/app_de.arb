@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "Ausgeglichen",
   "reflectionOverwhelmed": "Überfordert",
   "reflectionSave": "Reflexion speichern",
-  "reflectionSaved": "Reflexion gespeichert"
+  "reflectionSaved": "Reflexion gespeichert",
+  "blockPaused": "{app} ist pausiert",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "Kleine Planänderung.",
+  "blockUntil": "Bis {time}",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "Mach etwas anderes",
+  "blockAlternativesSubtitle": "Deine gewählten Alternativen",
+  "blockEditAlternatives": "Alternativen bearbeiten",
+  "blockEmptyAlternatives": "Wähle ein paar Apps, die du lieber öffnest. Dann sind sie beim nächsten Mal nur einen Tipp entfernt.",
+  "blockChooseApps": "Apps wählen",
+  "blockPickerHint": "Wähle bis zu {count} Apps, die angezeigt werden, wenn etwas pausiert ist.",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "Zum Startbildschirm",
+  "blockOpenFocusTrace": "FocusTrace öffnen",
+  "blockTagGame": "Ein bisschen spielen",
+  "blockTagAudio": "Ein bisschen hören",
+  "blockTagVideo": "Etwas anderes schauen",
+  "blockTagImage": "Ein wenig stöbern",
+  "blockTagSocial": "Auf dem Laufenden bleiben",
+  "blockTagNews": "Ein bisschen lesen",
+  "blockTagMaps": "Raus in die Welt",
+  "blockTagProductivity": "Etwas erledigen",
+  "blockTagOther": "Stattdessen öffnen"
 }

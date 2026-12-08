@@ -2190,4 +2190,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reflectionSaved => 'Bilan enregistré';
+
+  @override
+  String blockPaused(String app) {
+    return '$app est en pause';
+  }
+
+  @override
+  String get blockTitle => 'Petit changement de programme.';
+
+  @override
+  String blockUntil(String time) {
+    return 'Jusqu’à $time';
+  }
+
+  @override
+  String get blockGoElsewhere => 'Va voir ailleurs';
+
+  @override
+  String get blockAlternativesSubtitle => 'Tes alternatives choisies';
+
+  @override
+  String get blockEditAlternatives => 'Modifier les alternatives';
+
+  @override
+  String get blockEmptyAlternatives =>
+      'Choisis quelques apps que tu préfères ouvrir, pour les avoir à portée de doigt la prochaine fois.';
+
+  @override
+  String get blockChooseApps => 'Choisir des apps';
+
+  @override
+  String blockPickerHint(int count) {
+    return 'Choisis jusqu’à $count apps à afficher quand quelque chose est en pause.';
+  }
+
+  @override
+  String get blockGoHome => 'Aller à l’écran d’accueil';
+
+  @override
+  String get blockOpenFocusTrace => 'Ouvrir FocusTrace';
+
+  @override
+  String get blockTagGame => 'Joue un peu';
+
+  @override
+  String get blockTagAudio => 'Écoute un peu';
+
+  @override
+  String get blockTagVideo => 'Regarde autre chose';
+
+  @override
+  String get blockTagImage => 'Jette un œil';
+
+  @override
+  String get blockTagSocial => 'Prends des nouvelles';
+
+  @override
+  String get blockTagNews => 'Lis un peu';
+
+  @override
+  String get blockTagMaps => 'Va te balader';
+
+  @override
+  String get blockTagProductivity => 'Avance sur quelque chose';
+
+  @override
+  String get blockTagOther => 'Ouvrir à la place';
 }

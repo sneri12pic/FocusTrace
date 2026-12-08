@@ -2158,4 +2158,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reflectionSaved => 'Reflection saved';
+
+  @override
+  String blockPaused(String app) {
+    return '$app is paused';
+  }
+
+  @override
+  String get blockTitle => 'A little change of plans.';
+
+  @override
+  String blockUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String get blockGoElsewhere => 'Go somewhere else';
+
+  @override
+  String get blockAlternativesSubtitle => 'Your chosen alternatives';
+
+  @override
+  String get blockEditAlternatives => 'Edit alternatives';
+
+  @override
+  String get blockEmptyAlternatives =>
+      'Pick a few apps you’d rather open, so they’re one tap away next time.';
+
+  @override
+  String get blockChooseApps => 'Choose apps';
+
+  @override
+  String blockPickerHint(int count) {
+    return 'Pick up to $count apps to show when something is paused.';
+  }
+
+  @override
+  String get blockGoHome => 'Go to home screen';
+
+  @override
+  String get blockOpenFocusTrace => 'Open FocusTrace';
+
+  @override
+  String get blockTagGame => 'Play a little';
+
+  @override
+  String get blockTagAudio => 'Listen a little';
+
+  @override
+  String get blockTagVideo => 'Watch something else';
+
+  @override
+  String get blockTagImage => 'Look around';
+
+  @override
+  String get blockTagSocial => 'Catch up';
+
+  @override
+  String get blockTagNews => 'Read a little';
+
+  @override
+  String get blockTagMaps => 'Go somewhere';
+
+  @override
+  String get blockTagProductivity => 'Get something done';
+
+  @override
+  String get blockTagOther => 'Open instead';
 }

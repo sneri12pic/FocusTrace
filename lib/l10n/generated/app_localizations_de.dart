@@ -2179,4 +2179,71 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reflectionSaved => 'Reflexion gespeichert';
+
+  @override
+  String blockPaused(String app) {
+    return '$app ist pausiert';
+  }
+
+  @override
+  String get blockTitle => 'Kleine Planänderung.';
+
+  @override
+  String blockUntil(String time) {
+    return 'Bis $time';
+  }
+
+  @override
+  String get blockGoElsewhere => 'Mach etwas anderes';
+
+  @override
+  String get blockAlternativesSubtitle => 'Deine gewählten Alternativen';
+
+  @override
+  String get blockEditAlternatives => 'Alternativen bearbeiten';
+
+  @override
+  String get blockEmptyAlternatives =>
+      'Wähle ein paar Apps, die du lieber öffnest. Dann sind sie beim nächsten Mal nur einen Tipp entfernt.';
+
+  @override
+  String get blockChooseApps => 'Apps wählen';
+
+  @override
+  String blockPickerHint(int count) {
+    return 'Wähle bis zu $count Apps, die angezeigt werden, wenn etwas pausiert ist.';
+  }
+
+  @override
+  String get blockGoHome => 'Zum Startbildschirm';
+
+  @override
+  String get blockOpenFocusTrace => 'FocusTrace öffnen';
+
+  @override
+  String get blockTagGame => 'Ein bisschen spielen';
+
+  @override
+  String get blockTagAudio => 'Ein bisschen hören';
+
+  @override
+  String get blockTagVideo => 'Etwas anderes schauen';
+
+  @override
+  String get blockTagImage => 'Ein wenig stöbern';
+
+  @override
+  String get blockTagSocial => 'Auf dem Laufenden bleiben';
+
+  @override
+  String get blockTagNews => 'Ein bisschen lesen';
+
+  @override
+  String get blockTagMaps => 'Raus in die Welt';
+
+  @override
+  String get blockTagProductivity => 'Etwas erledigen';
+
+  @override
+  String get blockTagOther => 'Stattdessen öffnen';
 }

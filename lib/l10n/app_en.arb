@@ -1282,5 +1282,46 @@
   "reflectionBalanced": "Balanced",
   "reflectionOverwhelmed": "Overwhelmed",
   "reflectionSave": "Save reflection",
-  "reflectionSaved": "Reflection saved"
+  "reflectionSaved": "Reflection saved",
+  "blockPaused": "{app} is paused",
+  "@blockPaused": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockTitle": "A little change of plans.",
+  "blockUntil": "Until {time}",
+  "@blockUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "blockGoElsewhere": "Go somewhere else",
+  "blockAlternativesSubtitle": "Your chosen alternatives",
+  "blockEditAlternatives": "Edit alternatives",
+  "blockEmptyAlternatives": "Pick a few apps you’d rather open, so they’re one tap away next time.",
+  "blockChooseApps": "Choose apps",
+  "blockPickerHint": "Pick up to {count} apps to show when something is paused.",
+  "@blockPickerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockGoHome": "Go to home screen",
+  "blockOpenFocusTrace": "Open FocusTrace",
+  "blockTagGame": "Play a little",
+  "blockTagAudio": "Listen a little",
+  "blockTagVideo": "Watch something else",
+  "blockTagImage": "Look around",
+  "blockTagSocial": "Catch up",
+  "blockTagNews": "Read a little",
+  "blockTagMaps": "Go somewhere",
+  "blockTagProductivity": "Get something done",
+  "blockTagOther": "Open instead"
 }

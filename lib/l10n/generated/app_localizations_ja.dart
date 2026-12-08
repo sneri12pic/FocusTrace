@@ -2079,4 +2079,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reflectionSaved => '振り返りを保存しました';
+
+  @override
+  String blockPaused(String app) {
+    return '$appは一時停止中です';
+  }
+
+  @override
+  String get blockTitle => 'ちょっと予定変更。';
+
+  @override
+  String blockUntil(String time) {
+    return '$timeまで';
+  }
+
+  @override
+  String get blockGoElsewhere => 'ほかのことをしよう';
+
+  @override
+  String get blockAlternativesSubtitle => '選んだ代わりのアプリ';
+
+  @override
+  String get blockEditAlternatives => '代わりのアプリを編集';
+
+  @override
+  String get blockEmptyAlternatives => '代わりに開きたいアプリを選んでおくと、次回はワンタップで開けます。';
+
+  @override
+  String get blockChooseApps => 'アプリを選ぶ';
+
+  @override
+  String blockPickerHint(int count) {
+    return '一時停止中に表示するアプリを$count個まで選べます。';
+  }
+
+  @override
+  String get blockGoHome => 'ホーム画面へ';
+
+  @override
+  String get blockOpenFocusTrace => 'FocusTraceを開く';
+
+  @override
+  String get blockTagGame => '少し遊ぶ';
+
+  @override
+  String get blockTagAudio => '少し聴く';
+
+  @override
+  String get blockTagVideo => 'ほかのものを観る';
+
+  @override
+  String get blockTagImage => 'ながめてみる';
+
+  @override
+  String get blockTagSocial => '近況をチェック';
+
+  @override
+  String get blockTagNews => '少し読む';
+
+  @override
+  String get blockTagMaps => '出かけてみる';
+
+  @override
+  String get blockTagProductivity => '何か片づける';
+
+  @override
+  String get blockTagOther => '代わりに開く';
 }

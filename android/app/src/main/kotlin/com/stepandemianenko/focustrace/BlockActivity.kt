@@ -1,128 +1,131 @@
 package com.stepandemianenko.focustrace
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
+import android.content.pm.ApplicationInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.Build
-import android.os.Bundle
-import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
-import android.window.OnBackInvokedDispatcher
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
-import java.text.SimpleDateFormat
-import java.util.Locale
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 
 /**
- * Full-screen block shown in place of the WindowManager overlay. Being a real
- * foreground activity, it pauses the blocked app (stopping autoplaying media)
- * and colors the status and navigation bars to match, which an overlay cannot.
+ * The block screen, drawn by Flutter (lib/main.dart blockScreenMain) so it
+ * shares the app's themes, strings, logo and hippo. A real foreground
+ * activity: it pauses the blocked app (stopping autoplaying video) and colours
+ * the system bars, which an overlay cannot. Back goes home, never back into
+ * the blocked app.
  */
-class BlockActivity : Activity() {
-    @Suppress("DEPRECATION")
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-        window.statusBarColor = BACKGROUND_COLOR
-        window.navigationBarColor = BACKGROUND_COLOR
-        registerBackHandler()
-        render()
-    }
-
-    /**
-     * From API 33 back arrives through the dispatcher, and from targetSdk 36
-     * [onBackPressed] is never called at all. Without this, the system's own
-     * back would run - and from a task of our own, predictive back can animate
-     * straight back into the app being blocked.
-     */
-    private fun registerBackHandler() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            onBackInvokedDispatcher.registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-            ) { goHome() }
-        }
-    }
+class BlockActivity : FlutterActivity() {
+    override fun getDartEntrypointFunctionName() = "blockScreenMain"
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        render()
     }
 
-    // Back must not drop the user straight back into the blocked app. Still the
-    // only path below API 33; above it, registerBackHandler has already run.
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() = goHome()
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
+        playBlockHaptic()
+        BlockerPerformance.logFirstDraw(window.decorView, performancePresentation())
+    }
 
-    private fun render() {
-        val appKey = intent.getStringExtra(EXTRA_APP_KEY).orEmpty()
-        val appName = intent.getStringExtra(EXTRA_APP_NAME) ?: appKey
-        val reason = intent.getStringExtra(EXTRA_REASON).orEmpty()
-        val untilMs = intent.getLongExtra(EXTRA_UNTIL_MS, -1L).takeIf { it > 0L }
-
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(48, 48, 48, 48)
-            setBackgroundColor(BACKGROUND_COLOR)
-            fitsSystemWindows = true
-        }
-
-        root.addView(ImageView(this).apply {
-            try {
-                setImageDrawable(packageManager.getApplicationIcon(appKey))
-            } catch (_: Exception) {
-                setImageResource(R.drawable.ic_launcher)
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "state" -> background(result) { state() }
+                "setAlternatives" -> {
+                    val keys = (call.arguments as? List<*>)?.filterIsInstance<String>().orEmpty()
+                    saveAlternatives(this, keys)
+                    background(result) { alternatives() }
+                }
+                "launch" -> {
+                    val pkg = call.arguments as? String
+                    val launch = pkg?.let(packageManager::getLaunchIntentForPackage)
+                    if (launch != null) {
+                        startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        finish()
+                    }
+                    result.success(launch != null)
+                }
+                "openFocusTrace" -> {
+                    startActivity(
+                        Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                    finish()
+                    result.success(null)
+                }
+                "home" -> {
+                    goHome()
+                    result.success(null)
+                }
+                else -> result.notImplemented()
             }
-            adjustViewBounds = true
-            maxWidth = 128
-            maxHeight = 128
-        })
-        root.addView(TextView(this).apply {
-            text = appName
-            setTextColor(Color.WHITE)
-            textSize = 24f
-            gravity = Gravity.CENTER
-            setPadding(0, 24, 0, 8)
-        })
-        root.addView(TextView(this).apply {
-            text = reason
-            setTextColor(Color.rgb(219, 226, 239))
-            textSize = 16f
-            gravity = Gravity.CENTER
-        })
-        if (untilMs != null) {
-            root.addView(TextView(this).apply {
-                text = FocusTraceLocale.getString(
-                    this@BlockActivity,
-                    R.string.restriction_until,
-                    SimpleDateFormat("HH:mm", Locale.getDefault()).format(untilMs),
-                )
-                setTextColor(Color.rgb(156, 169, 190))
-                textSize = 14f
-                gravity = Gravity.CENTER
-                setPadding(0, 8, 0, 24)
-            })
         }
-        root.addView(
-            Button(this).apply {
-                text = FocusTraceLocale.getString(this@BlockActivity, R.string.restriction_leave)
-                setOnClickListener { goHome() }
-            },
-            LinearLayout.LayoutParams(
-                resources.displayMetrics.widthPixels / 2,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-            ).apply { gravity = Gravity.CENTER_HORIZONTAL },
-        )
+        // The alternatives picker reuses the app's installed-apps list.
+        MethodChannel(messenger, USAGE_CHANNEL).setMethodCallHandler { call, result ->
+            if (call.method == "getInstalledApps") background(result) { installedApps() } else result.notImplemented()
+        }
+    }
 
-        setContentView(root)
-        root.playBlockHaptic()
-        BlockerPerformance.logFirstDraw(root, performancePresentation())
+    private fun state(): Map<String, Any?> {
+        val appKey = intent.getStringExtra(EXTRA_APP_KEY).orEmpty()
+        return mapOf(
+            "appKey" to appKey,
+            "appName" to (intent.getStringExtra(EXTRA_APP_NAME) ?: appKey),
+            "appIcon" to appIconPng(appKey),
+            "reason" to intent.getStringExtra(EXTRA_REASON).orEmpty(),
+            "untilMs" to intent.getLongExtra(EXTRA_UNTIL_MS, -1L).takeIf { it > 0L },
+            "alternatives" to alternatives(),
+        )
+    }
+
+    /** The chosen apps still installed, in the order they were picked. */
+    private fun alternatives(): List<Map<String, Any?>> = alternativeKeys(this)
+        .filter { packageManager.getLaunchIntentForPackage(it) != null }
+        .map { pkg ->
+            mapOf(
+                "packageName" to pkg,
+                "appName" to UsageStats.appLabelFor(this, pkg),
+                "iconBytes" to appIconPng(pkg),
+                "category" to appCategory(pkg),
+            )
+        }
+
+    // ponytail: encodes every launchable app's icon each time the picker
+    // opens (~1 s on a full phone); share MainActivity's icon cache if it drags.
+    private fun installedApps(): List<Map<String, Any?>> = packageManager.getInstalledApplications(0)
+        .map { it.packageName }
+        .filter { it != packageName && UsageStats.isUserFacingApp(this, it) }
+        .map { pkg -> pkg to UsageStats.appLabelFor(this, pkg) }
+        .sortedBy { it.second.lowercase() }
+        .map { (pkg, label) -> mapOf("packageName" to pkg, "appName" to label, "iconBytes" to appIconPng(pkg)) }
+
+    private fun appCategory(pkg: String): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        try {
+            packageManager.getApplicationInfo(pkg, 0).category
+        } catch (_: Exception) {
+            ApplicationInfo.CATEGORY_UNDEFINED
+        }
+    } else {
+        -1
+    }
+
+    private fun background(result: MethodChannel.Result, work: () -> Any?) {
+        Thread {
+            try {
+                val value = work()
+                runOnUiThread { result.success(value) }
+            } catch (e: Exception) {
+                runOnUiThread { result.error("BLOCK_SCREEN_FAILED", e.message, null) }
+            }
+        }.start()
     }
 
     private fun performancePresentation(): BlockerPerformance.Presentation? {
@@ -148,6 +151,10 @@ class BlockActivity : Activity() {
     }
 
     companion object {
+        private const val CHANNEL = "focustrace/block"
+        private const val USAGE_CHANNEL = "focustrace/usage"
+        private const val ALTERNATIVES_KEY = "block_alternatives"
+        const val MAX_ALTERNATIVES = 3
         private const val EXTRA_APP_KEY = "app_key"
         private const val EXTRA_APP_NAME = "app_name"
         private const val EXTRA_REASON = "reason"
@@ -155,7 +162,18 @@ class BlockActivity : Activity() {
         private const val EXTRA_PERFORMANCE_TICK_ID = "performance_tick_id"
         private const val EXTRA_PERFORMANCE_DECISION_NS = "performance_decision_ns"
         private const val EXTRA_PERFORMANCE_EVENT_MS = "performance_event_ms"
-        private const val BACKGROUND_COLOR = 0xFF070A10.toInt()
+
+        // Package names never contain commas, so one string keeps the order.
+        fun alternativeKeys(context: Context): List<String> =
+            context.getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(ALTERNATIVES_KEY, null)
+                ?.split(',')?.filter { it.isNotBlank() }.orEmpty().take(MAX_ALTERNATIVES)
+
+        fun saveAlternatives(context: Context, keys: List<String>) {
+            context.getSharedPreferences(RestrictionRules.PREFS_NAME, Context.MODE_PRIVATE).edit()
+                .putString(ALTERNATIVES_KEY, keys.distinct().take(MAX_ALTERNATIVES).joinToString(","))
+                .apply()
+        }
 
         internal fun start(
             context: Context,
@@ -166,7 +184,7 @@ class BlockActivity : Activity() {
             performance: BlockerPerformance.Presentation?,
         ) {
             val intent = Intent(context, BlockActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 .putExtra(EXTRA_APP_KEY, appKey)
                 .putExtra(EXTRA_APP_NAME, appName)
                 .putExtra(EXTRA_REASON, reason)
@@ -180,6 +198,21 @@ class BlockActivity : Activity() {
         }
     }
 }
+
+/** A 128 px PNG of an app's launcher icon, or null if it is gone. */
+internal fun Context.appIconPng(packageName: String): ByteArray? = try {
+    val drawable = packageManager.getApplicationIcon(packageName)
+    val bitmap = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888)
+    drawable.setBounds(0, 0, 128, 128)
+    drawable.draw(Canvas(bitmap))
+    ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        .also { bitmap.recycle() }
+} catch (_: Exception) {
+    null
+}
+
+/** One firm tick as a block appears; see [View.playBlockHaptic]. */
+internal fun android.app.Activity.playBlockHaptic() = window.decorView.playBlockHaptic()
 
 internal const val HAPTICS_ENABLED_KEY = "haptics_enabled"
 
