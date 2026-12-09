@@ -1283,6 +1283,20 @@
   "reflectionOverwhelmed": "Overwhelmed",
   "reflectionSave": "Save reflection",
   "reflectionSaved": "Reflection saved",
+  "checkInBannerTitle": "How did today feel?",
+  "checkInBannerSubtitle": "Take a moment to reflect",
+  "checkInBannerSaved": "Checked in: {mood}",
+  "checkInTitle": "Daily check-in",
+  "checkInSubtitle": "A little moment to reflect on your digital day.",
+  "checkInScreenTime": "Screen time today",
+  "checkInQuestion": "How did your screen time feel today?",
+  "checkInNoteLabel": "Anything you'd like to remember?",
+  "checkInNoteHint": "Reflection (optional)",
+  "checkInNotNow": "Not now",
+  "checkInWeekTitle": "Your daily check-ins",
+  "checkInReminderTitle": "Evening check-in",
+  "checkInReminderSubtitle": "A gentle reminder at 9 PM to reflect on your day",
+  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
   "blockPaused": "{app} is paused",
   "@blockPaused": {
     "placeholders": {
@@ -1323,5 +1337,63 @@
   "blockTagNews": "Read a little",
   "blockTagMaps": "Go somewhere",
   "blockTagProductivity": "Get something done",
-  "blockTagOther": "Open instead"
+  "blockTagOther": "Open instead",
+  "quickBlockMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@quickBlockMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@quickBlockHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockMenuTitle": "Block {app} for",
+  "@quickBlockMenuTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockLockLabel": "Block {app} for {duration}",
+  "@quickBlockLockLabel": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockHoldHint": "Hold to choose how long",
+  "quickBlockDone": "{app} blocked for {duration}",
+  "@quickBlockDone": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockAlreadyBlocked": "{app} is already blocked until {time}",
+  "@quickBlockAlreadyBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

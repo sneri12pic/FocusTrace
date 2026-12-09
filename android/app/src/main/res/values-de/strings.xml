@@ -55,4 +55,7 @@
     <string name="break_running_body">Tippe, um zu deiner Pause zurückzukehren.</string>
     <string name="break_complete_title">Deine Pause ist vorbei</string>
     <string name="break_complete_body">Dein Pausen-Timer ist abgelaufen. Willkommen zurück.</string>
+    <string name="check_in_channel_name">Täglicher Check-in</string>
+    <string name="check_in_title">Wie war dein Tag?</string>
+    <string name="check_in_body">Nimm dir einen Moment, um auf deinen digitalen Tag zu blicken.</string>
 </resources>

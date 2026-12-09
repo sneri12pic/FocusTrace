@@ -373,6 +373,105 @@ void main() {
     expect(reportRepository.events.single.type, RestrictionEventType.unblocked);
     expect(reportRepository.events.single.occurredAt, now);
   });
+
+  test('quick block adds a block now and leaves other rules alone', () async {
+    final now = DateTime.now();
+    final schedule = RestrictionRule.schedule(
+      appKey: 'app',
+      appName: 'App',
+      startMinute: 0,
+      endMinute: 60,
+    );
+    final limit = RestrictionRule.dailyLimit(
+      appKey: 'app',
+      appName: 'App',
+      limitMinutes: 30,
+    );
+    repository.rules.addAll([schedule, limit]);
+
+    final end = await viewModel.quickBlock(
+      appKey: 'app',
+      appName: 'App',
+      duration: const Duration(minutes: 30),
+      now: now,
+    );
+
+    final until = now.add(const Duration(minutes: 30));
+    expect(
+      end,
+      DateTime.fromMillisecondsSinceEpoch(until.millisecondsSinceEpoch),
+    );
+    expect(repository.rules, containsAll([schedule, limit]));
+    final block = repository.rules.singleWhere(
+      (r) => r.type == RestrictionRuleType.blockNow,
+    );
+    expect(block.untilMs, until.millisecondsSinceEpoch);
+    expect(
+      decodeRules(dataSource.syncedPayloads.last).map((r) => r.type),
+      containsAll(RestrictionRuleType.values),
+    );
+    expect(
+      isAppBlocked(
+        appKey: 'app',
+        rules: viewModel.state.rules,
+        now: now,
+        usageSecondsToday: 0,
+      ),
+      isTrue,
+    );
+  });
+
+  test('quick block never shortens a longer running block', () async {
+    final now = DateTime.now();
+    final longer = RestrictionRule.blockNow(
+      appKey: 'app',
+      appName: 'App',
+      until: now.add(const Duration(hours: 2)),
+    );
+    repository.rules.add(longer);
+
+    final end = await viewModel.quickBlock(
+      appKey: 'app',
+      appName: 'App',
+      duration: const Duration(minutes: 15),
+      now: now,
+    );
+
+    expect(end!.millisecondsSinceEpoch, longer.untilMs);
+    expect(repository.rules.single, longer);
+    expect(dataSource.syncedPayloads, isEmpty);
+  });
+
+  test(
+    'quick block extends a shorter block and replaces an expired one',
+    () async {
+      final now = DateTime.now();
+      repository.rules.addAll([
+        RestrictionRule.blockNow(
+          appKey: 'short',
+          appName: 'Short',
+          until: now.add(const Duration(minutes: 5)),
+        ),
+        RestrictionRule.blockNow(
+          appKey: 'old',
+          appName: 'Old',
+          until: now.subtract(const Duration(minutes: 5)),
+        ),
+      ]);
+
+      for (final key in ['short', 'old']) {
+        await viewModel.quickBlock(
+          appKey: key,
+          appName: key,
+          duration: const Duration(hours: 1),
+          now: now,
+        );
+      }
+
+      final hour = now.add(const Duration(hours: 1)).millisecondsSinceEpoch;
+      expect(repository.rules.map((r) => r.untilMs), [hour, hour]);
+    },
+  );
 }
 
 class _GuardPlatform extends _FakePlatformDataSource

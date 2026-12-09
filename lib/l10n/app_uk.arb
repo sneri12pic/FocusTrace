@@ -1283,6 +1283,20 @@
   "reflectionOverwhelmed": "Перевантаження",
   "reflectionSave": "Зберегти рефлексію",
   "reflectionSaved": "Рефлексію збережено",
+  "checkInBannerTitle": "Як минув сьогоднішній день?",
+  "checkInBannerSubtitle": "Знайдіть хвилинку, щоб поміркувати",
+  "checkInBannerSaved": "Відмічено: {mood}",
+  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "checkInTitle": "Щоденна відмітка",
+  "checkInSubtitle": "Хвилинка, щоб озирнутися на свій цифровий день.",
+  "checkInScreenTime": "Екранний час сьогодні",
+  "checkInQuestion": "Як ви почувалися зі своїм екранним часом сьогодні?",
+  "checkInNoteLabel": "Хочете щось запам'ятати?",
+  "checkInNoteHint": "Думки (необов'язково)",
+  "checkInNotNow": "Не зараз",
+  "checkInWeekTitle": "Ваші щоденні відмітки",
+  "checkInReminderTitle": "Вечірня відмітка",
+  "checkInReminderSubtitle": "М'яке нагадування о 21:00, щоб поміркувати про свій день",
   "blockPaused": "{app} на паузі",
   "@blockPaused": {
     "placeholders": {
@@ -1323,5 +1337,63 @@
   "blockTagNews": "Трохи почитати",
   "blockTagMaps": "Кудись вибратися",
   "blockTagProductivity": "Щось зробити",
-  "blockTagOther": "Відкрити замість"
+  "blockTagOther": "Відкрити замість",
+  "quickBlockMinutes": "{count, plural, one{{count} хвилину} few{{count} хвилини} many{{count} хвилин} other{{count} хвилини}}",
+  "@quickBlockMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockHours": "{count, plural, one{{count} годину} few{{count} години} many{{count} годин} other{{count} години}}",
+  "@quickBlockHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockMenuTitle": "Заблокувати {app} на",
+  "@quickBlockMenuTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockLockLabel": "Заблокувати {app} на {duration}",
+  "@quickBlockLockLabel": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockHoldHint": "Утримуйте, щоб вибрати тривалість",
+  "quickBlockDone": "{app} заблоковано на {duration}",
+  "@quickBlockDone": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockAlreadyBlocked": "{app} уже заблоковано до {time}",
+  "@quickBlockAlreadyBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

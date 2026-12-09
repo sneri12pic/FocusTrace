@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_theme.dart';
 import '../../domain/models/app_usage_summary.dart';
 import '../../domain/models/daily_app_usage.dart';
+import '../../domain/models/platform_capabilities.dart';
 import '../../domain/models/restriction_rule.dart';
 import '../../domain/models/usage_item.dart';
 import '../localization/app_localizations_x.dart';
@@ -13,6 +14,7 @@ import '../screens/usage_details_screen.dart';
 import '../view_models/app_usage_details_view_model.dart';
 import 'app_icon_avatar.dart';
 import 'app_category_widgets.dart';
+import 'quick_block.dart';
 import 'trend_color.dart';
 
 class SummaryTile extends ConsumerWidget {
@@ -50,9 +52,20 @@ class SummaryTile extends ConsumerWidget {
     final isGood = category == UsageCategory.productivity;
     const tabular = [FontFeature.tabularFigures()];
 
-    return Card(
+    // Quick Block: today's list only, where the platform can block, and never
+    // FocusTrace itself (the blocker never blocks it either).
+    final canQuickBlock =
+        isToday &&
+        PlatformCapabilities.forPlatform(
+          restrictionState.platform,
+        ).appBlocking &&
+        !summary.appKey.startsWith('com.stepandemianenko.focustrace');
+
+    final card = Card(
       elevation: 0,
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: canQuickBlock
+          ? EdgeInsets.zero
+          : const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => _openUsageDetails(context, ref),
@@ -155,6 +168,16 @@ class SummaryTile extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+    if (!canQuickBlock) return card;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: QuickBlockSwipe(
+        key: ValueKey('quick-block-${summary.appKey}'),
+        appKey: summary.appKey,
+        appName: summary.appName,
+        child: card,
       ),
     );
   }

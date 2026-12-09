@@ -61,4 +61,7 @@
     <string name="break_running_body">Торкніться, щоб повернутися до перерви.</string>
     <string name="break_complete_title">Перерва завершилася</string>
     <string name="break_complete_body">Таймер перерви завершився. З поверненням.</string>
+    <string name="check_in_channel_name">Щоденна відмітка</string>
+    <string name="check_in_title">Як минув сьогоднішній день?</string>
+    <string name="check_in_body">Знайдіть хвилинку, щоб озирнутися на свій цифровий день.</string>
 </resources>

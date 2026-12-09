@@ -55,4 +55,7 @@
     <string name="break_running_body">Touche pour revenir à ta pause.</string>
     <string name="break_complete_title">Ta pause est terminée</string>
     <string name="break_complete_body">Le minuteur de ta pause est terminé. Bon retour.</string>
+    <string name="check_in_channel_name">Bilan du jour</string>
+    <string name="check_in_title">Comment s\'est passée ta journée ?</string>
+    <string name="check_in_body">Prends un moment pour repenser à ta journée numérique.</string>
 </resources>

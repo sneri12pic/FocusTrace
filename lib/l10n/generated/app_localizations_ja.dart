@@ -2081,6 +2081,47 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reflectionSaved => '振り返りを保存しました';
 
   @override
+  String get checkInBannerTitle => '今日はどんな一日でしたか？';
+
+  @override
+  String get checkInBannerSubtitle => '少し振り返ってみましょう';
+
+  @override
+  String checkInBannerSaved(String mood) {
+    return '記録済み: $mood';
+  }
+
+  @override
+  String get checkInTitle => 'デイリーチェックイン';
+
+  @override
+  String get checkInSubtitle => 'デジタルな一日を振り返る、ちょっとしたひととき。';
+
+  @override
+  String get checkInScreenTime => '今日のスクリーンタイム';
+
+  @override
+  String get checkInQuestion => '今日のスクリーンタイムはどう感じましたか？';
+
+  @override
+  String get checkInNoteLabel => '覚えておきたいことはありますか？';
+
+  @override
+  String get checkInNoteHint => 'ひとこと（任意）';
+
+  @override
+  String get checkInNotNow => '今はしない';
+
+  @override
+  String get checkInWeekTitle => '毎日のチェックイン';
+
+  @override
+  String get checkInReminderTitle => '夜のチェックイン';
+
+  @override
+  String get checkInReminderSubtitle => '午後9時に一日を振り返るやさしいリマインダー';
+
+  @override
   String blockPaused(String app) {
     return '$appは一時停止中です';
   }
@@ -2145,4 +2186,47 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get blockTagOther => '代わりに開く';
+
+  @override
+  String quickBlockMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count時間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockMenuTitle(String app) {
+    return '$appをブロックする時間';
+  }
+
+  @override
+  String quickBlockLockLabel(String app, String duration) {
+    return '$appを$durationブロック';
+  }
+
+  @override
+  String get quickBlockHoldHint => '長押しで時間を選択';
+
+  @override
+  String quickBlockDone(String app, String duration) {
+    return '$appを$durationブロックしました';
+  }
+
+  @override
+  String quickBlockAlreadyBlocked(String app, String time) {
+    return '$appは$timeまでブロック中です';
+  }
 }

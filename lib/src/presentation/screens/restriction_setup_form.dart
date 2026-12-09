@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart'
+    show CupertinoTimerPicker, CupertinoTimerPickerMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -66,9 +68,6 @@ class _RestrictionSetupFormState extends State<RestrictionSetupForm> {
     final duration = type == RestrictionRuleType.dailyLimit
         ? minutes
         : blockMinutes;
-    final presets = type == RestrictionRuleType.dailyLimit
-        ? const [15, 30, 60, 120, 180]
-        : const [15, 30, 60, 120, 240];
     final green = trendColor(theme, isFlat: false, isIncrease: false);
     final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final header = Padding(
@@ -167,83 +166,36 @@ class _RestrictionSetupFormState extends State<RestrictionSetupForm> {
                     ),
                     const SizedBox(height: 24),
                     if (type != RestrictionRuleType.schedule) ...[
+                      // The same hour and minute wheels as Preferred usage.
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: colors.surfaceContainerHigh,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          padding: const EdgeInsets.symmetric(vertical: 4),
                           child: Column(
                             children: [
-                              Row(
-                                children: [
-                                  IconButton(
-                                    tooltip:
-                                        '−${l.compactDuration(const Duration(minutes: 5))}',
-                                    onPressed: duration <= 1
-                                        ? null
-                                        : () => setDuration(
-                                            (duration - 5).clamp(1, 1440),
-                                          ),
-                                    icon: const Icon(Icons.remove),
+                              SizedBox(
+                                height: 180,
+                                child: CupertinoTimerPicker(
+                                  key: ValueKey('restriction-duration-$type'),
+                                  mode: CupertinoTimerPickerMode.hm,
+                                  // The wheels show at most 23h 59m.
+                                  initialTimerDuration: Duration(
+                                    minutes: duration.clamp(1, 1439),
                                   ),
-                                  Expanded(
-                                    child: InkWell(
-                                      key: const ValueKey(
-                                        'restriction-duration',
-                                      ),
-                                      borderRadius: BorderRadius.circular(12),
-                                      onTap: editDuration,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 4,
-                                        ),
-                                        child: _DurationText(
-                                          l.compactDuration(
-                                            Duration(minutes: duration),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  IconButton(
-                                    tooltip:
-                                        '+${l.compactDuration(const Duration(minutes: 5))}',
-                                    onPressed: duration >= 1440
-                                        ? null
-                                        : () => setDuration(
-                                            (duration + 5).clamp(1, 1440),
-                                          ),
-                                    icon: const Icon(Icons.add),
-                                  ),
-                                ],
-                              ),
-                              TextButton.icon(
-                                onPressed: editDuration,
-                                icon: const Icon(Icons.edit_outlined, size: 18),
-                                label: Text(l.rxEditDuration),
+                                  onTimerDurationChanged: (value) {
+                                    // 0m is not a limit; stay on the last value.
+                                    if (value.inMinutes > 0) {
+                                      setDuration(value.inMinutes);
+                                    }
+                                  },
+                                ),
                               ),
                             ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (final preset in presets)
-                            ChoiceChip(
-                              label: Text(
-                                l.compactDuration(Duration(minutes: preset)),
-                              ),
-                              selected: duration == preset,
-                              showCheckmark: false,
-                              onSelected: (_) => setDuration(preset),
-                            ),
-                        ],
                       ),
                       if (type == RestrictionRuleType.dailyLimit &&
                           widget.averageSeconds != null &&
@@ -480,105 +432,6 @@ class _RestrictionSetupFormState extends State<RestrictionSetupForm> {
       blockDurationChanged = true;
     }
   });
-  Future<void> editDuration() async {
-    final current = type == RestrictionRuleType.dailyLimit
-        ? minutes
-        : blockMinutes;
-    final hours = TextEditingController(text: '${current ~/ 60}');
-    final mins = TextEditingController(text: '${current % 60}');
-    String? error;
-    final value = await showDialog<int>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final l = context.l10n;
-          void confirm() {
-            final total =
-                (int.tryParse(hours.text) ?? 0) * 60 +
-                (int.tryParse(mins.text) ?? 0);
-            if (total < 1 || total > 1440) {
-              setDialogState(
-                () => error =
-                    '${l.compactDuration(const Duration(minutes: 1))}'
-                    ' – ${l.compactDuration(const Duration(hours: 24))}',
-              );
-            } else {
-              Navigator.pop(context, total);
-            }
-          }
-
-          Widget field(TextEditingController c, String label, bool first) =>
-              Expanded(
-                child: TextField(
-                  controller: c,
-                  autofocus: first,
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  // Two short numbers: no drag handles over the digits.
-                  enableInteractiveSelection: false,
-                  textInputAction: first
-                      ? TextInputAction.next
-                      : TextInputAction.done,
-                  onSubmitted: first ? null : (_) => confirm(),
-                  onTap: () => c.selection = TextSelection(
-                    baseOffset: 0,
-                    extentOffset: c.text.length,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(first ? 2 : 4),
-                  ],
-                  style: Theme.of(context).textTheme.headlineMedium,
-                  decoration: InputDecoration(
-                    labelText: label,
-                    floatingLabelAlignment: FloatingLabelAlignment.center,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-              );
-          return AlertDialog(
-            title: Text(
-              type == RestrictionRuleType.dailyLimit
-                  ? l.rxDailyLimit
-                  : l.rxBlockNow,
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    field(hours, l.rxHoursField, true),
-                    const SizedBox(width: 12),
-                    field(mins, l.rxMinutesField, false),
-                  ],
-                ),
-                if (error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(
-                      error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(l.commonCancel),
-              ),
-              FilledButton(onPressed: confirm, child: Text(l.rxConfirm)),
-            ],
-          );
-        },
-      ),
-    );
-    // Not disposed: the dialog's exit animation still reads them.
-    if (value != null && mounted) setDuration(value);
-  }
-
   Future<void> submit() async {
     if (widget.existing != null && !await confirmRestrictionChange(context)) {
       return;
@@ -676,39 +529,6 @@ class _DayToggle extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// A duration with large numbers and small unit letters ("1 h 30 min"
-/// style), whatever the locale's compact format is.
-class _DurationText extends StatelessWidget {
-  const _DurationText(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final number = theme.textTheme.displaySmall?.copyWith(
-      fontWeight: FontWeight.w700,
-      color: theme.colorScheme.onSurface,
-    );
-    final unit = theme.textTheme.titleLarge?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return Text.rich(
-      TextSpan(
-        children: [
-          for (final match in RegExp(r'\d+|\D+').allMatches(text))
-            RegExp(r'^\d').hasMatch(match[0]!)
-                ? TextSpan(text: match[0], style: number)
-                // A thin space keeps the unit from touching its number.
-                : TextSpan(text: ' ${match[0]!.trim()} ', style: unit),
-        ],
-      ),
-      textAlign: TextAlign.center,
-      semanticsLabel: text,
     );
   }
 }

@@ -266,6 +266,54 @@ class RestrictionsViewModel extends StateNotifier<RestrictionsState> {
     });
   }
 
+  /// Blocks [appKey] for [duration] from [now] with a block-now rule, the same
+  /// rule the restriction editor makes. Daily limits and schedules are other
+  /// rule types and stay untouched. A running block that already ends later is
+  /// kept as it is, never shortened. Returns when the app's block now ends, or
+  /// null when nothing was saved (see [RestrictionsState.errorMessage]).
+  Future<DateTime?> quickBlock({
+    required String appKey,
+    required String appName,
+    required Duration duration,
+    DateTime? now,
+  }) async {
+    final from = now ?? DateTime.now();
+    final until = from.add(duration).millisecondsSinceEpoch;
+    int? end;
+    await _mutateRules(() async {
+      final rules = await _readRules();
+      final blockNow = rules
+          .where(
+            (r) => r.appKey == appKey && r.type == RestrictionRuleType.blockNow,
+          )
+          .toList();
+      final running = blockNow.where((r) => r.blocksAt(from, 0)).firstOrNull;
+      if (running != null && running.untilMs! >= until) {
+        end = running.untilMs;
+        return;
+      }
+      // Extending keeps the running block's difficulty; the native guard
+      // decides, as for any change to an active rule.
+      final rule =
+          running?.copyWith(untilMs: until) ??
+          RestrictionRule.blockNow(
+            appKey: appKey,
+            appName: appName,
+            until: DateTime.fromMillisecondsSinceEpoch(until),
+          );
+      await _authorize(blockNow);
+      await _sync([
+        ...rules.where((r) => !blockNow.contains(r)),
+        rule,
+      ], state.routines);
+      await _settingsRepository.saveRestrictionRule(rule);
+      end = until;
+    });
+    return end == null || state.errorMessage != null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(end!);
+  }
+
   /// Runs [mutation], then reloads rules, rechecks the overlay permission,
   /// and pushes the new configuration to the platform side.
   Future<void> _mutateRules(Future<void> Function() mutation) async {

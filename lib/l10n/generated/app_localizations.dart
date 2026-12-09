@@ -3699,6 +3699,84 @@ abstract class AppLocalizations {
   /// **'Reflection saved'**
   String get reflectionSaved;
 
+  /// No description provided for @checkInBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How did today feel?'**
+  String get checkInBannerTitle;
+
+  /// No description provided for @checkInBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to reflect'**
+  String get checkInBannerSubtitle;
+
+  /// No description provided for @checkInBannerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in: {mood}'**
+  String checkInBannerSaved(String mood);
+
+  /// No description provided for @checkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get checkInTitle;
+
+  /// No description provided for @checkInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little moment to reflect on your digital day.'**
+  String get checkInSubtitle;
+
+  /// No description provided for @checkInScreenTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen time today'**
+  String get checkInScreenTime;
+
+  /// No description provided for @checkInQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How did your screen time feel today?'**
+  String get checkInQuestion;
+
+  /// No description provided for @checkInNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you\'d like to remember?'**
+  String get checkInNoteLabel;
+
+  /// No description provided for @checkInNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection (optional)'**
+  String get checkInNoteHint;
+
+  /// No description provided for @checkInNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get checkInNotNow;
+
+  /// No description provided for @checkInWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily check-ins'**
+  String get checkInWeekTitle;
+
+  /// No description provided for @checkInReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening check-in'**
+  String get checkInReminderTitle;
+
+  /// No description provided for @checkInReminderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle reminder at 9 PM to reflect on your day'**
+  String get checkInReminderSubtitle;
+
   /// No description provided for @blockPaused.
   ///
   /// In en, this message translates to:
@@ -3818,6 +3896,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open instead'**
   String get blockTagOther;
+
+  /// No description provided for @quickBlockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String quickBlockMinutes(int count);
+
+  /// No description provided for @quickBlockHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String quickBlockHours(int count);
+
+  /// No description provided for @quickBlockMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {app} for'**
+  String quickBlockMenuTitle(String app);
+
+  /// No description provided for @quickBlockLockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {app} for {duration}'**
+  String quickBlockLockLabel(String app, String duration);
+
+  /// No description provided for @quickBlockHoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to choose how long'**
+  String get quickBlockHoldHint;
+
+  /// No description provided for @quickBlockDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} blocked for {duration}'**
+  String quickBlockDone(String app, String duration);
+
+  /// No description provided for @quickBlockAlreadyBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} is already blocked until {time}'**
+  String quickBlockAlreadyBlocked(String app, String time);
 }
 
 class _AppLocalizationsDelegate

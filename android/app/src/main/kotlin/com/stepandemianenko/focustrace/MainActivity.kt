@@ -63,6 +63,20 @@ class MainActivity : FlutterActivity() {
                             .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
                         result.success(null)
                     }
+                    "getCheckInReminder" -> result.success(CheckInReminder.isEnabled(this))
+                    "setCheckInReminder" -> {
+                        CheckInReminder.setEnabled(this, call.arguments == true)
+                        result.success(null)
+                    }
+                    "checkInSaved" -> {
+                        CheckInReminder.markSavedToday(this)
+                        result.success(null)
+                    }
+                    "consumeCheckInLaunch" -> {
+                        val open = intent?.getBooleanExtra(CheckInReminder.LAUNCH_EXTRA, false) == true
+                        intent?.removeExtra(CheckInReminder.LAUNCH_EXTRA)
+                        result.success(open)
+                    }
                     "getBreakSettings" -> result.success(breakSettingsMap())
                     "setBreakSettings" -> {
                         TakeABreak.saveSettings(this, call.arguments as? Map<*, *> ?: emptyMap<String, Any>())
@@ -301,6 +315,12 @@ class MainActivity : FlutterActivity() {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
+    }
+
+    // singleTop: the reminder notification reaches a running app here.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
     }
 
     private var pendingNotificationPermissionResult: MethodChannel.Result? = null

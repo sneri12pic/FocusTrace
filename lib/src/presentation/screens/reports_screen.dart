@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../data/repositories/daily_check_in_repository.dart';
 import '../../data/repositories/weekly_reflection_repository.dart';
 import '../../domain/models/restriction_event.dart';
 import '../../domain/models/usage_report.dart';
@@ -71,6 +72,9 @@ class ReportsScreen extends ConsumerWidget {
                             builder: (_) => WeeklyReflectionScreen(
                               report: report,
                               repository: WeeklyReflectionRepository(
+                                ref.read(localDataSourceProvider),
+                              ),
+                              checkIns: DailyCheckInRepository(
                                 ref.read(localDataSourceProvider),
                               ),
                             ),

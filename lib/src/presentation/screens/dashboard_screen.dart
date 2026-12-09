@@ -10,6 +10,7 @@ import '../providers.dart';
 import '../view_models/dashboard_view_model.dart';
 import '../widgets/permission_card.dart';
 import '../widgets/tracking_status_banner.dart';
+import 'daily_check_in_screen.dart';
 import 'usage_bubble_screen.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
@@ -29,6 +30,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     DashboardPerformance.dashboardOpened();
+    _openCheckInFromReminder();
+  }
+
+  /// The evening reminder notification opens the app onto the check-in.
+  Future<void> _openCheckInFromReminder() async {
+    if (!await CheckInReminderNotifier.consumeLaunch() || !mounted) return;
+    await openDailyCheckIn(context, ref);
   }
 
   @override
@@ -40,6 +48,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      _openCheckInFromReminder();
+      ref.invalidate(todayCheckInProvider); // a new day may have started
       // Recent historical days can also change after native reconciliation.
       ref
           .read(dashboardViewModelProvider.notifier)
@@ -108,6 +118,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                     primary: true,
                     padding: const EdgeInsets.all(16),
                     children: [
+                      if (dashboardState.isToday) const DailyCheckInBanner(),
                       if (dashboardState.summaries.isNotEmpty) ...[
                         UsageBubbleScreen(
                           summaries: dashboardState.summaries,

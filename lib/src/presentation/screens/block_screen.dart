@@ -164,6 +164,9 @@ class _BlockScreenState extends ConsumerState<BlockScreen> {
     // Started again for another app while in the background: re-read it.
     _lifecycle = AppLifecycleListener(onResume: _load);
     _load();
+    // Fetches the picker's app list in the background now, so the pencil
+    // opens it without a wait.
+    ref.read(installedAppsProvider.future).ignore();
   }
 
   @override

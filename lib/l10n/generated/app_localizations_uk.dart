@@ -2190,6 +2190,50 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reflectionSaved => 'Рефлексію збережено';
 
   @override
+  String get checkInBannerTitle => 'Як минув сьогоднішній день?';
+
+  @override
+  String get checkInBannerSubtitle => 'Знайдіть хвилинку, щоб поміркувати';
+
+  @override
+  String checkInBannerSaved(String mood) {
+    return 'Відмічено: $mood';
+  }
+
+  @override
+  String get checkInTitle => 'Щоденна відмітка';
+
+  @override
+  String get checkInSubtitle =>
+      'Хвилинка, щоб озирнутися на свій цифровий день.';
+
+  @override
+  String get checkInScreenTime => 'Екранний час сьогодні';
+
+  @override
+  String get checkInQuestion =>
+      'Як ви почувалися зі своїм екранним часом сьогодні?';
+
+  @override
+  String get checkInNoteLabel => 'Хочете щось запам\'ятати?';
+
+  @override
+  String get checkInNoteHint => 'Думки (необов\'язково)';
+
+  @override
+  String get checkInNotNow => 'Не зараз';
+
+  @override
+  String get checkInWeekTitle => 'Ваші щоденні відмітки';
+
+  @override
+  String get checkInReminderTitle => 'Вечірня відмітка';
+
+  @override
+  String get checkInReminderSubtitle =>
+      'М\'яке нагадування о 21:00, щоб поміркувати про свій день';
+
+  @override
   String blockPaused(String app) {
     return '$app на паузі';
   }
@@ -2255,4 +2299,53 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get blockTagOther => 'Відкрити замість';
+
+  @override
+  String quickBlockMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count хвилини',
+      many: '$count хвилин',
+      few: '$count хвилини',
+      one: '$count хвилину',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count години',
+      many: '$count годин',
+      few: '$count години',
+      one: '$count годину',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockMenuTitle(String app) {
+    return 'Заблокувати $app на';
+  }
+
+  @override
+  String quickBlockLockLabel(String app, String duration) {
+    return 'Заблокувати $app на $duration';
+  }
+
+  @override
+  String get quickBlockHoldHint => 'Утримуйте, щоб вибрати тривалість';
+
+  @override
+  String quickBlockDone(String app, String duration) {
+    return '$app заблоковано на $duration';
+  }
+
+  @override
+  String quickBlockAlreadyBlocked(String app, String time) {
+    return '$app уже заблоковано до $time';
+  }
 }

@@ -13,6 +13,7 @@ import '../widgets/interactions_card.dart';
 import '../widgets/preferred_limits_editor.dart';
 import '../widgets/sync_account_card.dart';
 import '../widgets/take_a_break_settings.dart';
+import 'daily_check_in_screen.dart';
 import 'health_connect_screen.dart';
 import 'reports_screen.dart';
 
@@ -52,233 +53,258 @@ class SettingsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
-      body: ListView(
+      // Not a lazy ListView: it disposed cards scrolled off-screen, so on the
+      // way back up they reloaded (the break tile's autoDispose provider)
+      // and changed height, which lagged and shoved the scroll back down.
+      // ponytail: ~10 cards, building all of them up front is cheap.
+      body: SingleChildScrollView(
         // Extra bottom space so the last card is never flush against the
         // nav strip and stays comfortably scrollable into view.
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
-        children: [
-          // Ordered by how often each is used: preferences, everyday tracking,
-          // the account, rare data operations, then support. Rows with a
-          // chevron open a screen or picker; actions have none.
-          _sectionHeader(context, l10n.settingsGeneralSection),
-          Card(
-            elevation: 0,
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.language),
-                  title: Text(l10n.settingsLanguageTitle),
-                  subtitle: Text(
-                    _languageName(context, appLanguageState.language),
-                  ),
-                  trailing: appLanguageState.isSaving
-                      ? const _RowProgress()
-                      : const Icon(Icons.chevron_right),
-                  onTap: appLanguageState.isLoading || appLanguageState.isSaving
-                      ? null
-                      : () => _showLanguageDialog(
-                          context,
-                          ref,
-                          appLanguageState.language,
-                        ),
-                ),
-                if (appLanguageState.hasError)
-                  _CardError(l10n.settingsLanguageUpdateError),
-                ListTile(
-                  key: const ValueKey('settings-theme'),
-                  leading: const Icon(Icons.palette_outlined),
-                  title: Text(l10n.settingsThemeTitle),
-                  subtitle: Text(
-                    _themeName(context, ref.watch(appThemeProvider)),
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _showThemeDialog(context, ref),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          _sectionHeader(context, l10n.settingsInteractionsSection),
-          const InteractionsCard(),
-          const SizedBox(height: 24),
-          _sectionHeader(context, l10n.settingsDigitalWellbeingSection),
-          Card(
-            elevation: 0,
-            child: Column(
-              children: [
-                ListTile(
-                  key: const ValueKey('settings-preferred-usage'),
-                  leading: const Icon(Icons.schedule_outlined),
-                  title: Text(l10n.preferredUsageTitle),
-                  subtitle: Text(l10n.settingsPreferredUsageSubtitle),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute(
-                      builder: (context) => const _PreferredUsageScreen(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Ordered by how often each is used: preferences, everyday tracking,
+            // the account, rare data operations, then support. Rows with a
+            // chevron open a screen or picker; actions have none.
+            _sectionHeader(context, l10n.settingsGeneralSection),
+            Card(
+              elevation: 0,
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.language),
+                    title: Text(l10n.settingsLanguageTitle),
+                    subtitle: Text(
+                      _languageName(context, appLanguageState.language),
                     ),
+                    trailing: appLanguageState.isSaving
+                        ? const _RowProgress()
+                        : const Icon(Icons.chevron_right),
+                    onTap:
+                        appLanguageState.isLoading || appLanguageState.isSaving
+                        ? null
+                        : () => _showLanguageDialog(
+                            context,
+                            ref,
+                            appLanguageState.language,
+                          ),
                   ),
-                ),
-                if (ref
-                    .watch(platformCapabilitiesProvider)
-                    .overlayPermission) ...[
-                  const Divider(height: 1, indent: 16, endIndent: 16),
-                  const TakeABreakSettingsTile(),
+                  if (appLanguageState.hasError)
+                    _CardError(l10n.settingsLanguageUpdateError),
+                  ListTile(
+                    key: const ValueKey('settings-theme'),
+                    leading: const Icon(Icons.palette_outlined),
+                    title: Text(l10n.settingsThemeTitle),
+                    subtitle: Text(
+                      _themeName(context, ref.watch(appThemeProvider)),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _showThemeDialog(context, ref),
+                  ),
                 ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          _sectionHeader(context, l10n.settingsActivityDataSection),
-          Card(
-            elevation: 0,
-            child: ListTile(
-              key: const ValueKey('settings-reports'),
-              leading: const Icon(Icons.insights_outlined),
-              title: Text(l10n.reportsTitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute(builder: (context) => const ReportsScreen()),
               ),
             ),
-          ),
-          if (ref.watch(healthConnectSupportedProvider)) ...[
-            const SizedBox(height: 12),
-            const _HealthConnectTile(),
-          ],
-          const SizedBox(height: 12),
-          Card(
-            elevation: 0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ListTile(
-                  key: const ValueKey('settings-excluded-apps'),
-                  leading: const Icon(Icons.visibility_off_outlined),
-                  title: Text(l10n.settingsExcludedAppsTitle),
-                  subtitle: state.excludedApps.isEmpty
-                      ? Text(l10n.settingsExcludedAppsEmpty)
-                      : null,
-                ),
-                for (final appKey in state.excludedApps)
-                  ListTile(
-                    // Aligned with the title text above, not with its icon.
-                    contentPadding: const EdgeInsetsDirectional.only(
-                      start: 72,
-                      end: 8,
-                    ),
-                    title: Text(
-                      state.excludedAppNames[appKey] ?? appKey,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    trailing: IconButton(
-                      tooltip: l10n.settingsStopExcluding,
-                      icon: const Icon(Icons.undo),
-                      onPressed: state.isSaving
-                          ? null
-                          : () async {
-                              await viewModel.removeExcludedApp(appKey);
-                              ref
-                                  .read(dashboardViewModelProvider.notifier)
-                                  .refresh();
-                            },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          if (syncSupported) ...[
             const SizedBox(height: 24),
-            _sectionHeader(context, l10n.settingsSyncSection),
-            const SyncAccountCard(),
-          ],
-          const SizedBox(height: 24),
-          _sectionHeader(context, l10n.settingsPrivacyTitle),
-          Card(
-            elevation: 0,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  // The plain sentence claims FocusTrace never uploads
-                  // anything, which stops being true once sync exists in the
-                  // build, so it is only shown where that still holds.
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        syncSupported
-                            ? l10n.settingsPrivacyBodySync
-                            : l10n.settingsPrivacyBody,
+            _sectionHeader(context, l10n.settingsInteractionsSection),
+            const InteractionsCard(),
+            const SizedBox(height: 24),
+            _sectionHeader(context, l10n.settingsDigitalWellbeingSection),
+            Card(
+              elevation: 0,
+              child: Column(
+                children: [
+                  ListTile(
+                    key: const ValueKey('settings-preferred-usage'),
+                    leading: const Icon(Icons.schedule_outlined),
+                    title: Text(l10n.preferredUsageTitle),
+                    subtitle: Text(l10n.settingsPreferredUsageSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (context) => const _PreferredUsageScreen(),
                       ),
-                      if (dataTransferSupported) ...[
-                        const SizedBox(height: 8),
-                        Text(l10n.settingsDataTransferBody),
-                      ],
-                    ],
-                  ),
-                ),
-                if (dataTransferSupported) ...[
-                  ListTile(
-                    key: const ValueKey('settings-export-data'),
-                    leading: const Icon(Icons.file_upload_outlined),
-                    title: Text(l10n.settingsExportData),
-                    enabled: !settingsBusy,
-                    onTap: () => _exportData(context, viewModel),
-                  ),
-                  ListTile(
-                    key: const ValueKey('settings-import-data'),
-                    leading: const Icon(Icons.file_download_outlined),
-                    title: Text(l10n.settingsImportData),
-                    enabled: !settingsBusy,
-                    onTap: () => _importData(context, ref, viewModel),
-                  ),
-                  if (state.isTransferring)
-                    const LinearProgressIndicator(
-                      key: ValueKey('settings-transfer-progress'),
                     ),
+                  ),
+                  if (ref
+                      .watch(platformCapabilitiesProvider)
+                      .notificationsPermission) ...[
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    SwitchListTile(
+                      key: const ValueKey('settings-check-in-reminder'),
+                      secondary: const Icon(Icons.nightlight_outlined),
+                      title: Text(l10n.checkInReminderTitle),
+                      subtitle: Text(l10n.checkInReminderSubtitle),
+                      value: ref.watch(checkInReminderProvider),
+                      onChanged: ref
+                          .read(checkInReminderProvider.notifier)
+                          .setEnabled,
+                    ),
+                  ],
+                  if (ref
+                      .watch(platformCapabilitiesProvider)
+                      .overlayPermission) ...[
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    const TakeABreakSettingsTile(),
+                  ],
                 ],
-                // Last in the card and set apart: never the row a thumb lands
-                // on by habit.
-                const Divider(height: 1),
-                ListTile(
-                  key: const ValueKey('settings-clear-data'),
-                  iconColor: error,
-                  textColor: error,
-                  leading: const Icon(Icons.delete_outline),
-                  title: Text(l10n.settingsClearLocalData),
-                  enabled: !settingsBusy,
-                  onTap: () => _clearLocalData(context, ref, viewModel),
-                ),
-              ],
+              ),
             ),
-          ),
-          const SizedBox(height: 24),
-          _sectionHeader(context, l10n.settingsSupportSection),
-          // ponytail: Windows tracking card removed for Play release, restore
-          // from git history when Windows sync ships.
-          Card(
-            elevation: 0,
-            child: ListTile(
-              leading: const Icon(Icons.mail_outline),
-              title: Text(l10n.settingsSendFeedback),
-              // Leaves the app, unlike the chevron rows.
-              trailing: const Icon(Icons.open_in_new),
-              onTap: () => launchUrl(
-                Uri(
-                  scheme: 'mailto',
-                  path: 'stepan.demyanenko30@gmail.com',
-                  queryParameters: {'subject': 'FocusTrace feedback'},
+            const SizedBox(height: 24),
+            _sectionHeader(context, l10n.settingsActivityDataSection),
+            Card(
+              elevation: 0,
+              child: ListTile(
+                key: const ValueKey('settings-reports'),
+                leading: const Icon(Icons.insights_outlined),
+                title: Text(l10n.reportsTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (context) => const ReportsScreen(),
+                  ),
                 ),
               ),
             ),
-          ),
-          if (state.errorMessage != null) ...[
+            if (ref.watch(healthConnectSupportedProvider)) ...[
+              const SizedBox(height: 12),
+              const _HealthConnectTile(),
+            ],
             const SizedBox(height: 12),
-            _CardError(l10n.commonUnexpectedError),
+            Card(
+              elevation: 0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    key: const ValueKey('settings-excluded-apps'),
+                    leading: const Icon(Icons.visibility_off_outlined),
+                    title: Text(l10n.settingsExcludedAppsTitle),
+                    subtitle: state.excludedApps.isEmpty
+                        ? Text(l10n.settingsExcludedAppsEmpty)
+                        : null,
+                  ),
+                  for (final appKey in state.excludedApps)
+                    ListTile(
+                      // Aligned with the title text above, not with its icon.
+                      contentPadding: const EdgeInsetsDirectional.only(
+                        start: 72,
+                        end: 8,
+                      ),
+                      title: Text(
+                        state.excludedAppNames[appKey] ?? appKey,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: IconButton(
+                        tooltip: l10n.settingsStopExcluding,
+                        icon: const Icon(Icons.undo),
+                        onPressed: state.isSaving
+                            ? null
+                            : () async {
+                                await viewModel.removeExcludedApp(appKey);
+                                ref
+                                    .read(dashboardViewModelProvider.notifier)
+                                    .refresh();
+                              },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (syncSupported) ...[
+              const SizedBox(height: 24),
+              _sectionHeader(context, l10n.settingsSyncSection),
+              const SyncAccountCard(),
+            ],
+            const SizedBox(height: 24),
+            _sectionHeader(context, l10n.settingsPrivacyTitle),
+            Card(
+              elevation: 0,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    // The plain sentence claims FocusTrace never uploads
+                    // anything, which stops being true once sync exists in the
+                    // build, so it is only shown where that still holds.
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          syncSupported
+                              ? l10n.settingsPrivacyBodySync
+                              : l10n.settingsPrivacyBody,
+                        ),
+                        if (dataTransferSupported) ...[
+                          const SizedBox(height: 8),
+                          Text(l10n.settingsDataTransferBody),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (dataTransferSupported) ...[
+                    ListTile(
+                      key: const ValueKey('settings-export-data'),
+                      leading: const Icon(Icons.file_upload_outlined),
+                      title: Text(l10n.settingsExportData),
+                      enabled: !settingsBusy,
+                      onTap: () => _exportData(context, viewModel),
+                    ),
+                    ListTile(
+                      key: const ValueKey('settings-import-data'),
+                      leading: const Icon(Icons.file_download_outlined),
+                      title: Text(l10n.settingsImportData),
+                      enabled: !settingsBusy,
+                      onTap: () => _importData(context, ref, viewModel),
+                    ),
+                    if (state.isTransferring)
+                      const LinearProgressIndicator(
+                        key: ValueKey('settings-transfer-progress'),
+                      ),
+                  ],
+                  // Last in the card and set apart: never the row a thumb lands
+                  // on by habit.
+                  const Divider(height: 1),
+                  ListTile(
+                    key: const ValueKey('settings-clear-data'),
+                    iconColor: error,
+                    textColor: error,
+                    leading: const Icon(Icons.delete_outline),
+                    title: Text(l10n.settingsClearLocalData),
+                    enabled: !settingsBusy,
+                    onTap: () => _clearLocalData(context, ref, viewModel),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            _sectionHeader(context, l10n.settingsSupportSection),
+            // ponytail: Windows tracking card removed for Play release, restore
+            // from git history when Windows sync ships.
+            Card(
+              elevation: 0,
+              child: ListTile(
+                leading: const Icon(Icons.mail_outline),
+                title: Text(l10n.settingsSendFeedback),
+                // Leaves the app, unlike the chevron rows.
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => launchUrl(
+                  Uri(
+                    scheme: 'mailto',
+                    path: 'stepan.demyanenko30@gmail.com',
+                    queryParameters: {'subject': 'FocusTrace feedback'},
+                  ),
+                ),
+              ),
+            ),
+            if (state.errorMessage != null) ...[
+              const SizedBox(height: 12),
+              _CardError(l10n.commonUnexpectedError),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

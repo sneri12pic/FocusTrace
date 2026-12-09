@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../data/repositories/daily_check_in_repository.dart';
 import '../../data/repositories/weekly_reflection_repository.dart';
 import '../../domain/models/usage_report.dart';
 import '../../domain/models/weekly_reflection.dart';
@@ -13,10 +14,14 @@ class WeeklyReflectionScreen extends StatefulWidget {
     super.key,
     required this.report,
     required this.repository,
+    this.checkIns,
   }) : assert(report.period == UsageReportPeriod.weekly);
 
   final UsageReport report;
   final WeeklyReflectionRepository repository;
+
+  /// The week's daily check-ins, shown above the question.
+  final DailyCheckInRepository? checkIns;
 
   @override
   State<WeeklyReflectionScreen> createState() => _WeeklyReflectionScreenState();
@@ -28,6 +33,7 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
   bool _loading = true;
   bool _saving = false;
   bool _loadFailed = false;
+  List<DailyCheckIn?> _week = const [];
 
   @override
   void initState() {
@@ -42,10 +48,15 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
     });
     try {
       final saved = await widget.repository.load(widget.report.fromInclusive);
+      final week =
+          await widget.checkIns?.loadWeek(widget.report.fromInclusive) ??
+          const <DailyCheckIn?>[];
       if (!mounted) return;
       setState(() {
         _saved = saved;
-        _mood = saved;
+        _week = week;
+        // An unsaved week starts from the feeling checked in most often.
+        _mood = saved ?? _mostCommon(week);
         _loading = false;
       });
     } catch (_) {
@@ -55,6 +66,17 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
         _loading = false;
       });
     }
+  }
+
+  static ReflectionMood? _mostCommon(List<DailyCheckIn?> week) {
+    final counts = <ReflectionMood, int>{};
+    for (final checkIn in week) {
+      if (checkIn != null) {
+        counts[checkIn.mood] = (counts[checkIn.mood] ?? 0) + 1;
+      }
+    }
+    if (counts.isEmpty) return null;
+    return counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
   }
 
   Future<void> _save() async {
@@ -177,6 +199,22 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
                       const SizedBox(height: 16),
                       Divider(height: 1, color: colors.outlineVariant),
                       const SizedBox(height: 16),
+                      if (_week.any((day) => day != null)) ...[
+                        Text(
+                          l10n.checkInWeekTitle,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _CheckInWeek(
+                          weekStart: report.fromInclusive,
+                          week: _week,
+                        ),
+                        const SizedBox(height: 16),
+                        Divider(height: 1, color: colors.outlineVariant),
+                        const SizedBox(height: 16),
+                      ],
                       Text(
                         l10n.reflectionQuestion,
                         style: theme.textTheme.titleMedium?.copyWith(
@@ -193,47 +231,10 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
                           child: Text(l10n.commonRetry),
                         ),
                       ] else
-                        LayoutBuilder(
-                          builder: (context, constraints) {
-                            final scale = MediaQuery.textScalerOf(
-                              context,
-                            ).scale(1);
-                            final tiles = [
-                              for (final mood in ReflectionMood.values)
-                                _MoodTile(
-                                  mood: mood,
-                                  selected: _mood == mood,
-                                  enabled: enabled,
-                                  onTap: () {
-                                    if (_mood == mood) return;
-                                    Haptics.tick();
-                                    setState(() => _mood = mood);
-                                  },
-                                ),
-                            ];
-                            if (constraints.maxWidth / scale < 280) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (var i = 0; i < tiles.length; i++) ...[
-                                    if (i > 0) const SizedBox(height: 8),
-                                    tiles[i],
-                                  ],
-                                ],
-                              );
-                            }
-                            return IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (var i = 0; i < tiles.length; i++) ...[
-                                    if (i > 0) const SizedBox(width: 8),
-                                    Expanded(child: tiles[i]),
-                                  ],
-                                ],
-                              ),
-                            );
-                          },
+                        ReflectionMoodPicker(
+                          mood: _mood,
+                          enabled: enabled,
+                          onChanged: (mood) => setState(() => _mood = mood),
                         ),
                       const SizedBox(height: 20),
                       FilledButton.icon(
@@ -352,6 +353,65 @@ class _ReflectionScene extends StatelessWidget {
   }
 }
 
+/// Calm, Balanced and Overwhelmed side by side; stacked when text is large.
+/// Shared by the weekly reflection and the daily check-in.
+class ReflectionMoodPicker extends StatelessWidget {
+  const ReflectionMoodPicker({
+    super.key,
+    required this.mood,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final ReflectionMood? mood;
+  final bool enabled;
+  final ValueChanged<ReflectionMood> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        final tiles = [
+          for (final value in ReflectionMood.values)
+            _MoodTile(
+              mood: value,
+              selected: mood == value,
+              enabled: enabled,
+              onTap: () {
+                if (mood == value) return;
+                Haptics.tick();
+                onChanged(value);
+              },
+            ),
+        ];
+        if (constraints.maxWidth / scale < 280) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < tiles.length; i++) ...[
+                if (i > 0) const SizedBox(height: 8),
+                tiles[i],
+              ],
+            ],
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < tiles.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(child: tiles[i]),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _MoodTile extends StatelessWidget {
   const _MoodTile({
     required this.mood,
@@ -369,18 +429,8 @@ class _MoodTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final l10n = context.l10n;
-    final (icon, label) = switch (mood) {
-      ReflectionMood.calm => (Icons.eco_outlined, l10n.reflectionCalm),
-      ReflectionMood.balanced => (
-        Icons.wb_sunny_outlined,
-        l10n.reflectionBalanced,
-      ),
-      ReflectionMood.overwhelmed => (
-        Icons.cloud_outlined,
-        l10n.reflectionOverwhelmed,
-      ),
-    };
+    final icon = reflectionMoodIcon(mood);
+    final label = reflectionMoodLabel(context, mood);
     return Semantics(
       selected: selected,
       button: true,
@@ -420,6 +470,90 @@ class _MoodTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+IconData reflectionMoodIcon(ReflectionMood mood) => switch (mood) {
+  ReflectionMood.calm => Icons.eco_outlined,
+  ReflectionMood.balanced => Icons.wb_sunny_outlined,
+  ReflectionMood.overwhelmed => Icons.cloud_outlined,
+};
+
+String reflectionMoodLabel(BuildContext context, ReflectionMood mood) =>
+    switch (mood) {
+      ReflectionMood.calm => context.l10n.reflectionCalm,
+      ReflectionMood.balanced => context.l10n.reflectionBalanced,
+      ReflectionMood.overwhelmed => context.l10n.reflectionOverwhelmed,
+    };
+
+/// Monday to Sunday: the weekday over the day's check-in icon, or a muted
+/// dash for days without one.
+class _CheckInWeek extends StatelessWidget {
+  const _CheckInWeek({required this.weekStart, required this.week});
+
+  final DateTime weekStart;
+  final List<DailyCheckIn?> week;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final locale = Localizations.localeOf(context).toString();
+    final narrow = DateFormat.E(locale);
+    final full = DateFormat.EEEE(locale);
+    return Row(
+      children: [
+        for (var i = 0; i < week.length; i++)
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                final day = DateTime(
+                  weekStart.year,
+                  weekStart.month,
+                  weekStart.day + i,
+                );
+                final checkIn = week[i];
+                return Semantics(
+                  label: checkIn == null
+                      ? '${full.format(day)}, —'
+                      : '${full.format(day)}, ${reflectionMoodLabel(context, checkIn.mood)}',
+                  excludeSemantics: true,
+                  child: Column(
+                    children: [
+                      Text(
+                        narrow.format(day),
+                        maxLines: 1,
+                        overflow: TextOverflow.clip,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        height: 24,
+                        child: checkIn == null
+                            ? Center(
+                                child: Text(
+                                  '—',
+                                  style: TextStyle(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                ),
+                              )
+                            : Icon(
+                                reflectionMoodIcon(checkIn.mood),
+                                size: 22,
+                                color: colors.primary,
+                              ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+      ],
     );
   }
 }

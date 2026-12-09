@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:focustrace/src/presentation/providers.dart';
+import 'package:flutter/cupertino.dart' show CupertinoTimerPicker;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrace/l10n/generated/app_localizations.dart';
@@ -180,23 +181,13 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Block now'));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('restriction-duration')));
-        await tester.pumpAndSettle();
-        final fields = find.byType(TextField);
-        await tester.enterText(fields.first, '0');
-        await tester.enterText(fields.last, '0');
-        await tester.tap(find.text('Confirm'));
-        await tester.pumpAndSettle();
-        expect(fields, findsNWidgets(2));
-        await tester.enterText(fields.last, '25');
-        await tester.tap(find.text('Confirm'));
-        await tester.pumpAndSettle();
+        expect(find.byType(CupertinoTimerPicker), findsOneWidget);
         await tester.tap(find.text('Start block'));
         await tester.pumpAndSettle();
         expect(saved?.type, RestrictionRuleType.blockNow);
         expect(
           saved!.untilMs! - DateTime.now().millisecondsSinceEpoch,
-          closeTo(25 * 60000, 3000),
+          closeTo(60 * 60000, 3000),
         );
       }
     });
@@ -295,9 +286,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('five-minute wait'), findsOneWidget);
     expect(find.textContaining('asks for confirmation'), findsNothing);
-    await tester.ensureVisible(find.text('30m'));
+    // One hour down on the wheel: 1h 30m becomes 30m.
+    final hour = find.text('01').first;
+    await tester.ensureVisible(hour);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('30m'));
+    await tester.drag(hour, const Offset(0, 40));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
@@ -338,8 +331,12 @@ void main() {
     expect(sheet, findsOneWidget);
     // Partial height: the screen behind stays visible above it.
     expect(tester.getTopLeft(sheet).dy, greaterThan(0));
-    await tester.fling(
-      find.byKey(const ValueKey('restriction-editor-scroll-view')),
+    // From the header: the duration wheels keep their own vertical drags.
+    await tester.flingFrom(
+      tester.getTopLeft(
+            find.byKey(const ValueKey('restriction-editor-scroll-view')),
+          ) +
+          const Offset(100, 30),
       const Offset(0, 500),
       1500,
     );

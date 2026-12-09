@@ -52,4 +52,7 @@
     <string name="break_running_body">タップして休憩画面に戻ります。</string>
     <string name="break_complete_title">休憩時間が終わりました</string>
     <string name="break_complete_body">休憩タイマーが終了しました。おかえりなさい。</string>
+    <string name="check_in_channel_name">デイリーチェックイン</string>
+    <string name="check_in_title">今日はどんな一日でしたか？</string>
+    <string name="check_in_body">デジタルな一日を少し振り返ってみましょう。</string>
 </resources>

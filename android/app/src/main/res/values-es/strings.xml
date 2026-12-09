@@ -55,4 +55,7 @@
     <string name="break_running_body">Toca para volver a tu descanso.</string>
     <string name="break_complete_title">Tu descanso ha terminado</string>
     <string name="break_complete_body">El temporizador de tu descanso ha terminado. Bienvenido de nuevo.</string>
+    <string name="check_in_channel_name">Registro diario</string>
+    <string name="check_in_title">¿Cómo te sentiste hoy?</string>
+    <string name="check_in_body">Tómate un momento para reflexionar sobre tu día digital.</string>
 </resources>

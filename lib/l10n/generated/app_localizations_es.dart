@@ -2186,6 +2186,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reflectionSaved => 'Reflexión guardada';
 
   @override
+  String get checkInBannerTitle => '¿Cómo te sentiste hoy?';
+
+  @override
+  String get checkInBannerSubtitle => 'Tómate un momento para reflexionar';
+
+  @override
+  String checkInBannerSaved(String mood) {
+    return 'Registrado: $mood';
+  }
+
+  @override
+  String get checkInTitle => 'Registro diario';
+
+  @override
+  String get checkInSubtitle =>
+      'Un pequeño momento para reflexionar sobre tu día digital.';
+
+  @override
+  String get checkInScreenTime => 'Tiempo de pantalla hoy';
+
+  @override
+  String get checkInQuestion => '¿Cómo se sintió tu tiempo de pantalla hoy?';
+
+  @override
+  String get checkInNoteLabel => '¿Algo que quieras recordar?';
+
+  @override
+  String get checkInNoteHint => 'Reflexión (opcional)';
+
+  @override
+  String get checkInNotNow => 'Ahora no';
+
+  @override
+  String get checkInWeekTitle => 'Tus registros diarios';
+
+  @override
+  String get checkInReminderTitle => 'Registro de la noche';
+
+  @override
+  String get checkInReminderSubtitle =>
+      'Un recordatorio amable a las 21:00 para reflexionar sobre tu día';
+
+  @override
   String blockPaused(String app) {
     return '$app está en pausa';
   }
@@ -2251,4 +2294,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockTagOther => 'Abrir en su lugar';
+
+  @override
+  String quickBlockMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutos',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '1 hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quickBlockMenuTitle(String app) {
+    return 'Bloquear $app durante';
+  }
+
+  @override
+  String quickBlockLockLabel(String app, String duration) {
+    return 'Bloquear $app durante $duration';
+  }
+
+  @override
+  String get quickBlockHoldHint => 'Mantén pulsado para elegir la duración';
+
+  @override
+  String quickBlockDone(String app, String duration) {
+    return '$app: bloqueo de $duration';
+  }
+
+  @override
+  String quickBlockAlreadyBlocked(String app, String time) {
+    return '$app ya tiene un bloqueo hasta las $time';
+  }
 }

@@ -1283,6 +1283,20 @@
   "reflectionOverwhelmed": "Überfordert",
   "reflectionSave": "Reflexion speichern",
   "reflectionSaved": "Reflexion gespeichert",
+  "checkInBannerTitle": "Wie war dein Tag?",
+  "checkInBannerSubtitle": "Nimm dir einen Moment zum Nachdenken",
+  "checkInBannerSaved": "Eingecheckt: {mood}",
+  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "checkInTitle": "Täglicher Check-in",
+  "checkInSubtitle": "Ein kleiner Moment, um auf deinen digitalen Tag zu blicken.",
+  "checkInScreenTime": "Bildschirmzeit heute",
+  "checkInQuestion": "Wie hat sich deine Bildschirmzeit heute angefühlt?",
+  "checkInNoteLabel": "Möchtest du dir etwas merken?",
+  "checkInNoteHint": "Gedanken (optional)",
+  "checkInNotNow": "Nicht jetzt",
+  "checkInWeekTitle": "Deine täglichen Check-ins",
+  "checkInReminderTitle": "Abendlicher Check-in",
+  "checkInReminderSubtitle": "Eine sanfte Erinnerung um 21 Uhr, auf deinen Tag zu blicken",
   "blockPaused": "{app} ist pausiert",
   "@blockPaused": {
     "placeholders": {
@@ -1323,5 +1337,63 @@
   "blockTagNews": "Ein bisschen lesen",
   "blockTagMaps": "Raus in die Welt",
   "blockTagProductivity": "Etwas erledigen",
-  "blockTagOther": "Stattdessen öffnen"
+  "blockTagOther": "Stattdessen öffnen",
+  "quickBlockMinutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
+  "@quickBlockMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockHours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
+  "@quickBlockHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockMenuTitle": "{app} sperren für",
+  "@quickBlockMenuTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockLockLabel": "{app} für {duration} sperren",
+  "@quickBlockLockLabel": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockHoldHint": "Halten, um die Dauer zu wählen",
+  "quickBlockDone": "{app} für {duration} gesperrt",
+  "@quickBlockDone": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockAlreadyBlocked": "{app} ist bereits bis {time} gesperrt",
+  "@quickBlockAlreadyBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

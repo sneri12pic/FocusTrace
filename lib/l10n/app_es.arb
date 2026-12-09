@@ -1283,6 +1283,20 @@
   "reflectionOverwhelmed": "Abrumado",
   "reflectionSave": "Guardar reflexión",
   "reflectionSaved": "Reflexión guardada",
+  "checkInBannerTitle": "¿Cómo te sentiste hoy?",
+  "checkInBannerSubtitle": "Tómate un momento para reflexionar",
+  "checkInBannerSaved": "Registrado: {mood}",
+  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "checkInTitle": "Registro diario",
+  "checkInSubtitle": "Un pequeño momento para reflexionar sobre tu día digital.",
+  "checkInScreenTime": "Tiempo de pantalla hoy",
+  "checkInQuestion": "¿Cómo se sintió tu tiempo de pantalla hoy?",
+  "checkInNoteLabel": "¿Algo que quieras recordar?",
+  "checkInNoteHint": "Reflexión (opcional)",
+  "checkInNotNow": "Ahora no",
+  "checkInWeekTitle": "Tus registros diarios",
+  "checkInReminderTitle": "Registro de la noche",
+  "checkInReminderSubtitle": "Un recordatorio amable a las 21:00 para reflexionar sobre tu día",
   "blockPaused": "{app} está en pausa",
   "@blockPaused": {
     "placeholders": {
@@ -1323,5 +1337,63 @@
   "blockTagNews": "Lee un poco",
   "blockTagMaps": "Sal por ahí",
   "blockTagProductivity": "Haz algo útil",
-  "blockTagOther": "Abrir en su lugar"
+  "blockTagOther": "Abrir en su lugar",
+  "quickBlockMinutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",
+  "@quickBlockMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockHours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "@quickBlockHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickBlockMenuTitle": "Bloquear {app} durante",
+  "@quickBlockMenuTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockLockLabel": "Bloquear {app} durante {duration}",
+  "@quickBlockLockLabel": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockHoldHint": "Mantén pulsado para elegir la duración",
+  "quickBlockDone": "{app}: bloqueo de {duration}",
+  "@quickBlockDone": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBlockAlreadyBlocked": "{app} ya tiene un bloqueo hasta las {time}",
+  "@quickBlockAlreadyBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

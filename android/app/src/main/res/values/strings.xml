@@ -55,4 +55,7 @@
     <string name="break_running_body">Tap to return to your break.</string>
     <string name="break_complete_title">Break time is up</string>
     <string name="break_complete_body">Your break timer has finished. Welcome back.</string>
+    <string name="check_in_channel_name">Daily check-in</string>
+    <string name="check_in_title">How did today feel?</string>
+    <string name="check_in_body">Take a moment to reflect on your digital day.</string>
 </resources>

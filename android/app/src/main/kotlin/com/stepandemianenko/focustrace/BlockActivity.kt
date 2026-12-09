@@ -98,8 +98,6 @@ class BlockActivity : FlutterActivity() {
             )
         }
 
-    // ponytail: encodes every launchable app's icon each time the picker
-    // opens (~1 s on a full phone); share MainActivity's icon cache if it drags.
     private fun installedApps(): List<Map<String, Any?>> = packageManager.getInstalledApplications(0)
         .map { it.packageName }
         .filter { it != packageName && UsageStats.isUserFacingApp(this, it) }
@@ -199,14 +197,34 @@ class BlockActivity : FlutterActivity() {
     }
 }
 
-/** A 128 px PNG of an app's launcher icon, or null if it is gone. */
+/**
+ * A 128 px PNG of an app's launcher icon, or null if it is gone. Shares
+ * MainActivity's disk cache (cacheDir/app_icons, keyed by package update
+ * time), so the picker reads files instead of drawing every icon.
+ */
+@Suppress("DEPRECATION")
 internal fun Context.appIconPng(packageName: String): ByteArray? = try {
-    val drawable = packageManager.getApplicationIcon(packageName)
-    val bitmap = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888)
-    drawable.setBounds(0, 0, 128, 128)
-    drawable.draw(Canvas(bitmap))
-    ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
-        .also { bitmap.recycle() }
+    val updated = packageManager.getPackageInfo(packageName, 0).lastUpdateTime
+    val file = java.io.File(java.io.File(cacheDir, "app_icons"), "$packageName-$updated.png")
+    if (file.exists()) {
+        file.readBytes()
+    } else {
+        val drawable = packageManager.getApplicationIcon(packageName)
+        val bitmap = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888)
+        drawable.setBounds(0, 0, 128, 128)
+        drawable.draw(Canvas(bitmap))
+        val bytes = ByteArrayOutputStream()
+            .also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            .toByteArray()
+        bitmap.recycle()
+        try {
+            file.parentFile?.mkdirs()
+            file.writeBytes(bytes)
+        } catch (_: Exception) {
+            // The cache is an optimisation only.
+        }
+        bytes
+    }
 } catch (_: Exception) {
     null
 }
