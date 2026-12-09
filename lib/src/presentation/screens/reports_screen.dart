@@ -1330,8 +1330,22 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
     }
   }
 
+  Future<void> _open() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => WeeklyReflectionScreen(
+          report: widget.report,
+          repository: _repository,
+          checkIns: DailyCheckInRepository(ref.read(localDataSourceProvider)),
+        ),
+      ),
+    );
+    await _load();
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_mood case final mood?) return _sceneCard(context, mood);
     return Card(
       child: ListTile(
         key: const ValueKey('reports-weekly-reflection'),
@@ -1339,44 +1353,85 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
         subtitle: Text(context.l10n.reportLookBack),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            _ReflectionMoods(chosen: _mood),
-            const Icon(Icons.chevron_right),
-          ],
+          children: [const _ReflectionMoods(), const Icon(Icons.chevron_right)],
         ),
-        onTap: () async {
-          await Navigator.of(context).push<void>(
-            MaterialPageRoute(
-              builder: (_) => WeeklyReflectionScreen(
-                report: widget.report,
-                repository: _repository,
-                checkIns: DailyCheckInRepository(
-                  ref.read(localDataSourceProvider),
+        onTap: _open,
+      ),
+    );
+  }
+
+  /// The chosen mood's scene fills the card; a soft shade on the left keeps
+  /// the white text readable.
+  Widget _sceneCard(BuildContext context, ReflectionMood mood) {
+    const white = Colors.white;
+    final text = Theme.of(context).textTheme;
+    return Card(
+      key: const ValueKey('reports-weekly-reflection'),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/reflection/${mood.name}.webp'),
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, 0.3),
+          ),
+        ),
+        child: InkWell(
+          onTap: _open,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.black.withValues(alpha: 0.45),
+                  Colors.black.withValues(alpha: 0),
+                ],
+                stops: const [0, 0.7],
+              ),
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 120),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.l10n.reflectionTitle,
+                            style: text.titleLarge?.copyWith(
+                              color: white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            context.l10n.reportLookBack,
+                            style: text.bodyMedium?.copyWith(color: white),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, color: white),
+                  ],
                 ),
               ),
             ),
-          );
-          await _load();
-        },
+          ),
+        ),
       ),
     );
   }
 }
 
 class _ReflectionMoods extends StatelessWidget {
-  const _ReflectionMoods({this.chosen});
-
-  /// The week's saved mood; null shows all three.
-  final ReflectionMood? chosen;
+  const _ReflectionMoods();
 
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final moods = chosen != null
-        ? [chosen!]
-        : compact
-        ? const [ReflectionMood.calm]
-        : ReflectionMood.values;
+    final moods = compact ? const [ReflectionMood.calm] : ReflectionMood.values;
     const width = 60.0, height = 56.0, step = 40.0;
     final border = Theme.of(context).colorScheme.surface;
     return ExcludeSemantics(
