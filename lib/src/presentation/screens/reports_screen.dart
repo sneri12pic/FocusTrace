@@ -1389,7 +1389,7 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
               ),
             ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 120),
+              constraints: const BoxConstraints(minHeight: 108),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
                 child: Row(
@@ -1401,7 +1401,7 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
                         children: [
                           Text(
                             context.l10n.reflectionTitle,
-                            style: text.titleLarge?.copyWith(
+                            style: text.titleMedium?.copyWith(
                               color: white,
                               fontWeight: FontWeight.w700,
                             ),
