@@ -71,34 +71,7 @@ class ReportsScreen extends ConsumerWidget {
                     )
                   else if (report != null) ...[
                     if (report.period == UsageReportPeriod.weekly) ...[
-                      Card(
-                        child: ListTile(
-                          key: const ValueKey('reports-weekly-reflection'),
-
-                          title: Text(context.l10n.reflectionTitle),
-                          subtitle: Text(context.l10n.reportLookBack),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const _ReflectionMoods(),
-                              const Icon(Icons.chevron_right),
-                            ],
-                          ),
-                          onTap: () => Navigator.of(context).push<void>(
-                            MaterialPageRoute(
-                              builder: (_) => WeeklyReflectionScreen(
-                                report: report,
-                                repository: WeeklyReflectionRepository(
-                                  ref.read(localDataSourceProvider),
-                                ),
-                                checkIns: DailyCheckInRepository(
-                                  ref.read(localDataSourceProvider),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      _ReflectionCard(report: report),
                       const SizedBox(height: 12),
                     ],
                     if (report.isEmpty)
@@ -906,10 +879,16 @@ class _PeriodChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final byMonth = report.period == UsageReportPeriod.yearly;
     final from = report.fromInclusive;
+    // Days still to come show as empty columns, like the rest of the year.
+    final end = switch (report.period) {
+      UsageReportPeriod.weekly => DateTime(from.year, from.month, from.day + 7),
+      UsageReportPeriod.monthly => DateTime(from.year, from.month + 1),
+      UsageReportPeriod.yearly => report.toExclusive,
+    };
     final dates = <DateTime>[];
     for (
       var d = from;
-      d.isBefore(report.toExclusive);
+      d.isBefore(end);
       d = byMonth
           ? DateTime(d.year, d.month + 1)
           : DateTime(d.year, d.month, d.day + 1)
@@ -1317,13 +1296,87 @@ String _clockMinute(int minuteOfDay) {
 
 /// The calm, balanced and overwhelmed scenes from the weekly reflection,
 /// overlapping like a small stack of cards.
+/// Opens the weekly reflection; shows the week's mood once one is chosen.
+class _ReflectionCard extends ConsumerStatefulWidget {
+  const _ReflectionCard({required this.report});
+  final UsageReport report;
+  @override
+  ConsumerState<_ReflectionCard> createState() => _ReflectionCardState();
+}
+
+class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
+  ReflectionMood? _mood;
+
+  WeeklyReflectionRepository get _repository =>
+      WeeklyReflectionRepository(ref.read(localDataSourceProvider));
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(_ReflectionCard old) {
+    super.didUpdateWidget(old);
+    if (old.report.fromInclusive != widget.report.fromInclusive) _load();
+  }
+
+  Future<void> _load() async {
+    final week = widget.report.fromInclusive;
+    final mood = await _repository.load(week);
+    if (mounted && week == widget.report.fromInclusive) {
+      setState(() => _mood = mood);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        key: const ValueKey('reports-weekly-reflection'),
+        title: Text(context.l10n.reflectionTitle),
+        subtitle: Text(context.l10n.reportLookBack),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _ReflectionMoods(chosen: _mood),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+        onTap: () async {
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(
+              builder: (_) => WeeklyReflectionScreen(
+                report: widget.report,
+                repository: _repository,
+                checkIns: DailyCheckInRepository(
+                  ref.read(localDataSourceProvider),
+                ),
+              ),
+            ),
+          );
+          await _load();
+        },
+      ),
+    );
+  }
+}
+
 class _ReflectionMoods extends StatelessWidget {
-  const _ReflectionMoods();
+  const _ReflectionMoods({this.chosen});
+
+  /// The week's saved mood; null shows all three.
+  final ReflectionMood? chosen;
 
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final moods = compact ? const [ReflectionMood.calm] : ReflectionMood.values;
+    final moods = chosen != null
+        ? [chosen!]
+        : compact
+        ? const [ReflectionMood.calm]
+        : ReflectionMood.values;
     const width = 60.0, height = 56.0, step = 40.0;
     final border = Theme.of(context).colorScheme.surface;
     return ExcludeSemantics(
