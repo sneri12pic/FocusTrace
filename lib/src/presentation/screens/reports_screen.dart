@@ -156,7 +156,7 @@ class _PeriodSelector extends StatelessWidget {
     // the unselected segments.
     return Container(
       key: const ValueKey('report-period-selector'),
-      height: 48,
+      height: 40,
       padding: const EdgeInsets.all(3),
       decoration: ShapeDecoration(
         color: palette.segmentTrack,
@@ -192,7 +192,7 @@ class _PeriodSelector extends StatelessWidget {
                         periods[keys[i]]!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontWeight: i == index
                               ? FontWeight.w700
                               : FontWeight.w500,
@@ -303,7 +303,7 @@ class _UsageSummary extends StatelessWidget {
             ),
             key: const ValueKey('report-total'),
             maxLines: 1,
-            style: theme.textTheme.displayMedium?.copyWith(
+            style: theme.textTheme.headlineMedium?.copyWith(
               fontWeight: FontWeight.w800,
               color: colors.onSurface,
               height: 1.05,
@@ -324,7 +324,7 @@ class _UsageSummary extends StatelessWidget {
           ),
           label: l10n.reportsDailyAverage,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         _Metric(
           icon: Icons.calendar_today_outlined,
           value: '${report.activeDays}',
@@ -388,7 +388,7 @@ class _Metric extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Icon(icon, size: 22, color: colors.onSurfaceVariant),
+          child: Icon(icon, size: 20, color: colors.onSurfaceVariant),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -397,14 +397,14 @@ class _Metric extends StatelessWidget {
             children: [
               Text(
                 value,
-                style: theme.textTheme.titleLarge?.copyWith(
+                style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: colors.onSurface,
                 ),
               ),
               Text(
                 label,
-                style: theme.textTheme.bodyMedium?.copyWith(
+                style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
               ),
@@ -505,7 +505,7 @@ class _PeakRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -524,7 +524,7 @@ class _PeakRow extends StatelessWidget {
                 Flexible(
                   child: Text(
                     context.l10n.reportsPeakUsage,
-                    style: theme.textTheme.titleSmall?.copyWith(
+                    style: theme.textTheme.bodyMedium?.copyWith(
                       color: colors.onSurface,
                     ),
                   ),
@@ -538,8 +538,8 @@ class _PeakRow extends StatelessWidget {
                   child: Text(
                     '${_clockHour(peakHour)} – ${_clockHour(peakHour + 1)}',
                     key: const ValueKey('report-peak-interval'),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
                       color: colors.onSurface,
                     ),
                   ),
@@ -856,7 +856,7 @@ class _Comparison extends StatelessWidget {
               alignment: PlaceholderAlignment.middle,
               child: Icon(
                 up ? Icons.arrow_upward : Icons.arrow_downward,
-                size: 16,
+                size: 14,
                 color: color,
               ),
             ),
@@ -866,7 +866,10 @@ class _Comparison extends StatelessWidget {
           ),
         ],
       ),
-      style: TextStyle(color: color, fontWeight: FontWeight.w600),
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: color,
+        fontWeight: FontWeight.w600,
+      ),
     );
   }
 }
@@ -1095,7 +1098,9 @@ class _Rankings extends ConsumerWidget {
               Expanded(
                 child: Text(
                   heading,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               TextButton(onPressed: open, child: Text(context.l10n.reportAll)),
@@ -1114,15 +1119,17 @@ class _Rankings extends ConsumerWidget {
                     final seconds =
                         app?.totalDurationSeconds ?? sorted[i].value;
                     return ListTile(
+                      dense: true,
+                      visualDensity: VisualDensity.compact,
                       onTap: () => app == null
                           ? open(category: cat)
                           : _openApp(context, ref, report, app),
                       leading: app == null
-                          ? CategoryIcon(cat, size: 28)
+                          ? CategoryIcon(cat, size: 24)
                           : AppIconAvatar(
                               appName: app.appName,
                               iconBytes: app.iconBytes ?? icons[app.appKey],
-                              size: 32,
+                              size: 28,
                             ),
                       title: Text(
                         app?.appName ?? context.l10n.usageCategoryLabel(cat),
