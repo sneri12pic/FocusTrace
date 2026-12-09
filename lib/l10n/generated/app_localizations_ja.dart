@@ -657,13 +657,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportsTitle => 'レポート';
 
   @override
-  String get reportsWeekly => '週間';
+  String get reportsWeekly => '週';
 
   @override
-  String get reportsMonthly => '月間';
+  String get reportsMonthly => '月';
 
   @override
-  String get reportsYearly => '年間';
+  String get reportsYearly => '年';
 
   @override
   String get reportsTotalUsage => '合計使用時間';
@@ -678,7 +678,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportsTimeOfDayTitle => '時間帯別の使用状況';
 
   @override
-  String get reportsHabitTitle => '習慣形成';
+  String get reportsHabitTitle => '習慣の傾向';
 
   @override
   String get reportsPeakTime => '最も活発な時間';
@@ -2301,5 +2301,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String quickBlockAlreadyBlocked(String app, String time) {
     return '$appは$timeまでブロック中です';
+  }
+
+  @override
+  String get reportBreakdown => '利用の内訳';
+
+  @override
+  String get reportAll => 'すべて表示';
+
+  @override
+  String get reportLookBack => '振り返りのひととき';
+
+  @override
+  String get reportTotalHourly => '期間内の時間帯別合計';
+
+  @override
+  String get reportComparison => '前期間比・完了した日のみ';
+
+  @override
+  String reportPeakLabel(String range) {
+    return 'ピーク: $range';
   }
 }

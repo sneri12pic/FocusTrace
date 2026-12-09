@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Informes",
-  "reportsWeekly": "Semanal",
-  "reportsMonthly": "Mensual",
-  "reportsYearly": "Anual",
+  "reportsWeekly": "Semana",
+  "reportsMonthly": "Mes",
+  "reportsYearly": "Año",
   "reportsTotalUsage": "Uso total",
   "reportsDailyAverage": "Promedio diario",
   "reportsActiveDays": "Días activos",
   "reportsTimeOfDayTitle": "Uso por hora del día",
-  "reportsHabitTitle": "Formación de hábitos",
+  "reportsHabitTitle": "Patrones de hábitos",
   "reportsPeakTime": "Hora más activa",
   "reportsFirstUse": "Promedio del primer uso",
   "reportsFirstApp": "Primera app más frecuente",
@@ -1286,7 +1286,13 @@
   "checkInBannerTitle": "¿Cómo te sentiste hoy?",
   "checkInBannerSubtitle": "Tómate un momento para reflexionar",
   "checkInBannerSaved": "Registrado: {mood}",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "checkInTitle": "Registro diario",
   "checkInSubtitle": "Un pequeño momento para reflexionar sobre tu día digital.",
   "checkInScreenTime": "Tiempo de pantalla hoy",
@@ -1299,7 +1305,13 @@
   "remindersTitle": "Recordatorios",
   "remindersOff": "Desactivados",
   "remindersOnCount": "{count, plural, =1{1 activado} other{{count} activados}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "Notificaciones suaves, solo las que actives. Nunca más de 3 al día.",
   "remindersDailySection": "Diarios",
   "remindersMomentSection": "En el momento",
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "Uso por categoría",
+  "reportAll": "Ver todo",
+  "reportLookBack": "Un momento para recordar",
+  "reportTotalHourly": "Totales por hora del período",
+  "reportComparison": "frente al período anterior · días completos",
+  "reportPeakLabel": "Pico: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }

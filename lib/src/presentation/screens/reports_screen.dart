@@ -7,14 +7,22 @@ import 'package:intl/intl.dart';
 
 import '../../data/repositories/daily_check_in_repository.dart';
 import '../../data/repositories/weekly_reflection_repository.dart';
-import '../../domain/models/restriction_event.dart';
+import '../../domain/models/app_usage_summary.dart';
+import '../../domain/models/usage_item.dart';
+import '../../domain/models/daily_app_usage.dart';
+import '../widgets/app_category_widgets.dart';
+import '../widgets/trend_color.dart';
+import '../view_models/app_usage_details_view_model.dart';
+import 'usage_details_screen.dart';
 import '../../domain/models/usage_report.dart';
 import '../localization/app_localizations_x.dart';
 import '../providers.dart';
+import '../app_theme.dart';
 import '../widgets/app_icon_avatar.dart';
 import '../widgets/usage_card_theme.dart';
 import 'restrictions_screen.dart' show restrictedAppIconsProvider;
 import 'weekly_reflection_screen.dart';
+import 'take_a_break_screen.dart' show BreakScene;
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
@@ -24,86 +32,132 @@ class ReportsScreen extends ConsumerWidget {
     final state = ref.watch(reportsViewModelProvider);
     final viewModel = ref.read(reportsViewModelProvider.notifier);
     final report = state.report;
+    final hourlyKey = GlobalKey();
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.reportsTitle)),
       body: UsageCardTheme(
         child: SafeArea(
           child: RefreshIndicator(
             onRefresh: viewModel.load,
-            child: ListView(
+            child: SingleChildScrollView(
               key: const ValueKey('reports-scroll-view'),
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-              children: [
-                _PeriodSelector(
-                  selected: state.period,
-                  onSelected: viewModel.selectPeriod,
-                ),
-                const SizedBox(height: 8),
-                _PeriodNavigator(
-                  report: report,
-                  canGoForward: state.offset < 0,
-                  onPrevious: viewModel.showPrevious,
-                  onNext: viewModel.showNext,
-                ),
-                const SizedBox(height: 8),
-                if (state.isLoading && report == null)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 64),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
-                else if (state.errorMessage != null)
-                  _MessageCard(
-                    icon: Icons.error_outline,
-                    text: context.l10n.commonUnexpectedError,
-                    onRetry: viewModel.load,
-                  )
-                else if (report != null) ...[
-                  if (report.period == UsageReportPeriod.weekly) ...[
-                    Card(
-                      child: ListTile(
-                        key: const ValueKey('reports-weekly-reflection'),
-                        leading: const Icon(Icons.eco_outlined),
-                        title: Text(context.l10n.reflectionTitle),
-                        subtitle: Text(context.l10n.reflectionSubtitle),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => Navigator.of(context).push<void>(
-                          MaterialPageRoute(
-                            builder: (_) => WeeklyReflectionScreen(
-                              report: report,
-                              repository: WeeklyReflectionRepository(
-                                ref.read(localDataSourceProvider),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _PeriodSelector(
+                    selected: state.period,
+                    onSelected: viewModel.selectPeriod,
+                  ),
+                  const SizedBox(height: 8),
+                  _PeriodNavigator(
+                    report: report,
+                    canGoForward: state.offset < 0,
+                    onPrevious: viewModel.showPrevious,
+                    onNext: viewModel.showNext,
+                  ),
+                  const SizedBox(height: 8),
+                  if (state.isLoading && report == null)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 64),
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (state.errorMessage != null)
+                    _MessageCard(
+                      icon: Icons.error_outline,
+                      text: context.l10n.commonUnexpectedError,
+                      onRetry: viewModel.load,
+                    )
+                  else if (report != null) ...[
+                    if (report.period == UsageReportPeriod.weekly) ...[
+                      Card(
+                        child: ListTile(
+                          key: const ValueKey('reports-weekly-reflection'),
+
+                          title: Text(context.l10n.reflectionTitle),
+                          subtitle: Text(context.l10n.reportLookBack),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _ReflectionHippo(
+                                scene: BreakScene.of(
+                                  ref.watch(appThemeProvider),
+                                ),
                               ),
-                              checkIns: DailyCheckInRepository(
-                                ref.read(localDataSourceProvider),
+                              const Icon(Icons.chevron_right),
+                            ],
+                          ),
+                          onTap: () => Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) => WeeklyReflectionScreen(
+                                report: report,
+                                repository: WeeklyReflectionRepository(
+                                  ref.read(localDataSourceProvider),
+                                ),
+                                checkIns: DailyCheckInRepository(
+                                  ref.read(localDataSourceProvider),
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  if (report.isEmpty)
-                    _MessageCard(
-                      icon: Icons.insights_outlined,
-                      text: context.l10n.reportsEmpty,
-                    )
-                  else ...[
-                    _UsageSummary(report: report),
-                    const SizedBox(height: 20),
-                    _TimeOfDaySection(report: report),
-                    const SizedBox(height: 20),
-                    if (report.topApps.isNotEmpty) ...[
-                      _TopAppsCard(report: report),
                       const SizedBox(height: 12),
                     ],
-                    _HabitCard(report: report),
-                    const SizedBox(height: 12),
-                    _RestrictionActivityCard(report: report),
+                    if (report.isEmpty)
+                      _MessageCard(
+                        icon: Icons.insights_outlined,
+                        text: context.l10n.reportsEmpty,
+                      )
+                    else ...[
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _UsageSummary(report: report),
+                              _PeriodChart(report: report),
+                              if (report.peakUsageHour case final hour?)
+                                InkWell(
+                                  onTap: () => Scrollable.ensureVisible(
+                                    hourlyKey.currentContext!,
+                                    duration: const Duration(milliseconds: 250),
+                                  ),
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 48,
+                                    ),
+                                    child: _PeakRow(peakHour: hour),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (report.topApps.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        _Rankings(report: report, categories: true),
+                        const SizedBox(height: 12),
+                        _Rankings(report: report),
+                      ],
+                      const SizedBox(height: 12),
+                      Card(
+                        key: hourlyKey,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: _TimeOfDaySection(report: report),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      _HabitCard(report: report),
+                      const SizedBox(height: 12),
+                      _RestrictionActivityCard(report: report),
+                    ],
                   ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -124,6 +178,18 @@ class _PeriodSelector extends StatelessWidget {
       width: double.infinity,
       child: SegmentedButton<UsageReportPeriod>(
         key: const ValueKey('report-period-selector'),
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppPalette.of(context).segmentThumb
+                : AppPalette.of(context).segmentTrack,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppPalette.of(context).onSegmentThumb
+                : Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
         segments: [
           ButtonSegment(
             value: UsageReportPeriod.weekly,
@@ -219,6 +285,13 @@ class _UsageSummary extends StatelessWidget {
     final total = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          l10n.reportsScreenTime,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: colors.onSurface,
+          ),
+        ),
         // One line, shrunk to fit when hours and minutes are both long.
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -236,12 +309,7 @@ class _UsageSummary extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          l10n.reportsScreenTime,
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: colors.onSurfaceVariant,
-          ),
-        ),
+        _Comparison(report: report),
       ],
     );
     final metrics = Column(
@@ -397,13 +465,22 @@ class _TimeOfDaySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _PeakRow(peakHour: peakHour),
-        const SizedBox(height: 16),
         title,
+        Text(
+          context.l10n.reportPeakLabel(
+            '${_clockHour(peakHour)}–${_clockHour(peakHour + 1)}',
+          ),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: colors.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 12),
-        _HourlyChart(
+        _ReportChart(
           values: report.hourlyDurationSeconds.sublist(_chartFirstHour),
           peakIndex: peakHour - _chartFirstHour,
+          peakBubble:
+              '${_clockHour(peakHour)}–${_clockHour(peakHour + 1)} · '
+              '${context.l10n.compactDuration(Duration(seconds: report.hourlyDurationSeconds[peakHour]))}',
         ),
       ],
     );
@@ -437,7 +514,11 @@ class _PeakRow extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.bar_chart_rounded, size: 20, color: colors.primary),
+                Icon(
+                  Icons.schedule_outlined,
+                  size: 20,
+                  color: colors.onSurface,
+                ),
                 const SizedBox(width: 10),
                 Flexible(
                   child: Text(
@@ -449,13 +530,22 @@ class _PeakRow extends StatelessWidget {
                 ),
               ],
             ),
-            Text(
-              '${_clockHour(peakHour)} – ${_clockHour(peakHour + 1)}',
-              key: const ValueKey('report-peak-interval'),
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: colors.onSurface,
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    '${_clockHour(peakHour)} – ${_clockHour(peakHour + 1)}',
+                    key: const ValueKey('report-peak-interval'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Icon(Icons.chevron_right, size: 20, color: colors.onSurface),
+              ],
             ),
           ],
         ),
@@ -464,11 +554,27 @@ class _PeakRow extends StatelessWidget {
   }
 }
 
-class _HourlyChart extends StatelessWidget {
-  const _HourlyChart({required this.values, required this.peakIndex});
+class _ReportChart extends StatelessWidget {
+  const _ReportChart({
+    required this.values,
+    required this.peakIndex,
+    this.labels,
+    this.axisLabels,
+    this.missing = const {},
+    this.peakBubble,
+    this.peakKey = const ValueKey('report-peak-bar'),
+  });
+
+  final Key peakKey;
 
   final List<int> values;
   final int peakIndex;
+
+  /// A callout above the peak bar, as in "09:00–10:00 · 48m".
+  final String? peakBubble;
+  final List<String>? labels;
+  final List<String>? axisLabels;
+  final Set<int> missing;
 
   @override
   Widget build(BuildContext context) {
@@ -477,11 +583,20 @@ class _HourlyChart extends StatelessWidget {
     final l10n = context.l10n;
     final step = _gridStepSeconds(values.fold<int>(0, math.max));
     final top = step * 4;
+    final stride = axisLabels == null
+        ? 4
+        : math.max(1, (values.length / 7).ceil());
     final axisStyle = theme.textTheme.labelSmall?.copyWith(
       color: colors.onSurfaceVariant,
     );
+    final bubble = peakBubble;
     return Column(
       children: [
+        if (bubble != null && peakIndex >= 0)
+          _PeakBubble(
+            text: bubble,
+            fraction: (peakIndex + 0.5) / values.length,
+          ),
         SizedBox(
           height: _chartHeight,
           child: Row(
@@ -526,10 +641,10 @@ class _HourlyChart extends StatelessWidget {
                       for (final (index, seconds) in values.indexed)
                         Expanded(
                           child: Tooltip(
-                            triggerMode: TooltipTriggerMode.longPress,
+                            triggerMode: TooltipTriggerMode.tap,
                             message:
-                                '${_clockHour(index + _chartFirstHour)} · '
-                                '${l10n.compactDuration(Duration(seconds: seconds))}',
+                                '${labels?[index] ?? _clockHour(index + _chartFirstHour)} · '
+                                '${missing.contains(index) ? l10n.usageTrendNoData : Duration(seconds: seconds).toString().split('.').first}',
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 1.5,
@@ -538,13 +653,13 @@ class _HourlyChart extends StatelessWidget {
                                 alignment: Alignment.bottomCenter,
                                 heightFactor: seconds / top,
                                 child: DecoratedBox(
-                                  key: index == peakIndex
-                                      ? const ValueKey('report-peak-bar')
-                                      : null,
+                                  key: index == peakIndex ? peakKey : null,
                                   decoration: BoxDecoration(
                                     color: index == peakIndex
                                         ? colors.primary
-                                        : colors.primary.withValues(alpha: 0.5),
+                                        : colors.primary.withValues(
+                                            alpha: 0.35,
+                                          ),
                                     borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(3),
                                     ),
@@ -565,13 +680,15 @@ class _HourlyChart extends StatelessWidget {
         Row(
           children: [
             const SizedBox(width: _axisWidth),
-            for (var hour = _chartFirstHour; hour < 24; hour += 4)
+            for (var index = 0; index < values.length; index += stride)
               Expanded(
-                flex: 4,
+                flex: math.min(stride, values.length - index),
                 child: Text(
-                  hour.toString().padLeft(2, '0'),
+                  axisLabels?[index] ??
+                      _clockHour(index + _chartFirstHour).substring(0, 2),
                   style: axisStyle,
                   maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
           ],
@@ -612,13 +729,16 @@ class _GridPainter extends CustomPainter {
   bool shouldRepaint(_GridPainter oldDelegate) => oldDelegate.color != color;
 }
 
-class _HabitCard extends StatelessWidget {
+class _HabitCard extends ConsumerWidget {
   const _HabitCard({required this.report});
 
   final UsageReport report;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final first = report.topApps
+        .where((a) => a.appKey == report.firstAppKey)
+        .firstOrNull;
     final peakHour = report.peakUsageHour;
     final firstUseMinute = report.averageFirstUseMinute;
     return Card(
@@ -628,7 +748,30 @@ class _HabitCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _CardTitle(context.l10n.reportsHabitTitle),
+            Row(
+              children: [
+                Expanded(child: _CardTitle(context.l10n.reportsHabitTitle)),
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text(context.l10n.reportsHabitTitle),
+                      content: Text(context.l10n.reportsWakeHeuristic),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(
+                            MaterialLocalizations.of(context).closeButtonLabel,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
             ListTile(
               leading: const Icon(Icons.schedule_outlined),
               title: Text(context.l10n.reportsPeakTime),
@@ -648,6 +791,9 @@ class _HabitCard extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.apps_outlined),
               title: Text(context.l10n.reportsFirstApp),
+              onTap: first == null
+                  ? null
+                  : () => _openApp(context, ref, report, first),
               trailing: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 150),
                 child: Text(
@@ -682,81 +828,334 @@ class _HabitCard extends StatelessWidget {
   }
 }
 
-class _TopAppsCard extends ConsumerWidget {
-  const _TopAppsCard({required this.report});
-
+class _Comparison extends StatelessWidget {
+  const _Comparison({required this.report});
   final UsageReport report;
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final apps = report.topApps;
-    // Stored daily rows carry no icons; look them up like Restrictions does.
-    // Until they arrive, or if they never do, the letter avatar stays.
-    final icons =
-        ref
-            .watch(
-              restrictedAppIconsProvider(
-                apps.map((app) => app.appKey).join(','),
-              ),
-            )
-            .valueOrNull ??
-        const <String, Uint8List>{};
-    return Card(
-      key: const ValueKey('report-top-apps'),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.reportsTopApps,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
+  Widget build(BuildContext context) {
+    final trend = report.trend;
+    if (trend.state != UsageTrendState.change &&
+        trend.state != UsageTrendState.unchanged) {
+      return const SizedBox.shrink();
+    }
+    final percent = NumberFormat.percentPattern(
+      Localizations.localeOf(context).toString(),
+    ).format((trend.percent ?? 0) / 100);
+    final up = (trend.percent ?? 0) > 0;
+    final color = trendColor(
+      Theme.of(context),
+      isFlat: trend.state == UsageTrendState.unchanged,
+      isIncrease: up,
+    );
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (trend.state == UsageTrendState.change)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Icon(
+                up ? Icons.arrow_upward : Icons.arrow_downward,
+                size: 16,
+                color: color,
               ),
             ),
-            const SizedBox(height: 4),
-            for (var index = 0; index < apps.length; index++) ...[
-              if (index > 0)
-                Divider(
-                  height: 1,
-                  indent: 52,
-                  color: colors.outlineVariant.withValues(alpha: 0.7),
+          TextSpan(
+            text:
+                ' ${percent.replaceFirst('-', '')} · ${context.l10n.reportComparison}',
+          ),
+        ],
+      ),
+      style: TextStyle(color: color, fontWeight: FontWeight.w600),
+    );
+  }
+}
+
+class _PeriodChart extends StatelessWidget {
+  const _PeriodChart({required this.report, this.appKeys});
+  final UsageReport report;
+  final Set<String>? appKeys;
+  @override
+  Widget build(BuildContext context) {
+    final byMonth = report.period == UsageReportPeriod.yearly;
+    final from = report.fromInclusive;
+    final dates = <DateTime>[];
+    for (
+      var d = from;
+      d.isBefore(report.toExclusive);
+      d = byMonth
+          ? DateTime(d.year, d.month + 1)
+          : DateTime(d.year, d.month, d.day + 1)
+    ) {
+      dates.add(d);
+    }
+    final totals = <DateTime, int>{};
+    for (final row in report.dailyUsage) {
+      final key = DateTime(
+        row.day.year,
+        row.day.month,
+        byMonth ? 1 : row.day.day,
+      );
+      totals.putIfAbsent(key, () => 0);
+      if (appKeys != null && !appKeys!.contains(row.summary.appKey)) continue;
+      totals.update(
+        key,
+        (v) => v + row.summary.totalDurationSeconds,
+        ifAbsent: () => row.summary.totalDurationSeconds,
+      );
+    }
+    final locale = Localizations.localeOf(context).toString();
+    final format = byMonth ? DateFormat.yMMM(locale) : DateFormat.MMMd(locale);
+    final axis = byMonth
+        ? DateFormat.MMM(locale)
+        : report.period == UsageReportPeriod.weekly
+        ? DateFormat.EEEEE(locale)
+        : DateFormat.d(locale);
+    final values = [for (final d in dates) totals[d] ?? 0];
+    final busiest = values.fold<int>(0, math.max);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: _ReportChart(
+        values: values,
+        // The busiest day stands out; none while every day is empty.
+        peakIndex: busiest == 0 ? -1 : values.indexOf(busiest),
+        peakKey: const ValueKey('report-busiest-bar'),
+        missing: {
+          for (var i = 0; i < dates.length; i++)
+            if (!totals.containsKey(dates[i])) i,
+        },
+        labels: [for (final d in dates) format.format(d)],
+        axisLabels: [
+          for (var i = 0; i < dates.length; i++) axis.format(dates[i]),
+        ],
+      ),
+    );
+  }
+}
+
+void _openApp(
+  BuildContext context,
+  WidgetRef ref,
+  UsageReport report,
+  AppUsageSummary app,
+) {
+  final platform = ref.read(usagePlatformProvider);
+  final rows =
+      report.dailyUsage.where((r) => r.summary.appKey == app.appKey).toList()
+        ..sort((a, b) => b.day.compareTo(a.day));
+  Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (context) => UsageDetailsScreen(
+        request: AppUsageDetailsRequest(
+          summary: app,
+          selectedDate: report.toExclusive.subtract(const Duration(seconds: 1)),
+          platform: platform,
+        ),
+        reportContent: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(_rangeLabel(context, report)),
+            Text(
+              context.l10n.compactDuration(app.totalDuration),
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            AppCategoryTag(app),
+            _PeriodChart(report: report, appKeys: {app.appKey}),
+            for (final row in rows)
+              ListTile(
+                title: Text(
+                  DateFormat.yMMMd(
+                    Localizations.localeOf(context).toString(),
+                  ).format(row.day),
                 ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Row(
-                  children: [
-                    AppIconAvatar(
-                      appName: apps[index].appName,
-                      iconBytes:
-                          apps[index].iconBytes ?? icons[apps[index].appKey],
-                      size: 36,
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        apps[index].appName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyLarge,
+                subtitle: Text(
+                  context.l10n.compactDuration(row.summary.totalDuration),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => UsageDetailsScreen(
+                      request: AppUsageDetailsRequest(
+                        summary: row.summary,
+                        selectedDate: row.day,
+                        platform: platform,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Text(
-                      context.l10n.compactDuration(apps[index].totalDuration),
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ],
           ],
         ),
       ),
+    ),
+  );
+}
+
+class _Rankings extends ConsumerWidget {
+  const _Rankings({
+    required this.report,
+    this.categories = false,
+    this.all = false,
+    this.filter,
+  });
+  final UsageReport report;
+  final bool categories, all;
+  final UsageCategory? filter;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final overrides =
+        ref.watch(appCategoriesViewModelProvider).valueOrNull ??
+        const <String, UsageCategory>{};
+    final apps = report.topApps
+        .where(
+          (a) => filter == null || resolveUsageCategory(a, overrides) == filter,
+        )
+        .toList();
+    final groups = <UsageCategory, int>{};
+    for (final app in apps) {
+      groups.update(
+        resolveUsageCategory(app, overrides),
+        (n) => n + app.totalDurationSeconds,
+        ifAbsent: () => app.totalDurationSeconds,
+      );
+    }
+    final sorted = groups.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final count = categories ? sorted.length : apps.length;
+    final shown = all ? count : math.min(count, 3);
+    final icons = categories
+        ? const <String, Uint8List>{}
+        : ref
+                  .watch(
+                    restrictedAppIconsProvider(
+                      apps.take(shown).map((a) => a.appKey).join(','),
+                    ),
+                  )
+                  .valueOrNull ??
+              const <String, Uint8List>{};
+    final heading = filter != null
+        ? context.l10n.usageCategoryLabel(filter!)
+        : categories
+        ? context.l10n.reportBreakdown
+        : context.l10n.reportsTopApps;
+    void open({UsageCategory? category}) {
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => Scaffold(
+            appBar: AppBar(
+              title: Text(
+                category == null
+                    ? heading
+                    : context.l10n.usageCategoryLabel(category),
+              ),
+            ),
+            body: UsageCardTheme(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(_rangeLabel(context, report)),
+                  if (category != null)
+                    _PeriodChart(
+                      report: report,
+                      appKeys: {
+                        for (final a in apps)
+                          if (resolveUsageCategory(a, overrides) == category)
+                            a.appKey,
+                      },
+                    ),
+                  _Rankings(
+                    report: report,
+                    categories: category == null && categories,
+                    filter: category,
+                    all: true,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!all)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  heading,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              TextButton(onPressed: open, child: Text(context.l10n.reportAll)),
+            ],
+          ),
+        Card(
+          child: Column(
+            children: [
+              for (var i = 0; i < shown; i++)
+                Builder(
+                  builder: (context) {
+                    final app = categories ? null : apps[i];
+                    final cat = app == null
+                        ? sorted[i].key
+                        : resolveUsageCategory(app, overrides);
+                    final seconds =
+                        app?.totalDurationSeconds ?? sorted[i].value;
+                    return ListTile(
+                      onTap: () => app == null
+                          ? open(category: cat)
+                          : _openApp(context, ref, report, app),
+                      leading: app == null
+                          ? CategoryIcon(cat, size: 28)
+                          : AppIconAvatar(
+                              appName: app.appName,
+                              iconBytes: app.iconBytes ?? icons[app.appKey],
+                              size: 32,
+                            ),
+                      title: Text(
+                        app?.appName ?? context.l10n.usageCategoryLabel(cat),
+                      ),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LinearProgressIndicator(
+                            value: report.totalDurationSeconds == 0
+                                ? 0
+                                : seconds / report.totalDurationSeconds,
+                            color: cat.colorIn(context),
+                          ),
+                          if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+                            Text(
+                              context.l10n.compactDuration(
+                                Duration(seconds: seconds),
+                              ),
+                            ),
+                        ],
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
+                            Text(
+                              context.l10n.compactDuration(
+                                Duration(seconds: seconds),
+                              ),
+                            ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -786,6 +1185,12 @@ class _RestrictionActivityCard extends StatelessWidget {
                       count: report.blockedCount,
                     ),
                   ),
+                  SizedBox(
+                    height: 48,
+                    child: VerticalDivider(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                  ),
                   Expanded(
                     child: _EventCount(
                       label: context.l10n.reportsManualUnblocks,
@@ -795,27 +1200,6 @@ class _RestrictionActivityCard extends StatelessWidget {
                 ],
               ),
             ),
-            for (final event in report.restrictionEvents.take(5))
-              ListTile(
-                dense: true,
-                leading: Icon(
-                  event.type == RestrictionEventType.blocked
-                      ? Icons.lock_outline
-                      : Icons.lock_open_outlined,
-                ),
-                title: Text(event.appName),
-                subtitle: Text(
-                  event.type == RestrictionEventType.blocked
-                      ? context.l10n.reportsBlocked
-                      : context.l10n.reportsUnblocked,
-                ),
-                trailing: Text(
-                  DateFormat.MMMd(
-                    Localizations.localeOf(context).toString(),
-                  ).add_Hm().format(event.occurredAt),
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
           ],
         ),
       ),
@@ -832,6 +1216,7 @@ class _EventCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '$count',
@@ -900,4 +1285,133 @@ String _clockMinute(int minuteOfDay) {
   final hour = minuteOfDay ~/ 60;
   final minute = minuteOfDay % 60;
   return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+}
+
+/// The sleeping hippo between two leaf sprigs, in the theme's own colours.
+class _ReflectionHippo extends StatelessWidget {
+  const _ReflectionHippo({required this.scene});
+
+  final BreakScene scene;
+
+  @override
+  Widget build(BuildContext context) {
+    final compact = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final sprig = scene.sprig('bottom-right');
+    Widget leaf(bool flip) => Transform.flip(
+      flipX: flip,
+      child: Image.asset(sprig, height: 38, excludeFromSemantics: true),
+    );
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: 62,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            if (!compact) leaf(true),
+            Image.asset(scene.hippo, height: 62, excludeFromSemantics: true),
+            if (!compact) leaf(false),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The pill above the hourly chart's peak bar, with a small pointer.
+class _PeakBubble extends StatelessWidget {
+  const _PeakBubble({required this.text, required this.fraction});
+
+  final String text;
+
+  /// Where the peak bar's centre sits across the bars, 0 to 1.
+  final double fraction;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(left: _axisWidth, bottom: 4),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final x = constraints.maxWidth * fraction;
+          return SizedBox(
+            height: 34,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  child: Align(
+                    // Centred over the bar, but kept inside the card.
+                    alignment: Alignment(
+                      (fraction * 2 - 1).clamp(-1.0, 1.0),
+                      0,
+                    ),
+                    child: DecoratedBox(
+                      key: const ValueKey('report-peak-bubble'),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: colors.primary),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
+                        child: Text(
+                          text,
+                          maxLines: 1,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onSurface,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: x - 5,
+                  bottom: 0,
+                  child: CustomPaint(
+                    size: const Size(10, 6),
+                    painter: _PointerPainter(colors.primary),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PointerPainter extends CustomPainter {
+  const _PointerPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..lineTo(size.width, 0);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PointerPainter oldDelegate) => oldDelegate.color != color;
 }

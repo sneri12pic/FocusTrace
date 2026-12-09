@@ -694,13 +694,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportsTitle => 'Звіти';
 
   @override
-  String get reportsWeekly => 'Тижневий';
+  String get reportsWeekly => 'Тиждень';
 
   @override
-  String get reportsMonthly => 'Місячний';
+  String get reportsMonthly => 'Місяць';
 
   @override
-  String get reportsYearly => 'Річний';
+  String get reportsYearly => 'Рік';
 
   @override
   String get reportsTotalUsage => 'Загальне використання';
@@ -715,7 +715,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportsTimeOfDayTitle => 'Використання за часом доби';
 
   @override
-  String get reportsHabitTitle => 'Формування звичок';
+  String get reportsHabitTitle => 'Звички';
 
   @override
   String get reportsPeakTime => 'Найактивніший час';
@@ -2430,5 +2430,25 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String quickBlockAlreadyBlocked(String app, String time) {
     return '$app уже заблоковано до $time';
+  }
+
+  @override
+  String get reportBreakdown => 'Використання за категоріями';
+
+  @override
+  String get reportAll => 'Переглянути всі';
+
+  @override
+  String get reportLookBack => 'Час озирнутися назад';
+
+  @override
+  String get reportTotalHourly => 'Підсумки за годинами за цей період';
+
+  @override
+  String get reportComparison => 'до попереднього періоду · повні дні';
+
+  @override
+  String reportPeakLabel(String range) {
+    return 'Пік: $range';
   }
 }

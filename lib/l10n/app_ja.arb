@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "レポート",
-  "reportsWeekly": "週間",
-  "reportsMonthly": "月間",
-  "reportsYearly": "年間",
+  "reportsWeekly": "週",
+  "reportsMonthly": "月",
+  "reportsYearly": "年",
   "reportsTotalUsage": "合計使用時間",
   "reportsDailyAverage": "1日平均",
   "reportsActiveDays": "利用日数",
   "reportsTimeOfDayTitle": "時間帯別の使用状況",
-  "reportsHabitTitle": "習慣形成",
+  "reportsHabitTitle": "習慣の傾向",
   "reportsPeakTime": "最も活発な時間",
   "reportsFirstUse": "平均初回使用時刻",
   "reportsFirstApp": "最も多い最初のアプリ",
@@ -1286,7 +1286,13 @@
   "checkInBannerTitle": "今日はどんな一日でしたか？",
   "checkInBannerSubtitle": "少し振り返ってみましょう",
   "checkInBannerSaved": "記録済み: {mood}",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "checkInTitle": "デイリーチェックイン",
   "checkInSubtitle": "デジタルな一日を振り返る、ちょっとしたひととき。",
   "checkInScreenTime": "今日のスクリーンタイム",
@@ -1299,7 +1305,13 @@
   "remindersTitle": "リマインダー",
   "remindersOff": "オフ",
   "remindersOnCount": "{count, plural, other{{count}件オン}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "オンにしたものだけ、やさしくお知らせします。1日3件まで。",
   "remindersDailySection": "毎日",
   "remindersMomentSection": "その場で",
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "利用の内訳",
+  "reportAll": "すべて表示",
+  "reportLookBack": "振り返りのひととき",
+  "reportTotalHourly": "期間内の時間帯別合計",
+  "reportComparison": "前期間比・完了した日のみ",
+  "reportPeakLabel": "ピーク: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }

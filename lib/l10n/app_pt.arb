@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Relatórios",
-  "reportsWeekly": "Semanal",
-  "reportsMonthly": "Mensal",
-  "reportsYearly": "Anual",
+  "reportsWeekly": "Semana",
+  "reportsMonthly": "Mês",
+  "reportsYearly": "Ano",
   "reportsTotalUsage": "Uso total",
   "reportsDailyAverage": "Média diária",
   "reportsActiveDays": "Dias ativos",
   "reportsTimeOfDayTitle": "Uso por hora do dia",
-  "reportsHabitTitle": "Formação de hábitos",
+  "reportsHabitTitle": "Padrões de hábitos",
   "reportsPeakTime": "Horário mais ativo",
   "reportsFirstUse": "Média do primeiro uso",
   "reportsFirstApp": "Primeiro app mais frequente",
@@ -1286,7 +1286,13 @@
   "checkInBannerTitle": "Como foi o seu dia?",
   "checkInBannerSubtitle": "Reserve um momento para refletir",
   "checkInBannerSaved": "Registrado: {mood}",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "checkInTitle": "Check-in diário",
   "checkInSubtitle": "Um pequeno momento para refletir sobre seu dia digital.",
   "checkInScreenTime": "Tempo de tela hoje",
@@ -1299,7 +1305,13 @@
   "remindersTitle": "Lembretes",
   "remindersOff": "Desativados",
   "remindersOnCount": "{count, plural, =1{1 ativado} other{{count} ativados}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "Notificações gentis, só as que você ativar. Nunca mais de 3 por dia.",
   "remindersDailySection": "Diários",
   "remindersMomentSection": "Na hora",
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "Uso por categoria",
+  "reportAll": "Ver tudo",
+  "reportLookBack": "Um momento para refletir",
+  "reportTotalHourly": "Totais por hora no período",
+  "reportComparison": "vs. período anterior · dias completos",
+  "reportPeakLabel": "Pico: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }

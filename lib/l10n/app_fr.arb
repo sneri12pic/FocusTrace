@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Rapports",
-  "reportsWeekly": "Hebdomadaire",
-  "reportsMonthly": "Mensuel",
-  "reportsYearly": "Annuel",
+  "reportsWeekly": "Semaine",
+  "reportsMonthly": "Mois",
+  "reportsYearly": "Année",
   "reportsTotalUsage": "Utilisation totale",
   "reportsDailyAverage": "Moyenne quotidienne",
   "reportsActiveDays": "Jours actifs",
   "reportsTimeOfDayTitle": "Utilisation selon l’heure",
-  "reportsHabitTitle": "Formation des habitudes",
+  "reportsHabitTitle": "Habitudes",
   "reportsPeakTime": "Période la plus active",
   "reportsFirstUse": "Première utilisation moyenne",
   "reportsFirstApp": "Première app la plus fréquente",
@@ -1286,7 +1286,13 @@
   "checkInBannerTitle": "Comment s'est passée ta journée ?",
   "checkInBannerSubtitle": "Prends un moment pour y repenser",
   "checkInBannerSaved": "Enregistré : {mood}",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "checkInTitle": "Bilan du jour",
   "checkInSubtitle": "Un petit moment pour repenser à ta journée numérique.",
   "checkInScreenTime": "Temps d'écran aujourd'hui",
@@ -1299,7 +1305,13 @@
   "remindersTitle": "Rappels",
   "remindersOff": "Désactivés",
   "remindersOnCount": "{count, plural, =1{1 activé} other{{count} activés}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "Des notifications douces, seulement celles que tu actives. Jamais plus de 3 par jour.",
   "remindersDailySection": "Chaque jour",
   "remindersMomentSection": "Sur le moment",
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "Utilisation par catégorie",
+  "reportAll": "Tout voir",
+  "reportLookBack": "Un moment pour faire le point",
+  "reportTotalHourly": "Totaux horaires sur la période",
+  "reportComparison": "par rapport à la période précédente · jours complets",
+  "reportPeakLabel": "Pic : {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../domain/models/app_usage_summary.dart';
+import '../../domain/models/preferred_limit.dart';
+import '../widgets/preferred_limits_editor.dart';
 import '../../domain/models/platform_capabilities.dart';
 import '../../domain/models/restriction_rule.dart';
 import '../../domain/models/usage_details_chart.dart';
@@ -20,12 +22,36 @@ import '../widgets/usage_details_charts.dart';
 import 'restriction_editor_sheet.dart';
 
 class UsageDetailsScreen extends ConsumerWidget {
-  const UsageDetailsScreen({required this.request, super.key});
+  const UsageDetailsScreen({
+    required this.request,
+    this.reportContent,
+    super.key,
+  });
 
   final AppUsageDetailsRequest request;
+  final Widget? reportContent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (reportContent case final content?) {
+      return Scaffold(
+        appBar: AppBar(title: Text(request.summary.appName)),
+        body: SafeArea(
+          child: UsageCardTheme(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                content,
+                if (PlatformCapabilities.forPlatform(
+                  request.platform,
+                ).appBlocking)
+                  _ReportPreferredTime(app: request.summary),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     final state = ref.watch(appUsageDetailsViewModelProvider(request));
     final overrides =
         ref.watch(appCategoriesViewModelProvider).asData?.value ??
@@ -154,6 +180,41 @@ class UsageDetailsScreen extends ConsumerWidget {
     return MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay.fromDateTime(time),
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+  }
+}
+
+class _ReportPreferredTime extends ConsumerWidget {
+  const _ReportPreferredTime({required this.app});
+  final AppUsageSummary app;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(restrictionsViewModelProvider);
+    final limit = state.preferredLimits
+        .where((l) => l.appKey == app.appKey)
+        .firstOrNull;
+    return ListTile(
+      title: Text(context.l10n.preferredUsageTitle),
+      subtitle: limit == null
+          ? null
+          : Text(
+              context.l10n.preferredUsagePerDay(
+                context.l10n.compactDuration(Duration(minutes: limit.minutes)),
+              ),
+            ),
+      trailing: const Icon(Icons.edit_outlined),
+      onTap: state.isSaving || state.isLoading
+          ? null
+          : () => editPreferredLimit(
+              context,
+              ref,
+              limit ??
+                  PreferredLimit(
+                    appKey: app.appKey,
+                    appName: app.appName,
+                    minutes: 60,
+                  ),
+            ),
     );
   }
 }

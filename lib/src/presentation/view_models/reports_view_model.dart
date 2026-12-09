@@ -71,13 +71,12 @@ class ReportsViewModel extends StateNotifier<ReportsState> {
     );
     final now = _anchor(selectedPeriod, selectedOffset, _now());
     final from = selectedPeriod.startDate(now);
-    final to = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).add(const Duration(days: 1));
+    final to = DateTime(now.year, now.month, now.day + 1);
+    final previous = selectedPeriod.startDate(
+      DateTime(from.year, from.month, from.day - 1),
+    );
     try {
-      final source = await _repository.loadSourceData(from, to);
+      final source = await _repository.loadSourceData(previous, to);
       if (generation != _generation) {
         return;
       }
@@ -88,6 +87,7 @@ class ReportsViewModel extends StateNotifier<ReportsState> {
           period: selectedPeriod,
           now: now,
           dailyUsage: source.dailyUsage,
+          periodInProgress: selectedOffset == 0,
           intervals: source.intervals,
           restrictionEvents: source.restrictionEvents,
         ),

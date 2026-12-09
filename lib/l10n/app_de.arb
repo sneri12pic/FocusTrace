@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Berichte",
-  "reportsWeekly": "Wöchentlich",
-  "reportsMonthly": "Monatlich",
-  "reportsYearly": "Jährlich",
+  "reportsWeekly": "Woche",
+  "reportsMonthly": "Monat",
+  "reportsYearly": "Jahr",
   "reportsTotalUsage": "Gesamtnutzung",
   "reportsDailyAverage": "Tagesdurchschnitt",
   "reportsActiveDays": "Aktive Tage",
   "reportsTimeOfDayTitle": "Nutzung nach Tageszeit",
-  "reportsHabitTitle": "Gewohnheitsbildung",
+  "reportsHabitTitle": "Gewohnheitsmuster",
   "reportsPeakTime": "Aktivste Zeit",
   "reportsFirstUse": "Durchschnittliche erste Nutzung",
   "reportsFirstApp": "Häufigste erste App",
@@ -1286,7 +1286,13 @@
   "checkInBannerTitle": "Wie war dein Tag?",
   "checkInBannerSubtitle": "Nimm dir einen Moment zum Nachdenken",
   "checkInBannerSaved": "Eingecheckt: {mood}",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "checkInTitle": "Täglicher Check-in",
   "checkInSubtitle": "Ein kleiner Moment, um auf deinen digitalen Tag zu blicken.",
   "checkInScreenTime": "Bildschirmzeit heute",
@@ -1299,7 +1305,13 @@
   "remindersTitle": "Erinnerungen",
   "remindersOff": "Aus",
   "remindersOnCount": "{count, plural, =1{1 an} other{{count} an}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "Sanfte Benachrichtigungen, nur die, die du einschaltest. Nie mehr als 3 am Tag.",
   "remindersDailySection": "Täglich",
   "remindersMomentSection": "Im Moment",
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "Nutzung nach Kategorie",
+  "reportAll": "Alle anzeigen",
+  "reportLookBack": "Ein Moment zum Zurückblicken",
+  "reportTotalHourly": "Stundensummen für diesen Zeitraum",
+  "reportComparison": "zum Vorzeitraum · abgeschlossene Tage",
+  "reportPeakLabel": "Spitze: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }

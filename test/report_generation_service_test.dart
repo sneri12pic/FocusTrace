@@ -55,6 +55,27 @@ void main() {
     expect(report.unblockedCount, 1);
   });
 
+  test('compares only covered completed days in a partial period', () {
+    final usage = [
+      _daily(DateTime(2026, 8, 10), 'a', 'A', 120),
+      _daily(DateTime(2026, 8, 11), 'a', 'A', 120),
+      _daily(DateTime(2026, 8, 17), 'a', 'A', 240),
+      _daily(DateTime(2026, 8, 18), 'a', 'A', 240),
+      _daily(now, 'a', 'A', 10000),
+    ];
+    UsageReport generate() => service.generate(
+      period: UsageReportPeriod.weekly,
+      now: now,
+      periodInProgress: true,
+      dailyUsage: usage,
+      intervals: [],
+      restrictionEvents: [],
+    );
+    expect(generate().trend.percent, 100);
+    usage.removeAt(1);
+    expect(generate().trend.state, UsageTrendState.unavailable);
+  });
+
   test('first-use inference excludes 00:00 to 04:00 and short gaps', () {
     final report = service.generate(
       period: UsageReportPeriod.weekly,

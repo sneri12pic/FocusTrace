@@ -695,13 +695,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsTitle => 'Rapports';
 
   @override
-  String get reportsWeekly => 'Hebdomadaire';
+  String get reportsWeekly => 'Semaine';
 
   @override
-  String get reportsMonthly => 'Mensuel';
+  String get reportsMonthly => 'Mois';
 
   @override
-  String get reportsYearly => 'Annuel';
+  String get reportsYearly => 'Année';
 
   @override
   String get reportsTotalUsage => 'Utilisation totale';
@@ -716,7 +716,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsTimeOfDayTitle => 'Utilisation selon l’heure';
 
   @override
-  String get reportsHabitTitle => 'Formation des habitudes';
+  String get reportsHabitTitle => 'Habitudes';
 
   @override
   String get reportsPeakTime => 'Période la plus active';
@@ -2426,5 +2426,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String quickBlockAlreadyBlocked(String app, String time) {
     return '$app est déjà bloqué jusqu\'à $time';
+  }
+
+  @override
+  String get reportBreakdown => 'Utilisation par catégorie';
+
+  @override
+  String get reportAll => 'Tout voir';
+
+  @override
+  String get reportLookBack => 'Un moment pour faire le point';
+
+  @override
+  String get reportTotalHourly => 'Totaux horaires sur la période';
+
+  @override
+  String get reportComparison =>
+      'par rapport à la période précédente · jours complets';
+
+  @override
+  String reportPeakLabel(String range) {
+    return 'Pic : $range';
   }
 }

@@ -1,4 +1,5 @@
 import 'app_usage_summary.dart';
+import 'daily_app_usage.dart';
 import 'restriction_event.dart';
 
 enum UsageReportPeriod {
@@ -9,8 +10,10 @@ enum UsageReportPeriod {
   DateTime startDate(DateTime now) {
     final day = DateTime(now.year, now.month, now.day);
     return switch (this) {
-      UsageReportPeriod.weekly => day.subtract(
-        Duration(days: day.weekday - DateTime.monday),
+      UsageReportPeriod.weekly => DateTime(
+        day.year,
+        day.month,
+        day.day - day.weekday + 1,
       ),
       UsageReportPeriod.monthly => DateTime(day.year, day.month),
       UsageReportPeriod.yearly => DateTime(day.year),
@@ -42,6 +45,9 @@ class UsageReport {
     required this.activeDays,
     required this.hourlyDurationSeconds,
     required this.topApps,
+    this.dailyUsage = const [],
+    this.trend = UsageTrendChange.unavailable,
+    this.firstAppKey,
     required this.firstUseSamples,
     required this.averageFirstUseMinute,
     required this.firstUseVariationMinutes,
@@ -57,6 +63,9 @@ class UsageReport {
   final int activeDays;
   final List<int> hourlyDurationSeconds;
   final List<AppUsageSummary> topApps;
+  final List<DailyAppUsage> dailyUsage;
+  final UsageTrendChange trend;
+  final String? firstAppKey;
   final List<FirstUseSample> firstUseSamples;
   final int? averageFirstUseMinute;
   final int? firstUseVariationMinutes;

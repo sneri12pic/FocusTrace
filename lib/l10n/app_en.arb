@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Reports",
-  "reportsWeekly": "Weekly",
-  "reportsMonthly": "Monthly",
-  "reportsYearly": "Yearly",
+  "reportsWeekly": "Week",
+  "reportsMonthly": "Month",
+  "reportsYearly": "Year",
   "reportsTotalUsage": "Total usage",
   "reportsDailyAverage": "Daily average",
   "reportsActiveDays": "Active days",
   "reportsTimeOfDayTitle": "Usage by time of day",
-  "reportsHabitTitle": "Habit formation",
+  "reportsHabitTitle": "Habit patterns",
   "reportsPeakTime": "Most active time",
   "reportsFirstUse": "Average first use",
   "reportsFirstApp": "Most common first app",
@@ -1298,7 +1298,13 @@
   "remindersTitle": "Reminders",
   "remindersOff": "Off",
   "remindersOnCount": "{count, plural, =1{1 on} other{{count} on}}",
-  "@remindersOnCount": {"placeholders": {"count": {"type": "int"}}},
+  "@remindersOnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "remindersIntro": "Gentle notifications, only the ones you turn on. Never more than 3 a day.",
   "remindersDailySection": "Daily",
   "remindersMomentSection": "In the moment",
@@ -1319,7 +1325,13 @@
   "reminderWindDownSubtitle": "After 20 min on your phone past bedtime. Once a night.",
   "reminderBedtime": "Bedtime",
   "reminderWakeUp": "Wake up",
-  "@checkInBannerSaved": {"placeholders": {"mood": {"type": "String"}}},
+  "@checkInBannerSaved": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
   "blockPaused": "{app} is paused",
   "@blockPaused": {
     "placeholders": {
@@ -1415,6 +1427,19 @@
         "type": "String"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBreakdown": "Usage breakdown",
+  "reportAll": "View all",
+  "reportLookBack": "A moment to look back",
+  "reportTotalHourly": "Hourly totals for this period",
+  "reportComparison": "vs. previous period · completed days",
+  "reportPeakLabel": "Peak: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
         "type": "String"
       }
     }
