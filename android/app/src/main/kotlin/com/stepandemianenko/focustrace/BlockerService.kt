@@ -60,6 +60,8 @@ class BlockerService : Service() {
     private var breakSessionSavedAtMs = 0L
     private var breakReturnedAtMs = 0L
     private var breakProgressPostedAtMs = 0L
+    private val reopenTracker = ReopenTracker()
+    private val launcherPackage by lazy { homePackage() }
 
     override fun onCreate() {
         super.onCreate()
@@ -159,10 +161,17 @@ class BlockerService : Service() {
 
         val foregroundPackage = snapshot.currentForegroundPackage
         nudgeForeground = foregroundPackage
+        val opens = reopenTracker.onForeground(
+            foregroundPackage?.takeIf {
+                it != packageName && it != launcherPackage && it !in RestrictionRules.NUDGE_IGNORED_FOREGROUND
+            },
+            now,
+        )
 
         // Our own block screen is foreground while active.
         if (foregroundPackage == null || foregroundPackage == packageName) {
             lastBlockedAppKey = null
+            Reminders.serviceTick(this, configuration, null, 0, blocked = false, nowMs = now)
             return
         }
 
@@ -175,6 +184,16 @@ class BlockerService : Service() {
         } else {
             performance.measureDecision(queryMetrics?.latestForegroundEventMs, decide)
         }
+        Reminders.serviceTick(
+            this,
+            configuration,
+            foregroundPackage,
+            opens,
+            // In-app nudges already speak for that app; no notification on top.
+            blocked = reasons.isNotEmpty() ||
+                configuration.preferredNudge(foregroundPackage, usageSeconds) != null,
+            nowMs = now,
+        )
         if (reasons.isEmpty()) {
             lastBlockedAppKey = null
             breakOverPreferred = configuration.tightestPreferredLimit(foregroundPackage, usageSeconds)
@@ -949,9 +968,10 @@ class BlockerService : Service() {
     }
 
     companion object {
-        /** Restrictions, preferred limits or Take a break need the service. */
+        /** Restrictions, preferred limits, Take a break or live reminders need the service. */
         fun shouldRun(context: Context, configuration: RestrictionConfiguration): Boolean =
-            !configuration.isEmpty || TakeABreak.settings(context).enabled
+            !configuration.isEmpty || TakeABreak.settings(context).enabled ||
+                Reminders.needsService(context)
 
         /** Starts or stops the service to match what is configured now. */
         fun sync(context: Context) {

@@ -2199,8 +2199,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkInReminderTitle => 'Evening check-in';
 
   @override
-  String get checkInReminderSubtitle =>
-      'A gentle reminder at 9 PM to reflect on your day';
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersOff => 'Off';
+
+  @override
+  String remindersOnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count on',
+      one: '1 on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersIntro =>
+      'Gentle notifications, only the ones you turn on. Never more than 3 a day.';
+
+  @override
+  String get remindersDailySection => 'Daily';
+
+  @override
+  String get remindersMomentSection => 'In the moment';
+
+  @override
+  String get remindersQuietSection => 'Quiet hours';
+
+  @override
+  String get remindersQuietNote =>
+      'No reminders between bedtime and wake up, except Wind down and your check-in time.';
+
+  @override
+  String get reminderCheckInSubtitle =>
+      'Skipped on days you\'ve already checked in';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reminderUsageUpTitle => 'More screen time than usual';
+
+  @override
+  String get reminderUsageUpSubtitle =>
+      'Compared with your last 7 days at the same time of day, and only when it\'s at least 30 min more. Once a day.';
+
+  @override
+  String get reminderUsageUpThreshold => 'Remind me from';
+
+  @override
+  String get reminderWeeklyTitle => 'Weekly reflection';
+
+  @override
+  String get reminderWeeklySubtitle =>
+      'Sunday evening, unless you\'ve already reflected';
+
+  @override
+  String get reminderScheduleTitle => 'Schedule starting soon';
+
+  @override
+  String get reminderScheduleSubtitle =>
+      '10 min before a scheduled block begins';
+
+  @override
+  String get reminderReopenTitle => 'Reopening the same app';
+
+  @override
+  String get reminderReopenSubtitle => 'When you open an app 5 times in 10 min';
+
+  @override
+  String get reminderWindDownTitle => 'Wind down';
+
+  @override
+  String get reminderWindDownSubtitle =>
+      'After 20 min on your phone past bedtime. Once a night.';
+
+  @override
+  String get reminderBedtime => 'Bedtime';
+
+  @override
+  String get reminderWakeUp => 'Wake up';
 
   @override
   String blockPaused(String app) {

@@ -55,7 +55,17 @@
     <string name="break_running_body">Touche pour revenir à ta pause.</string>
     <string name="break_complete_title">Ta pause est terminée</string>
     <string name="break_complete_body">Le minuteur de ta pause est terminé. Bon retour.</string>
-    <string name="check_in_channel_name">Bilan du jour</string>
+    <string name="reminders_channel_name">Rappels</string>
+    <string name="reminder_usage_up_title">Plus de temps d’écran que d’habitude</string>
+    <string name="reminder_usage_up_body">%1$s aujourd’hui, %2$s de plus que d’habitude à cette heure.</string>
+    <string name="reminder_wind_down_title">L’heure de décrocher</string>
+    <string name="reminder_wind_down_body">%1$s sur le téléphone depuis %2$s, surtout %3$s.</string>
+    <string name="reminder_schedule_title">Le planning commence à %1$s</string>
+    <string name="reminder_schedule_body">%1$s sera bloquée.</string>
+    <string name="reminder_reflection_title">Votre semaine attend son bilan</string>
+    <string name="reminder_reflection_body">Une minute pour revenir sur la semaine.</string>
+    <string name="reminder_reopen_title">Encore %1$s ?</string>
+    <string name="reminder_reopen_body">Ouverte %1$d fois ces 10 dernières minutes.</string>
     <string name="check_in_title">Comment s\'est passée ta journée ?</string>
     <string name="check_in_body">Prends un moment pour repenser à ta journée numérique.</string>
 </resources>

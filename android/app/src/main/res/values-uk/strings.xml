@@ -61,7 +61,17 @@
     <string name="break_running_body">Торкніться, щоб повернутися до перерви.</string>
     <string name="break_complete_title">Перерва завершилася</string>
     <string name="break_complete_body">Таймер перерви завершився. З поверненням.</string>
-    <string name="check_in_channel_name">Щоденна відмітка</string>
+    <string name="reminders_channel_name">Нагадування</string>
+    <string name="reminder_usage_up_title">Більше часу з екраном, ніж зазвичай</string>
+    <string name="reminder_usage_up_body">Сьогодні вже %1$s, на %2$s більше, ніж зазвичай до цієї пори.</string>
+    <string name="reminder_wind_down_title">Час сповільнитися</string>
+    <string name="reminder_wind_down_body">%1$s з телефоном від %2$s, найбільше %3$s.</string>
+    <string name="reminder_schedule_title">Розклад починається о %1$s</string>
+    <string name="reminder_schedule_body">%1$s буде заблоковано.</string>
+    <string name="reminder_reflection_title">Тиждень готовий до рефлексії</string>
+    <string name="reminder_reflection_body">Хвилинка, щоб озирнутися на тиждень.</string>
+    <string name="reminder_reopen_title">Знову %1$s?</string>
+    <string name="reminder_reopen_body">Відкрито %1$d разів за останні 10 хвилин.</string>
     <string name="check_in_title">Як минув сьогоднішній день?</string>
     <string name="check_in_body">Знайдіть хвилинку, щоб озирнутися на свій цифровий день.</string>
 </resources>

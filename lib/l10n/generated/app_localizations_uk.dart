@@ -2230,8 +2230,91 @@ class AppLocalizationsUk extends AppLocalizations {
   String get checkInReminderTitle => 'Вечірня відмітка';
 
   @override
-  String get checkInReminderSubtitle =>
-      'М\'яке нагадування о 21:00, щоб поміркувати про свій день';
+  String get remindersTitle => 'Нагадування';
+
+  @override
+  String get remindersOff => 'Вимкнено';
+
+  @override
+  String remindersOnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count увімкнено',
+      many: '$count увімкнено',
+      few: '$count увімкнено',
+      one: '1 увімкнено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersIntro =>
+      'Делікатні сповіщення, лише ті, що ви ввімкнете. Не більше 3 на день.';
+
+  @override
+  String get remindersDailySection => 'Щодня';
+
+  @override
+  String get remindersMomentSection => 'У моменті';
+
+  @override
+  String get remindersQuietSection => 'Тихі години';
+
+  @override
+  String get remindersQuietNote =>
+      'Жодних нагадувань між часом сну й пробудження, крім «Час сповільнитися» і вашої відмітки.';
+
+  @override
+  String get reminderCheckInSubtitle =>
+      'Пропускається в дні, коли ви вже відмітилися';
+
+  @override
+  String get reminderTime => 'Час';
+
+  @override
+  String get reminderUsageUpTitle => 'Більше часу з екраном, ніж зазвичай';
+
+  @override
+  String get reminderUsageUpSubtitle =>
+      'Порівняно з останніми 7 днями о тій самій порі, і лише якщо на 30 хв більше. Раз на день.';
+
+  @override
+  String get reminderUsageUpThreshold => 'Нагадувати від';
+
+  @override
+  String get reminderWeeklyTitle => 'Тижнева рефлексія';
+
+  @override
+  String get reminderWeeklySubtitle =>
+      'У неділю ввечері, якщо ви ще не підбили підсумки';
+
+  @override
+  String get reminderScheduleTitle => 'Розклад скоро почнеться';
+
+  @override
+  String get reminderScheduleSubtitle =>
+      'За 10 хв до початку запланованого блокування';
+
+  @override
+  String get reminderReopenTitle => 'Знову та сама програма';
+
+  @override
+  String get reminderReopenSubtitle =>
+      'Коли ви відкриваєте програму 5 разів за 10 хв';
+
+  @override
+  String get reminderWindDownTitle => 'Час сповільнитися';
+
+  @override
+  String get reminderWindDownSubtitle =>
+      'Після 20 хв із телефоном після часу сну. Раз за ніч.';
+
+  @override
+  String get reminderBedtime => 'Час сну';
+
+  @override
+  String get reminderWakeUp => 'Пробудження';
 
   @override
   String blockPaused(String app) {

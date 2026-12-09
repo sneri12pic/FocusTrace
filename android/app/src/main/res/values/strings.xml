@@ -55,7 +55,17 @@
     <string name="break_running_body">Tap to return to your break.</string>
     <string name="break_complete_title">Break time is up</string>
     <string name="break_complete_body">Your break timer has finished. Welcome back.</string>
-    <string name="check_in_channel_name">Daily check-in</string>
+    <string name="reminders_channel_name">Reminders</string>
+    <string name="reminder_usage_up_title">More screen time than usual</string>
+    <string name="reminder_usage_up_body">%1$s so far today, %2$s more than usual by this time.</string>
+    <string name="reminder_wind_down_title">Time to wind down</string>
+    <string name="reminder_wind_down_body">%1$s on your phone since %2$s, mostly %3$s.</string>
+    <string name="reminder_schedule_title">Schedule starts at %1$s</string>
+    <string name="reminder_schedule_body">%1$s will be blocked.</string>
+    <string name="reminder_reflection_title">Your week is ready to reflect on</string>
+    <string name="reminder_reflection_body">A minute to look back on how it went.</string>
+    <string name="reminder_reopen_title">%1$s again?</string>
+    <string name="reminder_reopen_body">Opened %1$d times in the last 10 minutes.</string>
     <string name="check_in_title">How did today feel?</string>
     <string name="check_in_body">Take a moment to reflect on your digital day.</string>
 </resources>

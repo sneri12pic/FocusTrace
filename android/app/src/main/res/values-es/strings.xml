@@ -55,7 +55,17 @@
     <string name="break_running_body">Toca para volver a tu descanso.</string>
     <string name="break_complete_title">Tu descanso ha terminado</string>
     <string name="break_complete_body">El temporizador de tu descanso ha terminado. Bienvenido de nuevo.</string>
-    <string name="check_in_channel_name">Registro diario</string>
+    <string name="reminders_channel_name">Recordatorios</string>
+    <string name="reminder_usage_up_title">Más tiempo de pantalla de lo habitual</string>
+    <string name="reminder_usage_up_body">Llevas %1$s hoy, %2$s más de lo habitual a esta hora.</string>
+    <string name="reminder_wind_down_title">Hora de desconectar</string>
+    <string name="reminder_wind_down_body">%1$s con el móvil desde las %2$s, sobre todo %3$s.</string>
+    <string name="reminder_schedule_title">El horario empieza a las %1$s</string>
+    <string name="reminder_schedule_body">%1$s se bloqueará.</string>
+    <string name="reminder_reflection_title">Tu semana está lista para reflexionar</string>
+    <string name="reminder_reflection_body">Un minuto para ver cómo fue.</string>
+    <string name="reminder_reopen_title">¿%1$s otra vez?</string>
+    <string name="reminder_reopen_body">Abierta %1$d veces en los últimos 10 minutos.</string>
     <string name="check_in_title">¿Cómo te sentiste hoy?</string>
     <string name="check_in_body">Tómate un momento para reflexionar sobre tu día digital.</string>
 </resources>

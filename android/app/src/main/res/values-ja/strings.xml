@@ -52,7 +52,17 @@
     <string name="break_running_body">タップして休憩画面に戻ります。</string>
     <string name="break_complete_title">休憩時間が終わりました</string>
     <string name="break_complete_body">休憩タイマーが終了しました。おかえりなさい。</string>
-    <string name="check_in_channel_name">デイリーチェックイン</string>
+    <string name="reminders_channel_name">リマインダー</string>
+    <string name="reminder_usage_up_title">いつもより画面時間が長めです</string>
+    <string name="reminder_usage_up_body">今日はここまで%1$s、この時間帯のいつもより%2$s多めです。</string>
+    <string name="reminder_wind_down_title">そろそろおやすみの準備を</string>
+    <string name="reminder_wind_down_body">%2$sから%1$s使用中、主に%3$s。</string>
+    <string name="reminder_schedule_title">スケジュールは%1$sに開始</string>
+    <string name="reminder_schedule_body">%1$sがブロックされます。</string>
+    <string name="reminder_reflection_title">今週のふりかえりの準備ができました</string>
+    <string name="reminder_reflection_body">1分だけ、今週をふりかえってみましょう。</string>
+    <string name="reminder_reopen_title">また%1$s？</string>
+    <string name="reminder_reopen_body">過去10分間に%1$d回開きました。</string>
     <string name="check_in_title">今日はどんな一日でしたか？</string>
     <string name="check_in_body">デジタルな一日を少し振り返ってみましょう。</string>
 </resources>

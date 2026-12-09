@@ -3771,11 +3771,143 @@ abstract class AppLocalizations {
   /// **'Evening check-in'**
   String get checkInReminderTitle;
 
-  /// No description provided for @checkInReminderSubtitle.
+  /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:
-  /// **'A gentle reminder at 9 PM to reflect on your day'**
-  String get checkInReminderSubtitle;
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get remindersOff;
+
+  /// No description provided for @remindersOnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 on} other{{count} on}}'**
+  String remindersOnCount(int count);
+
+  /// No description provided for @remindersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle notifications, only the ones you turn on. Never more than 3 a day.'**
+  String get remindersIntro;
+
+  /// No description provided for @remindersDailySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get remindersDailySection;
+
+  /// No description provided for @remindersMomentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'In the moment'**
+  String get remindersMomentSection;
+
+  /// No description provided for @remindersQuietSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get remindersQuietSection;
+
+  /// No description provided for @remindersQuietNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders between bedtime and wake up, except Wind down and your check-in time.'**
+  String get remindersQuietNote;
+
+  /// No description provided for @reminderCheckInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped on days you\'ve already checked in'**
+  String get reminderCheckInSubtitle;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderUsageUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More screen time than usual'**
+  String get reminderUsageUpTitle;
+
+  /// No description provided for @reminderUsageUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with your last 7 days at the same time of day, and only when it\'s at least 30 min more. Once a day.'**
+  String get reminderUsageUpSubtitle;
+
+  /// No description provided for @reminderUsageUpThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me from'**
+  String get reminderUsageUpThreshold;
+
+  /// No description provided for @reminderWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection'**
+  String get reminderWeeklyTitle;
+
+  /// No description provided for @reminderWeeklySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday evening, unless you\'ve already reflected'**
+  String get reminderWeeklySubtitle;
+
+  /// No description provided for @reminderScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule starting soon'**
+  String get reminderScheduleTitle;
+
+  /// No description provided for @reminderScheduleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'10 min before a scheduled block begins'**
+  String get reminderScheduleSubtitle;
+
+  /// No description provided for @reminderReopenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopening the same app'**
+  String get reminderReopenTitle;
+
+  /// No description provided for @reminderReopenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When you open an app 5 times in 10 min'**
+  String get reminderReopenSubtitle;
+
+  /// No description provided for @reminderWindDownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind down'**
+  String get reminderWindDownTitle;
+
+  /// No description provided for @reminderWindDownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After 20 min on your phone past bedtime. Once a night.'**
+  String get reminderWindDownSubtitle;
+
+  /// No description provided for @reminderBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get reminderBedtime;
+
+  /// No description provided for @reminderWakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up'**
+  String get reminderWakeUp;
 
   /// No description provided for @blockPaused.
   ///

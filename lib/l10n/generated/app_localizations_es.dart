@@ -2225,8 +2225,88 @@ class AppLocalizationsEs extends AppLocalizations {
   String get checkInReminderTitle => 'Registro de la noche';
 
   @override
-  String get checkInReminderSubtitle =>
-      'Un recordatorio amable a las 21:00 para reflexionar sobre tu día';
+  String get remindersTitle => 'Recordatorios';
+
+  @override
+  String get remindersOff => 'Desactivados';
+
+  @override
+  String remindersOnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activados',
+      one: '1 activado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersIntro =>
+      'Notificaciones suaves, solo las que actives. Nunca más de 3 al día.';
+
+  @override
+  String get remindersDailySection => 'Diarios';
+
+  @override
+  String get remindersMomentSection => 'En el momento';
+
+  @override
+  String get remindersQuietSection => 'Horas de silencio';
+
+  @override
+  String get remindersQuietNote =>
+      'Sin recordatorios entre la hora de dormir y la de despertar, salvo Desconectar y tu registro.';
+
+  @override
+  String get reminderCheckInSubtitle =>
+      'Se omite los días que ya te registraste';
+
+  @override
+  String get reminderTime => 'Hora';
+
+  @override
+  String get reminderUsageUpTitle => 'Más tiempo de pantalla de lo habitual';
+
+  @override
+  String get reminderUsageUpSubtitle =>
+      'Comparado con tus últimos 7 días a la misma hora, y solo si son al menos 30 min más. Una vez al día.';
+
+  @override
+  String get reminderUsageUpThreshold => 'Avisarme desde';
+
+  @override
+  String get reminderWeeklyTitle => 'Reflexión semanal';
+
+  @override
+  String get reminderWeeklySubtitle =>
+      'El domingo por la tarde, si aún no has reflexionado';
+
+  @override
+  String get reminderScheduleTitle => 'El horario empieza pronto';
+
+  @override
+  String get reminderScheduleSubtitle =>
+      '10 min antes de que empiece un bloqueo programado';
+
+  @override
+  String get reminderReopenTitle => 'Abrir la misma app una y otra vez';
+
+  @override
+  String get reminderReopenSubtitle => 'Cuando abres una app 5 veces en 10 min';
+
+  @override
+  String get reminderWindDownTitle => 'Desconectar';
+
+  @override
+  String get reminderWindDownSubtitle =>
+      'Tras 20 min con el móvil después de la hora de dormir. Una vez por noche.';
+
+  @override
+  String get reminderBedtime => 'Hora de dormir';
+
+  @override
+  String get reminderWakeUp => 'Despertar';
 
   @override
   String blockPaused(String app) {

@@ -55,7 +55,17 @@
     <string name="break_running_body">Tippe, um zu deiner Pause zurückzukehren.</string>
     <string name="break_complete_title">Deine Pause ist vorbei</string>
     <string name="break_complete_body">Dein Pausen-Timer ist abgelaufen. Willkommen zurück.</string>
-    <string name="check_in_channel_name">Täglicher Check-in</string>
+    <string name="reminders_channel_name">Erinnerungen</string>
+    <string name="reminder_usage_up_title">Mehr Bildschirmzeit als sonst</string>
+    <string name="reminder_usage_up_body">Heute bisher %1$s, %2$s mehr als sonst um diese Zeit.</string>
+    <string name="reminder_wind_down_title">Zeit zum Abschalten</string>
+    <string name="reminder_wind_down_body">%1$s am Handy seit %2$s, vor allem %3$s.</string>
+    <string name="reminder_schedule_title">Zeitplan beginnt um %1$s</string>
+    <string name="reminder_schedule_body">%1$s wird gesperrt.</string>
+    <string name="reminder_reflection_title">Deine Woche wartet auf einen Rückblick</string>
+    <string name="reminder_reflection_body">Eine Minute, um zurückzuschauen.</string>
+    <string name="reminder_reopen_title">Schon wieder %1$s?</string>
+    <string name="reminder_reopen_body">In den letzten 10 Minuten %1$d-mal geöffnet.</string>
     <string name="check_in_title">Wie war dein Tag?</string>
     <string name="check_in_body">Nimm dir einen Moment, um auf deinen digitalen Tag zu blicken.</string>
 </resources>

@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+
 import '../../domain/models/weekly_reflection.dart';
 import '../datasources/focus_trace_local_data_source.dart';
 
@@ -22,6 +26,20 @@ class WeeklyReflectionRepository {
   Future<ReflectionMood?> load(DateTime weekStart) async =>
       ReflectionMood.fromStorage(await _source.readSetting(_key(weekStart)));
 
-  Future<void> save(DateTime weekStart, ReflectionMood mood) =>
-      _source.writeSetting(_key(weekStart), mood.name);
+  // Android's Sunday reminder skips weeks that already have a reflection.
+  static const _channel = MethodChannel('focustrace/usage');
+
+  Future<void> save(DateTime weekStart, ReflectionMood mood) async {
+    final key = _key(weekStart);
+    await _source.writeSetting(key, mood.name);
+    // Not awaited: the reminder hint must never hold up saving.
+    unawaited(
+      _channel
+          .invokeMethod<void>(
+            'reflectionSaved',
+            key.substring('weekly_reflection_'.length),
+          )
+          .catchError((_) {}), // No native reminder outside Android.
+    );
+  }
 }

@@ -13,8 +13,8 @@ import '../widgets/interactions_card.dart';
 import '../widgets/preferred_limits_editor.dart';
 import '../widgets/sync_account_card.dart';
 import '../widgets/take_a_break_settings.dart';
-import 'daily_check_in_screen.dart';
 import 'health_connect_screen.dart';
+import 'reminders_settings_screen.dart';
 import 'reports_screen.dart';
 
 class _PreferredUsageScreen extends StatelessWidget {
@@ -130,16 +130,7 @@ class SettingsScreen extends ConsumerWidget {
                       .watch(platformCapabilitiesProvider)
                       .notificationsPermission) ...[
                     const Divider(height: 1, indent: 16, endIndent: 16),
-                    SwitchListTile(
-                      key: const ValueKey('settings-check-in-reminder'),
-                      secondary: const Icon(Icons.nightlight_outlined),
-                      title: Text(l10n.checkInReminderTitle),
-                      subtitle: Text(l10n.checkInReminderSubtitle),
-                      value: ref.watch(checkInReminderProvider),
-                      onChanged: ref
-                          .read(checkInReminderProvider.notifier)
-                          .setEnabled,
-                    ),
+                    const RemindersSettingsTile(),
                   ],
                   if (ref
                       .watch(platformCapabilitiesProvider)

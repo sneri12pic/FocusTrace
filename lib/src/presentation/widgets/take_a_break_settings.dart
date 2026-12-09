@@ -318,7 +318,7 @@ class _TakeABreakSettingsScreenState
                         onTap: _saving ? null : _chooseApps,
                       ),
                       const _SettingsDivider(),
-                      _MinutesTile(
+                      SettingsValueTile(
                         key: const ValueKey('settings-break-after'),
                         icon: Icons.schedule_outlined,
                         title: l.settingsBreakRemindAfter,
@@ -328,7 +328,7 @@ class _TakeABreakSettingsScreenState
                             : () => _chooseMinutes(threshold: true),
                       ),
                       const _SettingsDivider(),
-                      _MinutesTile(
+                      SettingsValueTile(
                         key: const ValueKey('settings-break-length'),
                         icon: Icons.coffee_outlined,
                         title: l.breakLengthLabel,
@@ -406,8 +406,10 @@ class _SettingsDivider extends StatelessWidget {
       const Divider(height: 1, indent: 16, endIndent: 16);
 }
 
-class _MinutesTile extends StatelessWidget {
-  const _MinutesTile({
+/// A settings row with its value on the right, or under the title when space
+/// is short (320dp or large text).
+class SettingsValueTile extends StatelessWidget {
+  const SettingsValueTile({
     super.key,
     required this.icon,
     required this.title,

@@ -30,6 +30,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         attachSyncChannels(flutterEngine, applicationContext)
         UsageSnapshotScheduler.schedule(this)
+        Reminders.apply(this) // also carries over the old check-in switch
         dataTransferDocumentBridge.configure(flutterEngine.dartExecutor.binaryMessenger)
         healthConnectBridge.configure(flutterEngine.dartExecutor.binaryMessenger)
 
@@ -63,18 +64,22 @@ class MainActivity : FlutterActivity() {
                             .edit().putBoolean(HAPTICS_ENABLED_KEY, call.arguments == true).apply()
                         result.success(null)
                     }
-                    "getCheckInReminder" -> result.success(CheckInReminder.isEnabled(this))
-                    "setCheckInReminder" -> {
-                        CheckInReminder.setEnabled(this, call.arguments == true)
-                        result.success(null)
+                    "getReminders" -> result.success(Reminders.settings(this).toMap())
+                    "setReminders" -> {
+                        Reminders.saveSettings(this, call.arguments as? Map<*, *> ?: emptyMap<String, Any>())
+                        result.success(Reminders.settings(this).toMap())
                     }
                     "checkInSaved" -> {
-                        CheckInReminder.markSavedToday(this)
+                        Reminders.markCheckInSaved(this)
                         result.success(null)
                     }
-                    "consumeCheckInLaunch" -> {
-                        val open = intent?.getBooleanExtra(CheckInReminder.LAUNCH_EXTRA, false) == true
-                        intent?.removeExtra(CheckInReminder.LAUNCH_EXTRA)
+                    "reflectionSaved" -> {
+                        Reminders.markReflectionSaved(this, call.arguments as? String ?: "")
+                        result.success(null)
+                    }
+                    "consumeReminderLaunch" -> {
+                        val open = intent?.getStringExtra(Reminders.LAUNCH_EXTRA)
+                        intent?.removeExtra(Reminders.LAUNCH_EXTRA)
                         result.success(open)
                     }
                     "getBreakSettings" -> result.success(breakSettingsMap())

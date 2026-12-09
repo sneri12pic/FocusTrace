@@ -55,7 +55,17 @@
     <string name="break_running_body">Toque para voltar à sua pausa.</string>
     <string name="break_complete_title">Sua pausa terminou</string>
     <string name="break_complete_body">O timer da sua pausa terminou. Bem-vindo de volta.</string>
-    <string name="check_in_channel_name">Check-in diário</string>
+    <string name="reminders_channel_name">Lembretes</string>
+    <string name="reminder_usage_up_title">Mais tempo de tela que o normal</string>
+    <string name="reminder_usage_up_body">%1$s até agora hoje, %2$s a mais que o normal neste horário.</string>
+    <string name="reminder_wind_down_title">Hora de desacelerar</string>
+    <string name="reminder_wind_down_body">%1$s no celular desde %2$s, principalmente %3$s.</string>
+    <string name="reminder_schedule_title">O horário começa às %1$s</string>
+    <string name="reminder_schedule_body">%1$s será bloqueado.</string>
+    <string name="reminder_reflection_title">Sua semana está pronta para reflexão</string>
+    <string name="reminder_reflection_body">Um minuto para olhar como foi.</string>
+    <string name="reminder_reopen_title">%1$s de novo?</string>
+    <string name="reminder_reopen_body">Aberto %1$d vezes nos últimos 10 minutos.</string>
     <string name="check_in_title">Como foi o seu dia?</string>
     <string name="check_in_body">Reserve um momento para refletir sobre seu dia digital.</string>
 </resources>

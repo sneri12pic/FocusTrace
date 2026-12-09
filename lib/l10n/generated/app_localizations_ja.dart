@@ -2119,7 +2119,80 @@ class AppLocalizationsJa extends AppLocalizations {
   String get checkInReminderTitle => '夜のチェックイン';
 
   @override
-  String get checkInReminderSubtitle => '午後9時に一日を振り返るやさしいリマインダー';
+  String get remindersTitle => 'リマインダー';
+
+  @override
+  String get remindersOff => 'オフ';
+
+  @override
+  String remindersOnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件オン',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersIntro => 'オンにしたものだけ、やさしくお知らせします。1日3件まで。';
+
+  @override
+  String get remindersDailySection => '毎日';
+
+  @override
+  String get remindersMomentSection => 'その場で';
+
+  @override
+  String get remindersQuietSection => 'おやすみ時間';
+
+  @override
+  String get remindersQuietNote => '就寝から起床まではお知らせしません（おやすみの準備とチェックインを除く）。';
+
+  @override
+  String get reminderCheckInSubtitle => 'チェックイン済みの日はお知らせしません';
+
+  @override
+  String get reminderTime => '時刻';
+
+  @override
+  String get reminderUsageUpTitle => 'いつもより画面時間が長い';
+
+  @override
+  String get reminderUsageUpSubtitle => '過去7日間の同じ時刻と比べ、30分以上多いときだけ。1日1回。';
+
+  @override
+  String get reminderUsageUpThreshold => 'お知らせの目安';
+
+  @override
+  String get reminderWeeklyTitle => '週のふりかえり';
+
+  @override
+  String get reminderWeeklySubtitle => '日曜の夕方、まだふりかえっていなければ';
+
+  @override
+  String get reminderScheduleTitle => 'スケジュール開始前';
+
+  @override
+  String get reminderScheduleSubtitle => '予定のブロックが始まる10分前';
+
+  @override
+  String get reminderReopenTitle => '同じアプリを何度も開く';
+
+  @override
+  String get reminderReopenSubtitle => '10分間に同じアプリを5回開いたとき';
+
+  @override
+  String get reminderWindDownTitle => 'おやすみの準備';
+
+  @override
+  String get reminderWindDownSubtitle => '就寝時刻を過ぎて20分スマホを使ったとき。1晩に1回。';
+
+  @override
+  String get reminderBedtime => '就寝';
+
+  @override
+  String get reminderWakeUp => '起床';
 
   @override
   String blockPaused(String app) {
