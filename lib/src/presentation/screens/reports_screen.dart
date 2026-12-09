@@ -22,7 +22,7 @@ import '../widgets/app_icon_avatar.dart';
 import '../widgets/usage_card_theme.dart';
 import 'restrictions_screen.dart' show restrictedAppIconsProvider;
 import 'weekly_reflection_screen.dart';
-import 'take_a_break_screen.dart' show BreakScene;
+import '../../domain/models/weekly_reflection.dart';
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
@@ -80,11 +80,7 @@ class ReportsScreen extends ConsumerWidget {
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              _ReflectionHippo(
-                                scene: BreakScene.of(
-                                  ref.watch(appThemeProvider),
-                                ),
-                              ),
+                              const _ReflectionMoods(),
                               const Icon(Icons.chevron_right),
                             ],
                           ),
@@ -174,39 +170,71 @@ class _PeriodSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: SegmentedButton<UsageReportPeriod>(
-        key: const ValueKey('report-period-selector'),
-        style: ButtonStyle(
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? AppPalette.of(context).segmentThumb
-                : AppPalette.of(context).segmentTrack,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? AppPalette.of(context).onSegmentThumb
-                : Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-        segments: [
-          ButtonSegment(
-            value: UsageReportPeriod.weekly,
-            label: Text(context.l10n.reportsWeekly),
-          ),
-          ButtonSegment(
-            value: UsageReportPeriod.monthly,
-            label: Text(context.l10n.reportsMonthly),
-          ),
-          ButtonSegment(
-            value: UsageReportPeriod.yearly,
-            label: Text(context.l10n.reportsYearly),
-          ),
+    final palette = AppPalette.of(context);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final periods = {
+      UsageReportPeriod.weekly: context.l10n.reportsWeekly,
+      UsageReportPeriod.monthly: context.l10n.reportsMonthly,
+      UsageReportPeriod.yearly: context.l10n.reportsYearly,
+    };
+    final keys = periods.keys.toList();
+    final index = keys.indexOf(selected);
+    // Mockup: a pill track, a filled pill thumb and thin dividers between
+    // the unselected segments.
+    return Container(
+      key: const ValueKey('report-period-selector'),
+      height: 48,
+      padding: const EdgeInsets.all(3),
+      decoration: ShapeDecoration(
+        color: palette.segmentTrack,
+        shape: const StadiumBorder(),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < keys.length; i++) ...[
+            if (i > 0)
+              Container(
+                width: 1,
+                height: 20,
+                color: i == index || i - 1 == index
+                    ? Colors.transparent
+                    : onSurface.withValues(alpha: 0.15),
+              ),
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: i == index,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOut,
+                  decoration: ShapeDecoration(
+                    color: i == index ? palette.segmentThumb : null,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: InkWell(
+                    customBorder: const StadiumBorder(),
+                    onTap: () => onSelected(keys[i]),
+                    child: Center(
+                      child: Text(
+                        periods[keys[i]]!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: i == index
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: i == index
+                              ? palette.onSegmentThumb
+                              : onSurface,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
-        selected: {selected},
-        showSelectedIcon: false,
-        onSelectionChanged: (selection) => onSelected(selection.single),
       ),
     );
   }
@@ -1287,30 +1315,44 @@ String _clockMinute(int minuteOfDay) {
   return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 }
 
-/// The sleeping hippo between two leaf sprigs, in the theme's own colours.
-class _ReflectionHippo extends StatelessWidget {
-  const _ReflectionHippo({required this.scene});
-
-  final BreakScene scene;
+/// The calm, balanced and overwhelmed scenes from the weekly reflection,
+/// overlapping like a small stack of cards.
+class _ReflectionMoods extends StatelessWidget {
+  const _ReflectionMoods();
 
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final sprig = scene.sprig('bottom-right');
-    Widget leaf(bool flip) => Transform.flip(
-      flipX: flip,
-      child: Image.asset(sprig, height: 38, excludeFromSemantics: true),
-    );
+    final moods = compact ? const [ReflectionMood.calm] : ReflectionMood.values;
+    const width = 60.0, height = 56.0, step = 40.0;
+    final border = Theme.of(context).colorScheme.surface;
     return ExcludeSemantics(
       child: SizedBox(
-        height: 62,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+        width: width + step * (moods.length - 1),
+        height: height,
+        child: Stack(
           children: [
-            if (!compact) leaf(true),
-            Image.asset(scene.hippo, height: 62, excludeFromSemantics: true),
-            if (!compact) leaf(false),
+            // Later tiles go underneath, so each hippo (right of its
+            // scene) stays in view.
+            for (var i = moods.length - 1; i >= 0; i--)
+              Positioned(
+                left: step * i,
+                child: Container(
+                  width: width,
+                  height: height,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: border, width: 2),
+                    image: DecorationImage(
+                      image: AssetImage(
+                        'assets/reflection/${moods[i].name}.webp',
+                      ),
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0.8, 0.5),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
