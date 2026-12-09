@@ -691,13 +691,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportsTitle => 'Informes';
 
   @override
-  String get reportsWeekly => 'Semanal';
+  String get reportsWeekly => 'Semana';
 
   @override
-  String get reportsMonthly => 'Mensual';
+  String get reportsMonthly => 'Mes';
 
   @override
-  String get reportsYearly => 'Anual';
+  String get reportsYearly => 'Año';
 
   @override
   String get reportsTotalUsage => 'Uso total';
@@ -712,7 +712,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportsTimeOfDayTitle => 'Uso por hora del día';
 
   @override
-  String get reportsHabitTitle => 'Formación de hábitos';
+  String get reportsHabitTitle => 'Patrones de hábitos';
 
   @override
   String get reportsPeakTime => 'Hora más activa';
@@ -2184,4 +2184,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reflectionSaved => 'Reflexión guardada';
+
+  @override
+  String get reportBreakdown => 'Uso por categoría';
+
+  @override
+  String get reportAll => 'Ver todo';
+
+  @override
+  String get reportLookBack => 'Un momento para recordar';
+
+  @override
+  String get reportTotalHourly => 'Totales por hora del período';
+
+  @override
+  String get reportComparison => 'frente al período anterior · días completos';
+
+  @override
+  String reportPeakLabel(String range) {
+    return 'Pico: $range';
+  }
 }

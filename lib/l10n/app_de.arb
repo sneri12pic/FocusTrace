@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Berichte",
-  "reportsWeekly": "Wöchentlich",
-  "reportsMonthly": "Monatlich",
-  "reportsYearly": "Jährlich",
+  "reportsWeekly": "Woche",
+  "reportsMonthly": "Monat",
+  "reportsYearly": "Jahr",
   "reportsTotalUsage": "Gesamtnutzung",
   "reportsDailyAverage": "Tagesdurchschnitt",
   "reportsActiveDays": "Aktive Tage",
   "reportsTimeOfDayTitle": "Nutzung nach Tageszeit",
-  "reportsHabitTitle": "Gewohnheitsbildung",
+  "reportsHabitTitle": "Gewohnheitsmuster",
   "reportsPeakTime": "Aktivste Zeit",
   "reportsFirstUse": "Durchschnittliche erste Nutzung",
   "reportsFirstApp": "Häufigste erste App",
@@ -1282,5 +1282,18 @@
   "reflectionBalanced": "Ausgeglichen",
   "reflectionOverwhelmed": "Überfordert",
   "reflectionSave": "Reflexion speichern",
-  "reflectionSaved": "Reflexion gespeichert"
+  "reflectionSaved": "Reflexion gespeichert",
+  "reportBreakdown": "Nutzung nach Kategorie",
+  "reportAll": "Alle anzeigen",
+  "reportLookBack": "Ein Moment zum Zurückblicken",
+  "reportTotalHourly": "Stundensummen für diesen Zeitraum",
+  "reportComparison": "zum Vorzeitraum · abgeschlossene Tage",
+  "reportPeakLabel": "Spitze: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }

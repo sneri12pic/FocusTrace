@@ -1218,19 +1218,19 @@ abstract class AppLocalizations {
   /// No description provided for @reportsWeekly.
   ///
   /// In en, this message translates to:
-  /// **'Weekly'**
+  /// **'Week'**
   String get reportsWeekly;
 
   /// No description provided for @reportsMonthly.
   ///
   /// In en, this message translates to:
-  /// **'Monthly'**
+  /// **'Month'**
   String get reportsMonthly;
 
   /// No description provided for @reportsYearly.
   ///
   /// In en, this message translates to:
-  /// **'Yearly'**
+  /// **'Year'**
   String get reportsYearly;
 
   /// No description provided for @reportsTotalUsage.
@@ -1260,7 +1260,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsHabitTitle.
   ///
   /// In en, this message translates to:
-  /// **'Habit formation'**
+  /// **'Habit patterns'**
   String get reportsHabitTitle;
 
   /// No description provided for @reportsPeakTime.
@@ -3698,6 +3698,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reflection saved'**
   String get reflectionSaved;
+
+  /// No description provided for @reportBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage breakdown'**
+  String get reportBreakdown;
+
+  /// No description provided for @reportAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get reportAll;
+
+  /// No description provided for @reportLookBack.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment to look back'**
+  String get reportLookBack;
+
+  /// No description provided for @reportTotalHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly totals for this period'**
+  String get reportTotalHourly;
+
+  /// No description provided for @reportComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'vs. previous period · completed days'**
+  String get reportComparison;
+
+  /// No description provided for @reportPeakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak: {range}'**
+  String reportPeakLabel(String range);
 }
 
 class _AppLocalizationsDelegate

@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "Звіти",
-  "reportsWeekly": "Тижневий",
-  "reportsMonthly": "Місячний",
-  "reportsYearly": "Річний",
+  "reportsWeekly": "Тиждень",
+  "reportsMonthly": "Місяць",
+  "reportsYearly": "Рік",
   "reportsTotalUsage": "Загальне використання",
   "reportsDailyAverage": "Середнє за день",
   "reportsActiveDays": "Активні дні",
   "reportsTimeOfDayTitle": "Використання за часом доби",
-  "reportsHabitTitle": "Формування звичок",
+  "reportsHabitTitle": "Звички",
   "reportsPeakTime": "Найактивніший час",
   "reportsFirstUse": "Середній час першого використання",
   "reportsFirstApp": "Найчастіший перший застосунок",
@@ -1282,5 +1282,18 @@
   "reflectionBalanced": "Рівновага",
   "reflectionOverwhelmed": "Перевантаження",
   "reflectionSave": "Зберегти рефлексію",
-  "reflectionSaved": "Рефлексію збережено"
+  "reflectionSaved": "Рефлексію збережено",
+  "reportBreakdown": "Використання за категоріями",
+  "reportAll": "Переглянути всі",
+  "reportLookBack": "Час озирнутися назад",
+  "reportTotalHourly": "Підсумки за годинами за цей період",
+  "reportComparison": "до попереднього періоду · повні дні",
+  "reportPeakLabel": "Пік: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }

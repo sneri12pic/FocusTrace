@@ -485,14 +485,14 @@
     }
   },
   "reportsTitle": "レポート",
-  "reportsWeekly": "週間",
-  "reportsMonthly": "月間",
-  "reportsYearly": "年間",
+  "reportsWeekly": "週",
+  "reportsMonthly": "月",
+  "reportsYearly": "年",
   "reportsTotalUsage": "合計使用時間",
   "reportsDailyAverage": "1日平均",
   "reportsActiveDays": "利用日数",
   "reportsTimeOfDayTitle": "時間帯別の使用状況",
-  "reportsHabitTitle": "習慣形成",
+  "reportsHabitTitle": "習慣の傾向",
   "reportsPeakTime": "最も活発な時間",
   "reportsFirstUse": "平均初回使用時刻",
   "reportsFirstApp": "最も多い最初のアプリ",
@@ -1282,5 +1282,18 @@
   "reflectionBalanced": "バランスが取れている",
   "reflectionOverwhelmed": "圧倒されている",
   "reflectionSave": "振り返りを保存",
-  "reflectionSaved": "振り返りを保存しました"
+  "reflectionSaved": "振り返りを保存しました",
+  "reportBreakdown": "利用の内訳",
+  "reportAll": "すべて表示",
+  "reportLookBack": "振り返りのひととき",
+  "reportTotalHourly": "期間内の時間帯別合計",
+  "reportComparison": "前期間比・完了した日のみ",
+  "reportPeakLabel": "ピーク: {range}",
+  "@reportPeakLabel": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }

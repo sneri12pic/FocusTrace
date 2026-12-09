@@ -132,22 +132,39 @@ void main() {
       final reader = tester.getTopLeft(find.text('Reader').first).dy;
       final maps = tester.getTopLeft(find.text('Maps')).dy;
       expect(reader, lessThan(maps));
-      expect(
-        maps,
-        lessThan(tester.getTopLeft(find.text('Habit formation')).dy),
-      );
+      expect(maps, lessThan(tester.getTopLeft(find.text('Habit patterns')).dy));
       expect(tester.takeException(), isNull);
     });
   }
 
+  testWidgets('rankings drill down within the selected report', (tester) async {
+    await _pumpReports(tester, theme: buildAppTheme(AppThemeChoice.sage));
+    await tester.tap(find.text('View all').first);
+    await tester.pumpAndSettle();
+    final category = find.byType(ListTile).first;
+    await tester.tap(category);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(ListTile).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(UsageDetailsScreen), findsOneWidget);
+    expect(find.byType(AppBar), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('report-total')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('reflection is offered only for weekly reports', (tester) async {
     await _pumpReports(tester, theme: buildAppTheme(AppThemeChoice.sage));
     final reflection = find.byKey(const ValueKey('reports-weekly-reflection'));
     expect(reflection, findsOneWidget);
-    await tester.tap(find.text('Monthly'));
+    await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(reflection, findsNothing);
-    await tester.tap(find.text('Weekly'));
+    await tester.tap(find.text('Week'));
     await tester.pumpAndSettle();
     expect(reflection, findsOneWidget);
   });

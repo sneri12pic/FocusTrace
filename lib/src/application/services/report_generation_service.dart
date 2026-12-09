@@ -15,15 +15,12 @@ class ReportGenerationService {
     required UsageReportPeriod period,
     required DateTime now,
     required List<DailyAppUsage> dailyUsage,
+    bool periodInProgress = false,
     required List<AppUsageInterval> intervals,
     required List<RestrictionEvent> restrictionEvents,
   }) {
     final from = period.startDate(now);
-    final to = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).add(const Duration(days: 1));
+    final to = DateTime(now.year, now.month, now.day + 1);
     final usageInRange = dailyUsage
         .where((entry) => !entry.day.isBefore(from) && entry.day.isBefore(to))
         .toList();
@@ -49,7 +46,48 @@ class ReportGenerationService {
                   .reduce((first, second) => first + second) ~/
               firstUses.length;
 
+    final previous = period.startDate(
+      DateTime(from.year, from.month, from.day - 1),
+    );
+    int days(DateTime start, DateTime end) => DateTime.utc(
+      end.year,
+      end.month,
+      end.day,
+    ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+    // Daily snapshots cannot reconstruct yesterday at the current time of day.
+    final comparisonEnd = periodInProgress
+        ? DateTime(now.year, now.month, now.day)
+        : to;
+    final comparable = usageInRange.where((r) => r.day.isBefore(comparisonEnd));
+    final elapsed = days(from, comparisonEnd);
+    final previousEnd = DateTime(
+      previous.year,
+      previous.month,
+      previous.day + elapsed,
+    );
+    final baseline = dailyUsage.where(
+      (row) => !row.day.isBefore(previous) && row.day.isBefore(previousEnd),
+    );
+    final firstAppKey = _mostCommonFirstApp(firstUses);
     return UsageReport(
+      dailyUsage: usageInRange,
+      firstAppKey: firstAppKey,
+      trend: UsageTrendChange.compare(
+        currentSeconds: comparable.fold(
+          0,
+          (sum, row) => sum + row.summary.totalDurationSeconds,
+        ),
+        previousSeconds: baseline.fold(
+          0,
+          (sum, row) => sum + row.summary.totalDurationSeconds,
+        ),
+        previousWindowCovered:
+            elapsed > 0 &&
+            !previousEnd.isAfter(from) &&
+            comparable.map((row) => _dayKey(row.day)).toSet().length ==
+                elapsed &&
+            baseline.map((row) => _dayKey(row.day)).toSet().length == elapsed,
+      ),
       period: period,
       fromInclusive: from,
       toExclusive: to,
@@ -66,7 +104,8 @@ class ReportGenerationService {
       topApps: _topApps(usageInRange),
       firstUseSamples: firstUses,
       averageFirstUseMinute: averageFirstUseMinute,
-      firstUseVariationMinutes: averageFirstUseMinute == null
+      firstUseVariationMinutes:
+          averageFirstUseMinute == null || firstUses.length < 2
           ? null
           : firstUses
                     .map(
@@ -77,7 +116,9 @@ class ReportGenerationService {
                     )
                     .fold<int>(0, (total, value) => total + value) ~/
                 firstUses.length,
-      mostCommonFirstAppName: _mostCommonFirstApp(firstUses),
+      mostCommonFirstAppName: firstAppKey == null
+          ? null
+          : firstUses.firstWhere((s) => s.appKey == firstAppKey).appName,
       restrictionEvents:
           restrictionEvents
               .where(
@@ -130,7 +171,7 @@ class ReportGenerationService {
     for (
       var day = fromInclusive;
       day.isBefore(toExclusive);
-      day = day.add(const Duration(days: 1))
+      day = DateTime(day.year, day.month, day.day + 1)
     ) {
       final earliest = DateTime(
         day.year,
@@ -194,7 +235,7 @@ class ReportGenerationService {
           (first, second) =>
               second.totalDurationSeconds.compareTo(first.totalDurationSeconds),
         );
-    return result.take(5).toList();
+    return result;
   }
 
   String? _mostCommonFirstApp(List<FirstUseSample> samples) {
@@ -202,10 +243,9 @@ class ReportGenerationService {
       return null;
     }
     final counts = <String, int>{};
-    final names = <String, String>{};
+
     for (final sample in samples) {
       counts.update(sample.appKey, (value) => value + 1, ifAbsent: () => 1);
-      names[sample.appKey] = sample.appName;
     }
     final key = counts.entries.reduce((first, second) {
       if (second.value > first.value) {
@@ -213,7 +253,7 @@ class ReportGenerationService {
       }
       return first;
     }).key;
-    return names[key];
+    return key;
   }
 
   String _dayKey(DateTime day) => '${day.year}-${day.month}-${day.day}';

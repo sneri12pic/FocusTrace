@@ -46,7 +46,7 @@ class PreferredLimitsEditor extends ConsumerWidget {
       ),
     );
     if (category != null && context.mounted) {
-      await _edit(
+      await editPreferredLimit(
         context,
         ref,
         PreferredLimit(category: category, minutes: 60),
@@ -75,39 +75,13 @@ class PreferredLimitsEditor extends ConsumerWidget {
       ),
     );
     if (app != null && context.mounted) {
-      await _edit(
+      await editPreferredLimit(
         context,
         ref,
         PreferredLimit(appKey: app.appKey, appName: app.appName, minutes: 60),
       );
     }
   }
-
-  Future<void> _edit(
-    BuildContext context,
-    WidgetRef ref,
-    PreferredLimit limit,
-  ) async {
-    final minutes = await showPreferredMinutesSheet(
-      context,
-      title: _name(context, limit),
-      minutes: limit.minutes,
-    );
-    if (minutes == null || !context.mounted) return;
-    await ref
-        .read(restrictionsViewModelProvider.notifier)
-        .savePreferredLimit(limit.withMinutes(minutes));
-    if (context.mounted &&
-        ref.read(restrictionsViewModelProvider).errorMessage == null) {
-      await promptRestrictionPermissionsIfNeeded(context, ref);
-    }
-  }
-
-  String _name(BuildContext context, PreferredLimit limit) =>
-      limit.appName ??
-      (limit.category == null
-          ? limit.appKey ?? ''
-          : context.l10n.usageCategoryLabel(limit.category!));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -144,7 +118,9 @@ class PreferredLimitsEditor extends ConsumerWidget {
                   l.compactDuration(Duration(minutes: limit.minutes)),
                 ),
               ),
-              onTap: isBusy ? null : () => _edit(context, ref, limit),
+              onTap: isBusy
+                  ? null
+                  : () => editPreferredLimit(context, ref, limit),
               trailing: IconButton(
                 tooltip: l.preferredUsageRemove,
                 icon: const Icon(Icons.close),
@@ -182,6 +158,32 @@ class PreferredLimitsEditor extends ConsumerWidget {
     );
   }
 }
+
+Future<void> editPreferredLimit(
+  BuildContext context,
+  WidgetRef ref,
+  PreferredLimit limit,
+) async {
+  final minutes = await showPreferredMinutesSheet(
+    context,
+    title: _name(context, limit),
+    minutes: limit.minutes,
+  );
+  if (minutes == null || !context.mounted) return;
+  await ref
+      .read(restrictionsViewModelProvider.notifier)
+      .savePreferredLimit(limit.withMinutes(minutes));
+  if (context.mounted &&
+      ref.read(restrictionsViewModelProvider).errorMessage == null) {
+    await promptRestrictionPermissionsIfNeeded(context, ref);
+  }
+}
+
+String _name(BuildContext context, PreferredLimit limit) =>
+    limit.appName ??
+    (limit.category == null
+        ? limit.appKey ?? ''
+        : context.l10n.usageCategoryLabel(limit.category!));
 
 /// Picks a daily time to the minute; resolves to null when dismissed.
 Future<int?> showPreferredMinutesSheet(
