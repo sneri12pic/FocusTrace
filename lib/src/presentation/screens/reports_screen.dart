@@ -650,19 +650,31 @@ class _ReportChart extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 1.5,
                               ),
-                              child: FractionallySizedBox(
+                              // Slim bars like the app details chart, even
+                              // when a week leaves wide slots.
+                              child: Align(
                                 alignment: Alignment.bottomCenter,
-                                heightFactor: seconds / top,
-                                child: DecoratedBox(
-                                  key: index == peakIndex ? peakKey : null,
-                                  decoration: BoxDecoration(
-                                    color: index == peakIndex
-                                        ? colors.primary
-                                        : colors.primary.withValues(
-                                            alpha: 0.35,
-                                          ),
-                                    borderRadius: const BorderRadius.vertical(
-                                      top: Radius.circular(3),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 20,
+                                  ),
+                                  child: FractionallySizedBox(
+                                    alignment: Alignment.bottomCenter,
+                                    widthFactor: 1,
+                                    heightFactor: seconds / top,
+                                    child: DecoratedBox(
+                                      key: index == peakIndex ? peakKey : null,
+                                      decoration: BoxDecoration(
+                                        color: index == peakIndex
+                                            ? colors.primary
+                                            : colors.primary.withValues(
+                                                alpha: 0.35,
+                                              ),
+                                        borderRadius:
+                                            const BorderRadius.vertical(
+                                              top: Radius.circular(6),
+                                            ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -688,6 +700,7 @@ class _ReportChart extends StatelessWidget {
                   axisLabels?[index] ??
                       _clockHour(index + _chartFirstHour).substring(0, 2),
                   style: axisStyle,
+                  textAlign: stride == 1 ? TextAlign.center : null,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1119,17 +1132,15 @@ class _Rankings extends ConsumerWidget {
                     final seconds =
                         app?.totalDurationSeconds ?? sorted[i].value;
                     return ListTile(
-                      dense: true,
-                      visualDensity: VisualDensity.compact,
                       onTap: () => app == null
                           ? open(category: cat)
                           : _openApp(context, ref, report, app),
                       leading: app == null
-                          ? CategoryIcon(cat, size: 24)
+                          ? CategoryIcon(cat, size: 32)
                           : AppIconAvatar(
                               appName: app.appName,
                               iconBytes: app.iconBytes ?? icons[app.appKey],
-                              size: 28,
+                              size: 40,
                             ),
                       title: Text(
                         app?.appName ?? context.l10n.usageCategoryLabel(cat),
@@ -1396,9 +1407,9 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
               ),
             ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 108),
+              constraints: const BoxConstraints(minHeight: 84),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
                 child: Row(
                   children: [
                     Expanded(
