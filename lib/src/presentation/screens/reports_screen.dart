@@ -157,7 +157,7 @@ class _PeriodSelector extends StatelessWidget {
     return Container(
       key: const ValueKey('report-period-selector'),
       height: 40,
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(4),
       decoration: ShapeDecoration(
         color: palette.segmentTrack,
         shape: const StadiumBorder(),
@@ -178,8 +178,8 @@ class _PeriodSelector extends StatelessWidget {
                 button: true,
                 selected: i == index,
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
+                  duration: const Duration(milliseconds: 240),
+                  curve: Curves.easeOutCubic,
                   decoration: ShapeDecoration(
                     color: i == index ? palette.segmentThumb : null,
                     shape: const StadiumBorder(),
@@ -433,7 +433,7 @@ class _TimeOfDaySection extends StatelessWidget {
     final peakHour = report.peakUsageHour;
     final title = Text(
       context.l10n.reportsTimeOfDayTitle,
-      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     );
     if (peakHour == null) {
       return Column(
@@ -757,85 +757,91 @@ class _HabitCard extends ConsumerWidget {
     final firstUseMinute = report.averageFirstUseMinute;
     return Card(
       elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(child: _CardTitle(context.l10n.reportsHabitTitle)),
-                IconButton(
-                  tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-                  icon: const Icon(Icons.info_outline),
-                  onPressed: () => showDialog<void>(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                      title: Text(context.l10n.reportsHabitTitle),
-                      content: Text(context.l10n.reportsWakeHeuristic),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: Text(
-                            MaterialLocalizations.of(context).closeButtonLabel,
+      child: _RowValues(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: _CardTitle(context.l10n.reportsHabitTitle)),
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).moreButtonTooltip,
+                    icon: const Icon(Icons.info_outline),
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(context.l10n.reportsHabitTitle),
+                        content: Text(context.l10n.reportsWakeHeuristic),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text(
+                              MaterialLocalizations.of(
+                                context,
+                              ).closeButtonLabel,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
+                ],
+              ),
+              ListTile(
+                leading: const Icon(Icons.schedule_outlined),
+                title: Text(context.l10n.reportsPeakTime),
+                trailing: _HabitValue(
+                  peakHour == null
+                      ? '—'
+                      : '${_clockHour(peakHour)}–${_clockHour(peakHour + 1)}',
                 ),
-              ],
-            ),
-            ListTile(
-              leading: const Icon(Icons.schedule_outlined),
-              title: Text(context.l10n.reportsPeakTime),
-              trailing: Text(
-                peakHour == null
-                    ? '—'
-                    : '${_clockHour(peakHour)}–${_clockHour(peakHour + 1)}',
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.wb_sunny_outlined),
-              title: Text(context.l10n.reportsFirstUse),
-              trailing: Text(
-                firstUseMinute == null ? '—' : _clockMinute(firstUseMinute),
+              ListTile(
+                leading: const Icon(Icons.wb_sunny_outlined),
+                title: Text(context.l10n.reportsFirstUse),
+                trailing: _HabitValue(
+                  firstUseMinute == null ? '—' : _clockMinute(firstUseMinute),
+                ),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.apps_outlined),
-              title: Text(context.l10n.reportsFirstApp),
-              onTap: first == null
-                  ? null
-                  : () => _openApp(context, ref, report, first),
-              trailing: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 150),
+              ListTile(
+                leading: const Icon(Icons.apps_outlined),
+                title: Text(context.l10n.reportsFirstApp),
+                onTap: first == null
+                    ? null
+                    : () => _openApp(context, ref, report, first),
+                trailing: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 120),
+                  child: Text(
+                    report.mostCommonFirstAppName ?? '—',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.timeline_outlined),
+                title: Text(context.l10n.reportsConsistency),
+                trailing: _HabitValue(
+                  report.firstUseVariationMinutes == null
+                      ? '—'
+                      : context.l10n.reportsVariationMinutes(
+                          report.firstUseVariationMinutes!,
+                        ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                 child: Text(
-                  report.mostCommonFirstAppName ?? '—',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  context.l10n.reportsWakeHeuristic,
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.timeline_outlined),
-              title: Text(context.l10n.reportsConsistency),
-              trailing: Text(
-                report.firstUseVariationMinutes == null
-                    ? '—'
-                    : context.l10n.reportsVariationMinutes(
-                        report.firstUseVariationMinutes!,
-                      ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: Text(
-                context.l10n.reportsWakeHeuristic,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1112,7 +1118,7 @@ class _Rankings extends ConsumerWidget {
                 child: Text(
                   heading,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -1120,67 +1126,105 @@ class _Rankings extends ConsumerWidget {
             ],
           ),
         Card(
-          child: Column(
-            children: [
-              for (var i = 0; i < shown; i++)
-                Builder(
-                  builder: (context) {
-                    final app = categories ? null : apps[i];
-                    final cat = app == null
-                        ? sorted[i].key
-                        : resolveUsageCategory(app, overrides);
-                    final seconds =
-                        app?.totalDurationSeconds ?? sorted[i].value;
-                    return ListTile(
-                      onTap: () => app == null
-                          ? open(category: cat)
-                          : _openApp(context, ref, report, app),
-                      leading: app == null
-                          ? CategoryIcon(cat, size: 32)
-                          : AppIconAvatar(
-                              appName: app.appName,
-                              iconBytes: app.iconBytes ?? icons[app.appKey],
-                              size: 40,
-                            ),
-                      title: Text(
-                        app?.appName ?? context.l10n.usageCategoryLabel(cat),
-                      ),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          LinearProgressIndicator(
-                            value: report.totalDurationSeconds == 0
-                                ? 0
-                                : seconds / report.totalDurationSeconds,
-                            color: cat.colorIn(context),
-                          ),
-                          if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
-                            Text(
-                              context.l10n.compactDuration(
-                                Duration(seconds: seconds),
+          child: _RowValues(
+            child: Column(
+              children: [
+                for (var i = 0; i < shown; i++)
+                  Builder(
+                    builder: (context) {
+                      final app = categories ? null : apps[i];
+                      final cat = app == null
+                          ? sorted[i].key
+                          : resolveUsageCategory(app, overrides);
+                      final seconds =
+                          app?.totalDurationSeconds ?? sorted[i].value;
+                      return ListTile(
+                        onTap: () => app == null
+                            ? open(category: cat)
+                            : _openApp(context, ref, report, app),
+                        leading: app == null
+                            ? CategoryIcon(cat, size: 32)
+                            : AppIconAvatar(
+                                appName: app.appName,
+                                iconBytes: app.iconBytes ?? icons[app.appKey],
+                                size: 40,
                               ),
+                        title: Text(
+                          app?.appName ?? context.l10n.usageCategoryLabel(cat),
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            LinearProgressIndicator(
+                              minHeight: 5,
+                              borderRadius: BorderRadius.circular(8),
+                              value: report.totalDurationSeconds == 0
+                                  ? 0
+                                  : seconds / report.totalDurationSeconds,
+                              color: cat.colorIn(context),
                             ),
-                        ],
-                      ),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
-                            Text(
-                              context.l10n.compactDuration(
-                                Duration(seconds: seconds),
+                            if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+                              Text(
+                                context.l10n.compactDuration(
+                                  Duration(seconds: seconds),
+                                ),
                               ),
-                            ),
-                          const Icon(Icons.chevron_right),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-            ],
+                          ],
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (MediaQuery.textScalerOf(context).scale(1) <=
+                                1.3)
+                              Text(
+                                context.l10n.compactDuration(
+                                  Duration(seconds: seconds),
+                                ),
+                              ),
+                            const Icon(Icons.chevron_right),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A habit value: shrinks to fit at large text instead of crowding out
+/// the row's title.
+class _HabitValue extends StatelessWidget {
+  const _HabitValue(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 120),
+    child: FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1)),
+  );
+}
+
+/// Row values (durations, times) at one readable size; ListTile's default
+/// trailing style is labelSmall, far smaller than the row's title.
+class _RowValues extends StatelessWidget {
+  const _RowValues({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListTileTheme(
+      data: ListTileTheme.of(context).copyWith(
+        leadingAndTrailingTextStyle: theme.textTheme.bodyMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: theme.colorScheme.onSurface,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
+      ),
+      child: child,
     );
   }
 }
@@ -1268,7 +1312,7 @@ class _CardTitle extends StatelessWidget {
         text,
         style: Theme.of(
           context,
-        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
       ),
     );
   }
@@ -1400,7 +1444,7 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.black.withValues(alpha: 0.45),
+                  Colors.black.withValues(alpha: 0.55),
                   Colors.black.withValues(alpha: 0),
                 ],
                 stops: const [0, 0.7],
@@ -1413,6 +1457,7 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
                 child: Row(
                   children: [
                     Expanded(
+                      flex: 3,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1431,6 +1476,8 @@ class _ReflectionCardState extends ConsumerState<_ReflectionCard> {
                         ],
                       ),
                     ),
+                    // The right side belongs to the hippo.
+                    const Spacer(flex: 2),
                     const Icon(Icons.chevron_right, color: white),
                   ],
                 ),

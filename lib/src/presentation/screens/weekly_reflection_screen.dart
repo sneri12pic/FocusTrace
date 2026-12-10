@@ -118,32 +118,16 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
     final enabled = !_loading && !_saving && !_loadFailed;
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            Expanded(
-              child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis),
-            ),
-          ],
-        ),
+        title: Text(l10n.reflectionTitle, overflow: TextOverflow.ellipsis),
       ),
       body: UsageCardTheme(
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.reflectionTitle,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
               Text(
                 l10n.reflectionSubtitle,
-                style: theme.textTheme.bodyLarge?.copyWith(
+                style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
               ),
@@ -155,114 +139,121 @@ class _WeeklyReflectionScreenState extends State<WeeklyReflectionScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              _ReflectionScene(mood: _mood ?? ReflectionMood.balanced),
               Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l10n.reflectionRecordedUsage,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      if (report.activeDays == 0)
-                        Text(l10n.reportsEmpty)
-                      else ...[
-                        Text(
-                          l10n.compactDuration(
-                            Duration(seconds: report.totalDurationSeconds),
-                          ),
-                          key: const ValueKey('reflection-total'),
-                          style: theme.textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        _MetricRow(
-                          label: l10n.reportsDailyAverage,
-                          value: l10n.compactDuration(
-                            Duration(
-                              seconds: report.averageDailyDurationSeconds,
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _ReflectionScene(mood: _mood ?? ReflectionMood.balanced),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            l10n.reflectionRecordedUsage,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        _MetricRow(
-                          label: l10n.reportsActiveDays,
-                          value: '${report.activeDays}',
-                        ),
-                      ],
-                      const SizedBox(height: 16),
-                      Divider(height: 1, color: colors.outlineVariant),
-                      const SizedBox(height: 16),
-                      if (_week.any((day) => day != null)) ...[
-                        Text(
-                          l10n.checkInWeekTitle,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        _CheckInWeek(
-                          weekStart: report.fromInclusive,
-                          week: _week,
-                        ),
-                        const SizedBox(height: 16),
-                        Divider(height: 1, color: colors.outlineVariant),
-                        const SizedBox(height: 16),
-                      ],
-                      Text(
-                        l10n.reflectionQuestion,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      if (_loading)
-                        const Center(child: CircularProgressIndicator())
-                      else if (_loadFailed) ...[
-                        Text(l10n.commonUnexpectedError),
-                        TextButton(
-                          onPressed: _load,
-                          child: Text(l10n.commonRetry),
-                        ),
-                      ] else
-                        ReflectionMoodPicker(
-                          mood: _mood,
-                          enabled: enabled,
-                          onChanged: (mood) => setState(() => _mood = mood),
-                        ),
-                      const SizedBox(height: 20),
-                      FilledButton.icon(
-                        key: const ValueKey('reflection-save'),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(54),
-                          shape: const StadiumBorder(),
-                        ),
-                        onPressed: enabled && _mood != null && _mood != _saved
-                            ? _save
-                            : null,
-                        icon: _saving
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
+                          const SizedBox(height: 12),
+                          if (report.activeDays == 0)
+                            Text(l10n.reportsEmpty)
+                          else ...[
+                            Text(
+                              l10n.compactDuration(
+                                Duration(seconds: report.totalDurationSeconds),
+                              ),
+                              key: const ValueKey('reflection-total'),
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            _MetricRow(
+                              label: l10n.reportsDailyAverage,
+                              value: l10n.compactDuration(
+                                Duration(
+                                  seconds: report.averageDailyDurationSeconds,
                                 ),
-                              )
-                            : const Icon(Icons.check_rounded),
-                        label: Text(
-                          _saved != null && _saved == _mood
-                              ? l10n.reflectionSaved
-                              : l10n.reflectionSave,
-                        ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            _MetricRow(
+                              label: l10n.reportsActiveDays,
+                              value: '${report.activeDays}',
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          Divider(height: 1, color: colors.outlineVariant),
+                          const SizedBox(height: 16),
+                          if (_week.any((day) => day != null)) ...[
+                            Text(
+                              l10n.checkInWeekTitle,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            _CheckInWeek(
+                              weekStart: report.fromInclusive,
+                              week: _week,
+                            ),
+                            const SizedBox(height: 16),
+                            Divider(height: 1, color: colors.outlineVariant),
+                            const SizedBox(height: 16),
+                          ],
+                          Text(
+                            l10n.reflectionQuestion,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          if (_loading)
+                            const Center(child: CircularProgressIndicator())
+                          else if (_loadFailed) ...[
+                            Text(l10n.commonUnexpectedError),
+                            TextButton(
+                              onPressed: _load,
+                              child: Text(l10n.commonRetry),
+                            ),
+                          ] else
+                            ReflectionMoodPicker(
+                              mood: _mood,
+                              enabled: enabled,
+                              onChanged: (mood) => setState(() => _mood = mood),
+                            ),
+                          const SizedBox(height: 20),
+                          FilledButton.icon(
+                            key: const ValueKey('reflection-save'),
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
+                              shape: const StadiumBorder(),
+                            ),
+                            onPressed:
+                                enabled && _mood != null && _mood != _saved
+                                ? _save
+                                : null,
+                            icon: _saving
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Icon(Icons.check_rounded),
+                            label: Text(
+                              _saved != null && _saved == _mood
+                                  ? l10n.reflectionSaved
+                                  : l10n.reflectionSave,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -285,11 +276,11 @@ class _MetricRow extends StatelessWidget {
       children: [
         Expanded(child: Text(label)),
         const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: const TextStyle(fontWeight: FontWeight.w700),
+        Text(
+          value,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontFeatures: [FontFeature.tabularFigures()],
           ),
         ),
       ],
@@ -309,45 +300,40 @@ class _ReflectionScene extends StatelessWidget {
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 300);
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-      child: AspectRatio(
-        aspectRatio: 1.7,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            AnimatedSwitcher(
-              duration: duration,
-              child: Image.asset(
-                'assets/reflection/${mood.name}.webp',
-                key: ValueKey(mood),
-                width: double.infinity,
-                height: double.infinity,
-                fit: BoxFit.cover,
-                alignment: Alignment.bottomCenter,
-                excludeFromSemantics: true,
-              ),
+    return AspectRatio(
+      aspectRatio: 1.7,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          AnimatedSwitcher(
+            duration: duration,
+            child: Image.asset(
+              'assets/reflection/${mood.name}.webp',
+              key: ValueKey(mood),
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
+              alignment: Alignment.bottomCenter,
+              excludeFromSemantics: true,
             ),
-            // The same artwork blends into every active palette without
-            // replacing the character or implying a mood from usage.
-            IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      colors.surface,
-                      colors.surface.withValues(alpha: 0.0),
-                      colors.primary.withValues(alpha: 0.06),
-                    ],
-                    stops: const [0, 0.24, 1],
-                  ),
+          ),
+          // The same artwork blends into every active palette without
+          // replacing the character or implying a mood from usage.
+          IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    colors.primary.withValues(alpha: 0.0),
+                    colors.primary.withValues(alpha: 0.06),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
