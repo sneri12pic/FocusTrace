@@ -1143,7 +1143,7 @@ class _Rankings extends ConsumerWidget {
                             ? open(category: cat)
                             : _openApp(context, ref, report, app),
                         leading: app == null
-                            ? CategoryIcon(cat, size: 32)
+                            ? CategoryIcon(cat, size: 36)
                             : AppIconAvatar(
                                 appName: app.appName,
                                 iconBytes: app.iconBytes ?? icons[app.appKey],
